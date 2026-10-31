@@ -1146,19 +1146,46 @@ textarea.autogrow { resize: none; overflow: hidden; }
 .cat-filters span { display: inline-block; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
 .cat-filters input:checked + span { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .cat-filters input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
-.cat-list { flex: 1; min-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; overscroll-behavior: contain; }
-.cat-tier { position: sticky; top: 0; z-index: 1; margin-top: 6px; padding: 4px 2px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); background: var(--frame); }
-.cat-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .2s ease, transform .1s ease; }
-.cat-item:hover { border-color: var(--accent); }
-.cat-item:active { transform: scale(.99); }
-.cat-item.just { background: color-mix(in srgb, var(--ok) 16%, transparent); border-color: color-mix(in srgb, var(--ok) 60%, var(--border)); }
-.cat-ico { flex: 0 0 auto; width: 26px; text-align: center; font-size: 16px; }
-.cat-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.cat-txt strong { font-size: 13.5px; overflow-wrap: anywhere; }
-.cat-txt small { font-size: 11.5px; color: var(--text-2); overflow-wrap: anywhere; }
-.cat-add { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
-.cat-item.just .cat-add { color: var(--ok); }
-.cat-empty { padding: 20px 6px; text-align: center; font-size: 13px; color: var(--muted); }
+.cat-list { flex: 1; min-height: 160px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; align-content: start; padding: 2px 2px 4px; overscroll-behavior: contain; }
+.cat-tier { grid-column: 1 / -1; position: sticky; top: -2px; z-index: 1; margin-top: 4px; padding: 4px 2px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); background: var(--frame); }
+.cat-empty { grid-column: 1 / -1; padding: 20px 6px; text-align: center; font-size: 13px; color: var(--muted); }
+.cat-item {
+  --tc: #8a8a99; position: relative; aspect-ratio: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 12px 6px 8px; border-radius: 12px; border: 1px solid var(--border); background: color-mix(in srgb, var(--tc) 8%, transparent);
+  box-shadow: inset 0 3px 0 var(--tc); color: var(--text); font: inherit; text-align: center; cursor: grab;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y;
+  transition: border-color .15s ease, background-color .2s ease, transform .12s ease, opacity .15s ease;
+}
+.cat-item:hover { border-color: color-mix(in srgb, var(--tc) 70%, var(--border)); transform: translateY(-1px); }
+.cat-item:active { cursor: grabbing; }
+.cat-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cat-item.t1 { --tc: #9aa0ad; } .cat-item.t2 { --tc: #5cbf60; } .cat-item.t3 { --tc: #4d9fff; }
+.cat-item.t4 { --tc: #a46cff; } .cat-item.t5 { --tc: #ff9f43; } .cat-item.t6 { --tc: #e6c229; }
+.cat-ico { font-size: 26px; line-height: 1; }
+.cat-item strong { font-size: 12px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.cat-item small { width: 100%; font-size: 10.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-tag { position: absolute; top: 6px; left: 7px; font-size: 9.5px; font-weight: 800; color: var(--tc); }
+.cat-badge { position: absolute; top: 5px; right: 5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--ok); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.cat-badge[hidden] { display: none; }
+.cat-item.just { border-color: color-mix(in srgb, var(--ok) 70%, var(--border)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.cat-item.dragging { opacity: .35; }
+.cat-ghost { position: fixed !important; top: 0; left: 0; z-index: 10003; margin: 0; pointer-events: none; opacity: .96; box-shadow: 0 14px 34px rgba(0,0,0,.45); transition: none !important; }
+.cat-zones { flex: 0 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.cat-zones::-webkit-scrollbar { display: none; }
+.cat-zone { flex: 1 0 136px; max-width: 220px; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 12px; border: 1.5px dashed var(--border); color: var(--text-2); transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.cat-zone .z-ico { font-size: 20px; }
+.cat-zone .z-txt { min-width: 0; display: flex; flex-direction: column; }
+.cat-zone strong { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-zone small { font-size: 10.5px; }
+.cat-zone.over-cap small { color: var(--danger); }
+.cat-zones.active .cat-zone { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.cat-zones.active { flex-wrap: wrap; overflow: visible; } /* durante o arraste, todas as mochilas à vista */
+.cat-zone.over { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); transform: scale(1.03); }
+.cat-zone.pulse { animation: zonePulse .5s ease; }
+@keyframes zonePulse { 40% { transform: scale(1.05); border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); } }
+.cat-zone-hint { flex: 2 1 160px; align-self: center; font-size: 11px; line-height: 1.35; color: var(--muted); }
+@media (max-width: 480px) { .cat-zone { padding: 6px 8px; } .cat-zone .z-ico { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .cat-zone.pulse { animation: none; } .cat-item:hover { transform: none; } }
 .cat-foot { font-size: 11.5px !important; color: var(--muted) !important; margin: 0; }
 .storage-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .storage-bar[hidden] { display: none; }
@@ -1704,8 +1731,9 @@ textarea.autogrow { resize: none; overflow: hidden; }
     <input type="search" id="catalogSearch" placeholder="Pesquisar pelo nome…" aria-label="Pesquisar item pelo nome" autocomplete="off">
     <div class="cat-filters" role="radiogroup" aria-label="Tier" id="catalogTiers"></div>
     <div class="cat-filters" role="radiogroup" aria-label="Tipo de item" id="catalogKinds"></div>
-    <div class="cat-list" id="catalogList" aria-live="polite"></div>
-    <p class="cat-foot"><span id="catalogCount"></span> · Toque num item para mandá-lo ao Inventário.</p>
+    <div class="cat-list" id="catalogList"></div>
+    <div class="cat-zones" id="catalogZones" aria-label="Para onde vai o item"></div>
+    <p class="cat-foot"><span id="catalogCount" aria-live="polite"></span> · Toque para mandar ao Inventário, ou arraste até uma mochila.</p>
   </div>
 </div>
 
@@ -2718,15 +2746,18 @@ function renderCatalog(){
   list.forEach(({e,i})=>{
     if(e.t!==last){last=e.t;html+='<div class="cat-tier">'+(e.t?'Tier '+e.t:'Sem tier')+'</div>';}
     const sub=[e.g,e.l?e.l+' de carga':'',e.s].filter(Boolean).join(' · ');
-    html+='<button type="button" class="cat-item" data-i="'+i+'" title="Mandar '+esc(e.n)+' para '+KIND_NAME[e.k]+'">'
+    const n=catAdded[i]||0;
+    html+='<button type="button" class="cat-item t'+e.t+'" data-i="'+i+'" title="'+esc(e.n)+' · '+esc(sub)+'. Toque para mandar a '+KIND_NAME[e.k]+', ou arraste até uma mochila"'
+      +' aria-label="'+esc(e.n)+', '+esc(sub)+'. Mandar para '+KIND_NAME[e.k]+'">'
+      +'<span class="cat-tag" aria-hidden="true">'+(e.t?'T'+e.t:'—')+'</span>'
+      +'<span class="cat-badge" aria-hidden="true"'+(n?'':' hidden')+'>'+(n>1?n+'×':'✓')+'</span>'
       +'<span class="cat-ico" aria-hidden="true">'+catIcon(e)+'</span>'
-      +'<span class="cat-txt"><strong>'+esc(e.n)+'</strong><small>'+esc(sub)+'</small></span>'
-      +'<span class="cat-add">+ '+KIND_NAME[e.k]+'</span></button>';
+      +'<strong>'+esc(e.n)+'</strong><small aria-hidden="true">'+esc(e.s||(e.l?e.l+' de carga':e.g))+'</small></button>';
   });
   $('catalogList').innerHTML=html||'<div class="cat-empty">Nenhum item com esse nome. Tente outra palavra ou o filtro "Todos".</div>';
   $('catalogCount').textContent=list.length+(list.length===1?' item':' itens');
 }
-function openCatalog(){renderCatalog();openModal('catalogModal','catalogSearch');}
+function openCatalog(){renderCatalog();renderCatZones();openModal('catalogModal','catalogSearch');}
 $('openCatalogBtn').addEventListener('click',openCatalog);
 $('catalogClose').addEventListener('click',()=>closeModal('catalogModal'));
 $('catalogModal').addEventListener('click',e=>{if(e.target.id==='catalogModal')closeModal('catalogModal');});
@@ -2734,12 +2765,13 @@ $('catalogSearch').addEventListener('input',renderCatalog);
 $('catalogTiers').addEventListener('change',e=>{catTier=e.target.value;renderCatalog();$('catalogList').scrollTop=0;});
 $('catalogKinds').addEventListener('change',e=>{catKind=e.target.value;renderCatalog();$('catalogList').scrollTop=0;});
 const newUid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function addFromCatalog(e){
+function addFromCatalog(e,store){
   let d,body;
   if(e.k==='weapon'){d={name:e.n,load:e.l,dmg:e.dmg||'',range:'',ammo:e.ammo||'',target:'',desc:e.x};body=weaponBodyHTML(d);}
   else if(e.k==='armor'){d={name:e.n,load:e.l,cost:e.bonus,armortype:e.at,desc:e.x};body=armorBodyHTML(d);}
   else{d={name:e.n,load:e.l,rarity:String(e.t||1),size:e.sz,desc:e.x};body=itemBodyHTML(d);
     if(e.cap){d.cap=String(e.cap);d.cu=e.cu;d.uid=newUid();}}
+  if(store&&!e.cap)d.store=store;
   const card=makeCollCard({data:d,bodyHTML:body,onRemove:calcLoad});
   if(e.k==='weapon')card.classList.add('weapon-card');
   if(e.k==='armor')card.classList.add('armor-card');
@@ -2749,16 +2781,96 @@ function addFromCatalog(e){
   calcLoad();refreshStorage();
   return card;
 }
+// Quantas vezes cada item foi adicionado desde que a página abriu (o selo ✓ / 2× no quadrado)
+const catAdded={};
+function bagUsed(uid){
+  let t=0;INV_LISTS.forEach(id=>document.querySelectorAll('#'+id+' > .coll-card').forEach(c=>{
+    const st=c.querySelector('.f-store');if(st&&st.value===uid)t+=parseFloat((c.querySelector('.f-load')||{}).value)||0;}));
+  return Math.round(t*100)/100;
+}
+// Destinos do arraste: o próprio personagem e cada mochila
+function renderCatZones(){
+  const bags=storageList().filter(b=>b.cu==='carga');
+  $('catalogZones').innerHTML='<div class="cat-zone" data-uid=""><span class="z-ico" aria-hidden="true">🧍</span><span class="z-txt"><strong>Personagem</strong><small>fora da mochila</small></span></div>'
+    +bags.map(b=>{const u=bagUsed(b.uid);return '<div class="cat-zone'+(u>b.cap?' over-cap':'')+'" data-uid="'+esc(b.uid)+'"><span class="z-ico" aria-hidden="true">🎒</span><span class="z-txt"><strong>'+esc(b.name)+'</strong><small>'+u+' / '+b.cap+' de carga</small></span></div>';}).join('')
+    +(bags.length?'':'<span class="cat-zone-hint">Com uma mochila no Inventário, dá para arrastar o item direto para dentro dela.</span>');
+}
+function catAdd(tile,store,zone){
+  const i=+tile.dataset.i,e=ITEM_CATALOG[i];
+  if(store&&e.cap){showToast('Um armazenamento não vai dentro de outro: '+e.n+' ficou com o personagem');store='';}
+  addFromCatalog(e,store);
+  catAdded[i]=(catAdded[i]||0)+1;
+  const badge=tile.querySelector('.cat-badge');badge.hidden=false;badge.textContent=catAdded[i]>1?catAdded[i]+'×':'✓';
+  tile.classList.add('just');clearTimeout(tile._t);tile._t=setTimeout(()=>tile.classList.remove('just'),1400);
+  const bag=store&&storageList().find(b=>b.uid===store);
+  renderCatZones();
+  const z=$('catalogZones').querySelector('.cat-zone[data-uid="'+(store||'')+'"]');
+  if(z&&zone){z.classList.add('pulse');setTimeout(()=>z.classList.remove('pulse'),550);}
+  if(bag){const u=bagUsed(store);showToast('✓ '+e.n+' foi para '+bag.name+(u>bag.cap?' (passou do espaço: '+u+' / '+bag.cap+')':''));}
+  else showToast('✓ '+e.n+(e.cap?' (armazenamento liberado)':' foi para '+KIND_NAME[e.k]));
+  unsavedChanges=true;scheduleAutoSave();
+}
+let catDrag=null,catPending=null,catNoClickUntil=0;
 $('catalogList').addEventListener('click',ev=>{
-  const b=ev.target.closest('.cat-item');if(!b)return;
-  const e=ITEM_CATALOG[+b.dataset.i];
-  addFromCatalog(e);
-  const n=(+b.dataset.n||0)+1;b.dataset.n=n;
-  b.classList.add('just');b.querySelector('.cat-add').textContent='✓ '+(n>1?n+'× ':'')+'em '+KIND_NAME[e.k];
-  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('just'),1400);
-  showToast('✓ '+e.n+(e.cap?' (armazenamento liberado)':' foi para '+KIND_NAME[e.k]));
-  unsavedChanges=true;
+  const b=ev.target.closest('.cat-item');if(!b||Date.now()<catNoClickUntil)return;
+  catAdd(b,'',null);
 });
+// Arrastar: mouse começa ao mover 6px; no toque, segurar o dedo um instante (rolar a lista continua normal)
+function catDragStart(tile,x,y){
+  const r=tile.getBoundingClientRect(),g=tile.cloneNode(true);
+  g.classList.add('cat-ghost');g.classList.remove('just');g.removeAttribute('data-i');g.setAttribute('aria-hidden','true');
+  g.style.width=r.width+'px';g.style.height=r.height+'px';
+  document.body.appendChild(g);
+  catDrag={tile,ghost:g,dx:x-r.left,dy:y-r.top,zone:null};
+  tile.classList.add('dragging');$('catalogZones').classList.add('active');
+  catDragMove(x,y);
+}
+function catDragMove(x,y){
+  const d=catDrag;
+  d.ghost.style.transform='translate('+(x-d.dx)+'px,'+(y-d.dy)+'px) rotate(-3deg) scale(1.05)';
+  const el=document.elementFromPoint(x,y),z=el&&el.closest('.cat-zone');
+  if(z!==d.zone){if(d.zone)d.zone.classList.remove('over');if(z)z.classList.add('over');d.zone=z;}
+}
+function catDragEnd(drop){
+  const d=catDrag;catDrag=null;if(!d)return;
+  d.ghost.remove();d.tile.classList.remove('dragging');$('catalogZones').classList.remove('active');
+  if(d.zone)d.zone.classList.remove('over');
+  catNoClickUntil=Date.now()+400;
+  if(drop&&d.zone)catAdd(d.tile,d.zone.dataset.uid,d.zone);
+}
+$('catalogList').addEventListener('pointerdown',ev=>{
+  if(ev.pointerType==='touch'||ev.button!==0)return;
+  const t=ev.target.closest('.cat-item');if(t)catPending={tile:t,x:ev.clientX,y:ev.clientY};
+});
+document.addEventListener('pointermove',ev=>{
+  if(ev.pointerType==='touch')return;
+  if(catDrag){catDragMove(ev.clientX,ev.clientY);return;}
+  if(catPending&&Math.hypot(ev.clientX-catPending.x,ev.clientY-catPending.y)>6){const p=catPending;catPending=null;catDragStart(p.tile,ev.clientX,ev.clientY);}
+});
+document.addEventListener('pointerup',ev=>{if(ev.pointerType==='touch')return;catPending=null;if(catDrag)catDragEnd(true);});
+let catTouch=null;
+$('catalogList').addEventListener('touchstart',ev=>{
+  const t=ev.target.closest('.cat-item');if(!t||ev.touches.length>1)return;
+  const p=ev.touches[0];
+  catTouch={tile:t,x:p.clientX,y:p.clientY,timer:setTimeout(()=>{
+    if(!catTouch)return;catDragStart(t,catTouch.x,catTouch.y);try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
+  },280)};
+},{passive:true});
+$('catalogList').addEventListener('touchmove',ev=>{
+  if(!catTouch)return;const p=ev.touches[0];
+  if(catDrag){ev.preventDefault();catDragMove(p.clientX,p.clientY);return;}
+  if(Math.hypot(p.clientX-catTouch.x,p.clientY-catTouch.y)>8){clearTimeout(catTouch.timer);catTouch=null;}
+  else{catTouch.x=p.clientX;catTouch.y=p.clientY;}
+},{passive:false});
+function catTouchEnd(ev,drop){
+  if(!catTouch)return;clearTimeout(catTouch.timer);catTouch=null;
+  if(catDrag){if(ev.cancelable)ev.preventDefault();catDragEnd(drop);}
+}
+$('catalogList').addEventListener('touchend',ev=>catTouchEnd(ev,true));
+$('catalogList').addEventListener('touchcancel',ev=>catTouchEnd(ev,false));
+$('catalogList').addEventListener('contextmenu',ev=>{if(ev.target.closest('.cat-item'))ev.preventDefault();});
+// Esc durante o arraste só cancela o arraste (não fecha a lista)
+window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&catDrag){ev.stopPropagation();catPending=null;catDragEnd(false);}},true);
 
 // Cada cartão do Inventário pode estar guardado num armazenamento (mochila). Os campos novos ficam
 // em inputs escondidos; getData só grava os que têm valor, então fichas antigas não mudam ao abrir.
