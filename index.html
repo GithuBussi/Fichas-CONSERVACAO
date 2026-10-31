@@ -1161,7 +1161,15 @@ textarea.autogrow { resize: none; overflow: hidden; }
 .cat-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cat-item.t1 { --tc: #9aa0ad; } .cat-item.t2 { --tc: #5cbf60; } .cat-item.t3 { --tc: #4d9fff; }
 .cat-item.t4 { --tc: #a46cff; } .cat-item.t5 { --tc: #ff9f43; } .cat-item.t6 { --tc: #e6c229; }
-.cat-ico { font-size: 26px; line-height: 1; }
+.ic { width: 1.15em; height: 1.15em; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.22em; }
+.cat-ico { line-height: 0; color: color-mix(in srgb, var(--tc) 72%, var(--text)); }
+.cat-ico .ic { width: 30px; height: 30px; stroke-width: 1.6; }
+.cat-item.t1 .cat-ico { color: var(--text-2); }
+.cat-zone .z-ico .ic, .store-chip .sc-ico .ic { width: 22px; height: 22px; }
+.cat-zone .z-ico, .store-chip .sc-ico { line-height: 0; color: var(--text-2); }
+.coll-badge .ic { width: 13px; height: 13px; margin-right: 3px; }
+#openCatalogBtn .ic, #catalogTitle .ic { margin-right: 6px; }
+.cat-badge.have { background: color-mix(in srgb, var(--accent) 85%, #000); }
 .cat-item strong { font-size: 12px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .cat-item small { width: 100%; font-size: 10.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cat-tag { position: absolute; top: 6px; left: 7px; font-size: 9.5px; font-weight: 800; color: var(--tc); }
@@ -1172,7 +1180,7 @@ textarea.autogrow { resize: none; overflow: hidden; }
 .cat-ghost { position: fixed !important; top: 0; left: 0; z-index: 10003; margin: 0; pointer-events: none; opacity: .96; box-shadow: 0 14px 34px rgba(0,0,0,.45); transition: none !important; }
 .cat-zones { flex: 0 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
 .cat-zones::-webkit-scrollbar { display: none; }
-.cat-zone { flex: 1 0 136px; max-width: 220px; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 12px; border: 1.5px dashed var(--border); color: var(--text-2); transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.cat-zone { flex: 1 0 136px; max-width: 220px; font: inherit; text-align: left; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 12px; border: 1.5px dashed var(--border); color: var(--text-2); transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
 .cat-zone .z-ico { font-size: 20px; }
 .cat-zone .z-txt { min-width: 0; display: flex; flex-direction: column; }
 .cat-zone strong { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1182,6 +1190,19 @@ textarea.autogrow { resize: none; overflow: hidden; }
 .cat-zones.active { flex-wrap: wrap; overflow: visible; } /* durante o arraste, todas as mochilas à vista */
 .cat-zone.over { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); transform: scale(1.03); }
 .cat-zone.pulse { animation: zonePulse .5s ease; }
+.cat-zone[aria-pressed="true"] { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.cat-zone[aria-pressed="true"] .z-ico { color: var(--accent); }
+.cat-zone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.undo-bar { position: fixed; left: 50%; bottom: 24px; z-index: 10004; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px);
+  padding: 10px 10px 10px 16px; border-radius: 10px; background: var(--frame); color: var(--text); border: 1px solid var(--border);
+  box-shadow: 0 8px 28px rgba(0,0,0,.4); font-size: 13px; font-weight: 600;
+  opacity: 0; transform: translate(-50%, 16px); transition: opacity .22s ease, transform .22s ease; }
+.undo-bar.show { opacity: 1; transform: translate(-50%, 0); }
+.undo-bar[hidden] { display: none; }
+.undo-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.undo-bar button { flex: 0 0 auto; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.undo-bar button:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+@media (prefers-reduced-motion: reduce) { .undo-bar { transition: none; } }
 @keyframes zonePulse { 40% { transform: scale(1.05); border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); } }
 .cat-zone-hint { flex: 2 1 160px; align-self: center; font-size: 11px; line-height: 1.35; color: var(--muted); }
 @media (max-width: 480px) { .cat-zone { padding: 6px 8px; } .cat-zone .z-ico { font-size: 17px; } }
@@ -1536,7 +1557,7 @@ textarea.autogrow { resize: none; overflow: hidden; }
 </div>
 <div class="storage-bar" id="storageBar" aria-label="Armazenamentos" hidden></div>
 <div class="store-filter" id="storeFilter" hidden><span id="storeFilterTxt"></span><button type="button" id="storeFilterClear" title="Mostrar todos os itens de novo">✕ Mostrar tudo</button></div>
-<div class="catalog-row"><button type="button" class="s-btn" id="openCatalogBtn" title="Lista de armas, proteções e equipamentos do livro, por tier. Toque num item para trazer para o Inventário">📖 Itens do livro</button></div>
+<div class="catalog-row"><button type="button" class="s-btn" id="openCatalogBtn" title="Lista de armas, proteções e equipamentos do livro, por tier. Toque num item para trazer para o Inventário"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/></svg>Itens do livro</button></div>
 <h2><span class="ico">⚔</span>Armas</h2>
 <div id="weaponList" class="item-list"></div>
 <button class="add-btn" id="addWeaponBtn">+ Adicionar arma</button>
@@ -1724,16 +1745,19 @@ textarea.autogrow { resize: none; overflow: hidden; }
 </div>
 
 <!-- Confirmação (excluir personagens) -->
+<!-- Aviso com "Desfazer" (remover um cartão, adicionar um item do livro) -->
+<div class="undo-bar" id="undoBar" role="status" hidden><span id="undoText"></span><button type="button" id="undoBtn">Desfazer</button></div>
+
 <!-- Itens do livro: lista por tier com pesquisa; tocar manda o item para o Inventário -->
 <div class="modal" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle" hidden>
   <div class="modal-box catalog-box">
-    <div class="cat-head"><h3 id="catalogTitle">📖 Itens do livro</h3><button type="button" class="cat-x" id="catalogClose" title="Fechar" aria-label="Fechar a lista de itens">✕</button></div>
+    <div class="cat-head"><h3 id="catalogTitle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/></svg>Itens do livro</h3><button type="button" class="cat-x" id="catalogClose" title="Fechar" aria-label="Fechar a lista de itens">✕</button></div>
     <input type="search" id="catalogSearch" placeholder="Pesquisar pelo nome…" aria-label="Pesquisar item pelo nome" autocomplete="off">
     <div class="cat-filters" role="radiogroup" aria-label="Tier" id="catalogTiers"></div>
     <div class="cat-filters" role="radiogroup" aria-label="Tipo de item" id="catalogKinds"></div>
     <div class="cat-list" id="catalogList"></div>
     <div class="cat-zones" id="catalogZones" aria-label="Para onde vai o item"></div>
-    <p class="cat-foot"><span id="catalogCount" aria-live="polite"></span> · Toque para mandar ao Inventário, ou arraste até uma mochila.</p>
+    <p class="cat-foot"><span id="catalogCount" aria-live="polite"></span> · Toque no item para mandá-lo ao destino marcado embaixo, ou arraste até um destino. O número no canto é quantos você já tem.</p>
   </div>
 </div>
 
@@ -2722,13 +2746,18 @@ const KIND_LIST={weapon:'weaponList',armor:'armorList',item:'itemList'};
 const KIND_NAME={weapon:'Armas',armor:'Armaduras',item:'Itens'};
 const foldText=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const isMod=e=>/^Modifica/.test(e.g);
+const ICONS={sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',pistol:'<path d="M3 6h17v4h-8.5l-1.2 2.4H8.6L7 19H3.6l1.9-9H3z"/><path d="M10.3 12.4 9.5 10"/>',rifle:'<path d="M2 9.5h3.5l1-1.5H22v3h-7l-1.6 2H11l-1 4.5H7.2l1-4.5H5.5L2 15z"/><path d="M16 8V6.5"/>',crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',shield:'<path d="M12 3 19 6v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6z"/>',cloak:'<path d="M9 3h6l1.6 3.6L20 21H4L7.4 6.6z"/><path d="M9 3c0 2.1 1.3 3.6 3 3.6S15 5.1 15 3"/><path d="M12 6.6V21"/>',backpack:'<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M8 10h8"/>',quiver:'<path d="M6.5 11h11L16 21.5H8z"/><path d="M9.5 11 7.6 3.2"/><path d="M12 11V2.5"/><path d="M14.5 11l1.9-7.8"/><path d="M6.3 4.8 7.6 3.2l1.6 1.2"/><path d="M10.7 3.8 12 2.5l1.3 1.3"/><path d="M14.8 4.4l1.6-1.2 1.3 1.6"/><path d="M8.6 15h6.8"/>',cog:'<path d="M18.7 9.5 21.4 10.1V13.9L18.7 14.5 18.6 15 20 17.3 17.3 20 15 18.6 14.5 18.7 13.9 21.4H10.1L9.5 18.7 9 18.6 6.7 20 4 17.3 5.4 15 5.3 14.5 2.6 13.9V10.1L5.3 9.5 5.4 9 4 6.7 6.7 4 9 5.4 9.5 5.3 10.1 2.6H13.9L14.5 5.3 15 5.4 17.3 4 20 6.7 18.6 9z"/><circle cx="12" cy="12" r="3"/>',bomb:'<circle cx="11" cy="14" r="7"/><path d="m15.5 8.5 2-2"/><path d="M18 3.5V2M20.5 6H22M20 4l1-1"/>',flask:'<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/>',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',medkit:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/>',flame:'<path d="M12 3c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2.2-4.8.1 1.9 1 3 2.3 3.1C11.5 9 10.6 6.4 12 3z"/>',mountain:'<path d="m3 20 6.5-12 4 7 2.5-4L21 20z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',hammer:'<path d="m13.5 9.5-9 9a1.6 1.6 0 0 0 2.3 2.3l9-9"/><path d="M12 6.5 15.5 3l5.5 5.5-3.5 3.5z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',eyeoff:'<path d="m3 3 18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.4 3.1"/><path d="M6.6 6.6C4.2 8.2 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',person:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',book:'<path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/>'};
+const ico=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.box)+'</svg>';
+// Ícone pelo grupo do item na planilha
+const GROUP_ICON=[[/Pistola|Revolver/,'pistol'],[/distância/,'rifle'],[/Lend/,'crown'],[/^Manto/,'cloak'],[/^Armadura/,'shield'],
+  [/^Modifica/,'cog'],[/Mochila/,'backpack'],[/Utilitários/,'bomb'],[/Veneno/,'flask'],[/Ferramentas/,'wrench'],[/Tecnologia/,'chip'],
+  [/Recuperação|Médicos/,'medkit'],[/Sobrevivência/,'flame'],[/Escalada/,'mountain'],[/Investigação/,'search'],[/Construção/,'hammer'],
+  [/Proteção e/,'shield'],[/Arrombamento/,'lock'],[/Camuflagem/,'eyeoff'],[/Corpo a corpo/,'sword']];
 function catIcon(e){
-  if(e.cap)return e.cu==='carga'?'🎒':'🏹';
-  if(e.k==='weapon')return /dist/i.test(e.g)?'🔫':(/Lend/.test(e.g)?'✨':'🗡');
-  if(e.k==='armor')return e.at==='manto'?'🧥':'🛡';
-  return isMod(e)?'⚙':'🧰';
+  if(e.cap)return ico(e.cu==='carga'?'backpack':'quiver');
+  const m=GROUP_ICON.find(([re])=>re.test(e.g));return ico(m?m[1]:'box');
 }
-const storeIcon=cu=>cu==='carga'?'🎒':'🏹';
+const storeIcon=cu=>ico(cu==='carga'?'backpack':'quiver');
 let catTier='all',catKind='all';
 $('catalogTiers').innerHTML=[['all','Todos'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Tier 5'],['6','Tier 6']]
   .map(([v,t],i)=>'<label><input type="radio" name="catTier" value="'+v+'"'+(i?'':' checked')+'><span>'+t+'</span></label>').join('');
@@ -2742,22 +2771,22 @@ function renderCatalog(){
     if(catKind!=='all'&&catKind!=='mod'&&(e.k!==catKind||(catKind==='item'&&isMod(e))))return false;
     return !q||foldText(e.n).includes(q)||foldText(e.g).includes(q);
   }).sort((a,b)=>(a.e.t||9)-(b.e.t||9)||a.e.n.localeCompare(b.e.n,'pt'));
-  let html='',last=null;
+  let html='',last=null;const have=invCounts();
   list.forEach(({e,i})=>{
     if(e.t!==last){last=e.t;html+='<div class="cat-tier">'+(e.t?'Tier '+e.t:'Sem tier')+'</div>';}
     const sub=[e.g,e.l?e.l+' de carga':'',e.s].filter(Boolean).join(' · ');
-    const n=catAdded[i]||0;
+    const n=have[e.k+'|'+foldText(e.n)]||0;
     html+='<button type="button" class="cat-item t'+e.t+'" data-i="'+i+'" title="'+esc(e.n)+' · '+esc(sub)+'. Toque para mandar a '+KIND_NAME[e.k]+', ou arraste até uma mochila"'
       +' aria-label="'+esc(e.n)+', '+esc(sub)+'. Mandar para '+KIND_NAME[e.k]+'">'
       +'<span class="cat-tag" aria-hidden="true">'+(e.t?'T'+e.t:'—')+'</span>'
-      +'<span class="cat-badge" aria-hidden="true"'+(n?'':' hidden')+'>'+(n>1?n+'×':'✓')+'</span>'
+      +'<span class="cat-badge have" aria-hidden="true"'+(n?'':' hidden')+'>'+n+'</span>'
       +'<span class="cat-ico" aria-hidden="true">'+catIcon(e)+'</span>'
       +'<strong>'+esc(e.n)+'</strong><small aria-hidden="true">'+esc(e.s||(e.l?e.l+' de carga':e.g))+'</small></button>';
   });
   $('catalogList').innerHTML=html||'<div class="cat-empty">Nenhum item com esse nome. Tente outra palavra ou o filtro "Todos".</div>';
   $('catalogCount').textContent=list.length+(list.length===1?' item':' itens');
 }
-function openCatalog(){renderCatalog();renderCatZones();openModal('catalogModal','catalogSearch');}
+function openCatalog(){calcLoad();renderCatalog();renderCatZones();openModal('catalogModal','catalogSearch');}
 $('openCatalogBtn').addEventListener('click',openCatalog);
 $('catalogClose').addEventListener('click',()=>closeModal('catalogModal'));
 $('catalogModal').addEventListener('click',e=>{if(e.target.id==='catalogModal')closeModal('catalogModal');});
@@ -2781,39 +2810,65 @@ function addFromCatalog(e,store){
   calcLoad();refreshStorage();
   return card;
 }
-// Quantas vezes cada item foi adicionado desde que a página abriu (o selo ✓ / 2× no quadrado)
-const catAdded={};
+// Quantos de cada item o personagem tem agora (o número no canto do quadrado). Conta pelo nome,
+// em Armas, Armaduras ou Itens: remover o cartão no Inventário faz o número baixar.
+function invCounts(){
+  const m={};
+  Object.entries(KIND_LIST).forEach(([k,id])=>document.querySelectorAll('#'+id+' > .coll-card .f-name').forEach(n=>{
+    const key=k+'|'+foldText(n.value.trim());m[key]=(m[key]||0)+1;}));
+  return m;
+}
+function updateCatBadges(){
+  const have=invCounts();
+  document.querySelectorAll('#catalogList .cat-item').forEach(t=>{
+    const e=ITEM_CATALOG[+t.dataset.i],n=have[e.k+'|'+foldText(e.n)]||0,b=t.querySelector('.cat-badge');
+    b.hidden=!n;b.textContent=n;t.setAttribute('aria-label',t.getAttribute('aria-label').replace(/ Você tem \d+\.$/,'')+(n?' Você tem '+n+'.':''));
+  });
+}
 function bagUsed(uid){
   let t=0;INV_LISTS.forEach(id=>document.querySelectorAll('#'+id+' > .coll-card').forEach(c=>{
     const st=c.querySelector('.f-store');if(st&&st.value===uid)t+=parseFloat((c.querySelector('.f-load')||{}).value)||0;}));
   return Math.round(t*100)/100;
 }
 // Destinos do arraste: o próprio personagem e cada mochila
+// O destino marcado recebe os itens tocados; arrastar manda para o destino onde soltar.
+let catDest='';
 function renderCatZones(){
   const bags=storageList().filter(b=>b.cu==='carga');
-  $('catalogZones').innerHTML='<div class="cat-zone" data-uid=""><span class="z-ico" aria-hidden="true">🧍</span><span class="z-txt"><strong>Personagem</strong><small>fora da mochila</small></span></div>'
-    +bags.map(b=>{const u=bagUsed(b.uid);return '<div class="cat-zone'+(u>b.cap?' over-cap':'')+'" data-uid="'+esc(b.uid)+'"><span class="z-ico" aria-hidden="true">🎒</span><span class="z-txt"><strong>'+esc(b.name)+'</strong><small>'+u+' / '+b.cap+' de carga</small></span></div>';}).join('')
-    +(bags.length?'':'<span class="cat-zone-hint">Com uma mochila no Inventário, dá para arrastar o item direto para dentro dela.</span>');
+  if(catDest&&!bags.some(b=>b.uid===catDest))catDest='';
+  const cur=$('loadCurrentOut').textContent,lim=$('loadLimitOut').textContent,over=parseFloat(cur)>parseFloat(lim);
+  const zone=(uid,icon,name,sub,cls)=>'<button type="button" class="cat-zone'+(cls||'')+'" data-uid="'+esc(uid)+'" aria-pressed="'+(catDest===uid)+'"'
+    +' title="Marcar como destino: os itens tocados vão para '+esc(name)+'"><span class="z-ico" aria-hidden="true">'+ico(icon)+'</span>'
+    +'<span class="z-txt"><strong>'+esc(name)+'</strong><small>'+sub+'</small></span></button>';
+  $('catalogZones').innerHTML=zone('','person','Personagem','carga '+esc(cur)+' / '+esc(lim),over?' over-cap':'')
+    +bags.map(b=>{const u=bagUsed(b.uid);return zone(b.uid,'backpack',b.name,u+' / '+b.cap+' de carga',u>b.cap?' over-cap':'');}).join('')
+    +(bags.length?'':'<span class="cat-zone-hint">Com uma mochila no Inventário, dá para mandar o item direto para dentro dela.</span>');
 }
+$('catalogZones').addEventListener('click',ev=>{
+  const z=ev.target.closest('.cat-zone');if(!z||catDrag)return;
+  catDest=z.dataset.uid;renderCatZones();
+  const nz=$('catalogZones').querySelector('.cat-zone[data-uid="'+(catDest||'')+'"]');if(nz)nz.focus({preventScroll:true});
+});
 function catAdd(tile,store,zone){
   const i=+tile.dataset.i,e=ITEM_CATALOG[i];
   if(store&&e.cap){showToast('Um armazenamento não vai dentro de outro: '+e.n+' ficou com o personagem');store='';}
-  addFromCatalog(e,store);
-  catAdded[i]=(catAdded[i]||0)+1;
-  const badge=tile.querySelector('.cat-badge');badge.hidden=false;badge.textContent=catAdded[i]>1?catAdded[i]+'×':'✓';
+  const card=addFromCatalog(e,store);
+  updateCatBadges();
   tile.classList.add('just');clearTimeout(tile._t);tile._t=setTimeout(()=>tile.classList.remove('just'),1400);
   const bag=store&&storageList().find(b=>b.uid===store);
   renderCatZones();
   const z=$('catalogZones').querySelector('.cat-zone[data-uid="'+(store||'')+'"]');
-  if(z&&zone){z.classList.add('pulse');setTimeout(()=>z.classList.remove('pulse'),550);}
-  if(bag){const u=bagUsed(store);showToast('✓ '+e.n+' foi para '+bag.name+(u>bag.cap?' (passou do espaço: '+u+' / '+bag.cap+')':''));}
-  else showToast('✓ '+e.n+(e.cap?' (armazenamento liberado)':' foi para '+KIND_NAME[e.k]));
+  if(z){z.classList.add('pulse');setTimeout(()=>z.classList.remove('pulse'),550);}
+  let msg;
+  if(bag){const u=bagUsed(store);msg='✓ '+e.n+' foi para '+bag.name+(u>bag.cap?' (passou do espaço: '+u+' / '+bag.cap+')':'');}
+  else msg='✓ '+e.n+(e.cap?' entrou (armazenamento liberado)':' foi para '+KIND_NAME[e.k]);
+  showUndo(msg,()=>{card.remove();calcLoad();refreshStorage();updateCatBadges();renderCatZones();unsavedChanges=true;scheduleAutoSave();showToast('↶ '+e.n+' saiu do Inventário');});
   unsavedChanges=true;scheduleAutoSave();
 }
 let catDrag=null,catPending=null,catNoClickUntil=0;
 $('catalogList').addEventListener('click',ev=>{
   const b=ev.target.closest('.cat-item');if(!b||Date.now()<catNoClickUntil)return;
-  catAdd(b,'',null);
+  catAdd(b,catDest,null);
 });
 // Arrastar: mouse começa ao mover 6px; no toque, segurar o dedo um instante (rolar a lista continua normal)
 function catDragStart(tile,x,y){
@@ -2895,8 +2950,10 @@ function decorateInv(card,d){
 }
 function withStore(arr,listId){
   const cards=document.querySelectorAll('#'+listId+' .coll-card');
+  const live=new Set(Array.from(document.querySelectorAll('#itemList .store-card .f-uid')).map(i=>i.value));
   arr.forEach((o,i)=>{const c=cards[i];if(!c)return;
     ['uid','cu','cap','fill','store'].forEach(f=>{const el=c.querySelector(':scope > .coll-body .f-'+f);if(el&&el.value!=='')o[f]=el.value;});
+    if(o.store&&!live.has(o.store))delete o.store; // mochila não existe mais
   });
   return arr;
 }
@@ -2921,20 +2978,21 @@ function refreshStorage(){
     if(!c._inv)decorateInv(c,c._data);
     const row=c.querySelector('.store-row');if(!row)return;
     const hid=row.querySelector('.f-store'),sel=row.querySelector('.store-select');
-    // Armazenamento apagado: o item volta a ficar com o personagem
-    if(hid.value&&!(byUid[hid.value]&&byUid[hid.value].cu==='carga'))hid.value='';
-    const opts='<option value="">Com o personagem</option>'+bags.map(b=>'<option value="'+esc(b.uid)+'">'+storeIcon(b.cu)+' '+esc(b.name)+'</option>').join('');
+    // Mochila apagada: o item conta como "com o personagem", mas o vínculo fica guardado no cartão
+    // até salvar (withStore não grava vínculo órfão), para o "Desfazer" devolver tudo para dentro dela
+    const where=hid.value&&byUid[hid.value]&&byUid[hid.value].cu==='carga'?hid.value:'';
+    const opts='<option value="">Com o personagem</option>'+bags.map(b=>'<option value="'+esc(b.uid)+'">'+esc(b.name)+'</option>').join('');
     if(sel._opts!==opts){sel.innerHTML=opts;sel._opts=opts;}
-    sel.value=hid.value;
+    sel.value=where;
     row.hidden=!bags.length;
-    if(hid.value)byUid[hid.value].used+=parseFloat((c.querySelector('.f-load')||{}).value)||0;
-    c.classList.toggle('store-hidden',!!storeFilterUid&&hid.value!==storeFilterUid);
+    if(where)byUid[where].used+=parseFloat((c.querySelector('.f-load')||{}).value)||0;
+    c.classList.toggle('store-hidden',!!storeFilterUid&&where!==storeFilterUid);
   }));
   stores.forEach(s=>{
     s.used=Math.round(s.used*100)/100;
     const val=s.cu==='carga'?s.used:s.fill;
     const u=s.card.querySelector('.store-used');if(u){u.textContent=val+' / '+s.cap;u.classList.toggle('over',val>s.cap);}
-    s.card.querySelector('.coll-badge').textContent=storeIcon(s.cu)+' '+val+'/'+s.cap;
+    s.card.querySelector('.coll-badge').innerHTML=storeIcon(s.cu)+esc(val+'/'+s.cap);
     s.card.classList.toggle('store-hidden',!!storeFilterUid&&s.uid!==storeFilterUid);
     s.val=val;
   });
@@ -2970,9 +3028,45 @@ document.addEventListener('change',ev=>{
 });
 INV_LISTS.forEach(id=>{
   const l=$(id);
-  new MutationObserver(queueStorageRefresh).observe(l,{childList:true});
+  new MutationObserver(muts=>{
+    if(storeFilterUid){
+      const added=muts.flatMap(m=>Array.from(m.addedNodes)).filter(n=>n.classList&&n.classList.contains('coll-card'));
+      if(added.some(n=>{const st=n.querySelector('.f-store');return !st||st.value!==storeFilterUid;}))storeFilterUid='';
+    }
+    queueStorageRefresh();
+  }).observe(l,{childList:true});
   l.addEventListener('input',queueStorageRefresh);
 });
+
+/* ===== DESFAZER ===== */
+// Um aviso por vez; trocar de personagem cancela (o cartão guardado era do personagem anterior)
+let undoFn=null,undoTimer=null;
+function showUndo(msg,fn){
+  const b=$('undoBar'),t=$('toastBox');if(t)t.classList.remove('show');
+  $('undoText').textContent=msg;undoFn=fn;b.hidden=false;
+  clearTimeout(undoTimer);setTimeout(()=>b.classList.add('show'),10);
+  undoTimer=setTimeout(hideUndo,8000);
+}
+function hideUndo(){
+  const b=$('undoBar');undoFn=null;clearTimeout(undoTimer);b.classList.remove('show');
+  setTimeout(()=>{if(!b.classList.contains('show'))b.hidden=true;},260);
+}
+$('undoBtn').addEventListener('click',()=>{const f=undoFn;hideUndo();if(f)f();});
+// Remover um cartão (arma, item, habilidade, contato...) mostra "Desfazer": o cartão volta igual, no mesmo lugar
+document.addEventListener('click',ev=>{
+  const rm=ev.target.closest('.coll-card > .coll-body > .remove-btn');if(!rm)return;
+  const card=rm.closest('.coll-card'),list=card.parentElement;if(!list||!list.classList.contains('item-list'))return;
+  const next=card.nextElementSibling,name=((card.querySelector('.f-name')||{}).value||'').trim()||'Cartão';
+  setTimeout(()=>{
+    if(card.isConnected)return;
+    showUndo('"'+name+'" removido',()=>{
+      list.insertBefore(card,next&&next.parentElement===list?next:null);
+      calcLoad();queueStorageRefresh();
+      if(list.id==='contactList'&&typeof rebuildCategoryFilter==='function')rebuildCategoryFilter();
+      unsavedChanges=true;scheduleAutoSave();showToast('↶ '+name+' voltou');
+    });
+  },0);
+},true);
 
 /* ===== CONTATOS ===== */
 function contactBodyHTML(d){
@@ -3308,6 +3402,7 @@ function loadFromData(data){
   if(data.weapons)restoreCollList('weaponList',data.weapons,weaponBodyHTML,'weapon-card',calcLoad);
   if(data.armors)restoreCollList('armorList',data.armors,armorBodyHTML,'armor-card',calcLoad);
   if(data.items)restoreCollList('itemList',data.items,itemBodyHTML,null,calcLoad);
+  hideUndo();storeFilterUid=''; // aviso e filtro valiam para a ficha anterior
   $('loadAttr').value=data.loadAttr||'FOR';$('loadMult').value=data.loadMult??2;$('loadBonus').value=data.loadBonus??0;calcLoad();
   $('money').value=data.money??0;$('moneyQuick').value=0;$('moneyInfo').textContent='';
   $('famaLevel').value=data.fama??0;updateFama();
