@@ -1231,6 +1231,73 @@ textarea.autogrow { resize: none; overflow: hidden; }
 .coll-card.store-hidden { display: none; }
 .load-note { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
 .load-note:empty { display: none; }
+/* ✕ no cabeçalho do cartão do Inventário: remove sem abrir (com Desfazer) */
+.coll-x { flex: 0 0 auto; width: 26px; height: 26px; padding: 0; margin-left: 2px; border-radius: 7px; border: 1px solid transparent; background: transparent;
+  color: var(--muted); display: inline-flex; align-items: center; justify-content: center; opacity: .6; cursor: pointer; transition: opacity .15s ease, color .15s ease, border-color .15s ease, background-color .15s ease; }
+.coll-x .ic { width: 14px; height: 14px; }
+.coll-x:hover, .coll-x:focus-visible { opacity: 1; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.coll-x:focus-visible { outline: 2px solid var(--danger); outline-offset: 1px; }
+/* Armazenamentos flutuantes: um ícone redondo por mochila/aljava, preso à borda da tela (ímã) */
+.store-fabs { position: fixed; inset: 0; z-index: 8550; pointer-events: none; }
+.store-fabs[hidden] { display: none; }
+.store-fab { position: absolute; left: 0; top: 0; width: 52px; height: 52px; padding: 0; border-radius: 50%; pointer-events: auto; touch-action: none;
+  display: flex; align-items: center; justify-content: center; background: var(--frame); border: 1px solid var(--border); color: var(--text);
+  box-shadow: 0 6px 20px rgba(0,0,0,.4); cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  transition: transform .45s cubic-bezier(.2,1.35,.4,1), opacity .25s ease, scale .25s ease, border-color .15s ease, box-shadow .2s ease; }
+.store-fab:hover, .store-fab[aria-expanded="true"] { border-color: var(--accent); }
+.store-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.store-fab.enter { opacity: 0; scale: .5; }
+.store-fab.dragging { transition: none; cursor: grabbing; scale: 1.08; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.store-fab.drop-over { border-color: var(--ok); scale: 1.16; }
+body.card-dragging .store-fab { border-color: color-mix(in srgb, var(--ok) 60%, var(--border)); animation: fabWait 1s ease-in-out infinite; }
+@keyframes fabWait { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 25%, transparent), 0 6px 20px rgba(0,0,0,.4); } }
+.sf-ring { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); pointer-events: none; }
+.sf-track { fill: none; stroke: var(--track); stroke-width: 2.6; }
+.sf-fill { fill: none; stroke: var(--ok); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray .4s ease, stroke .3s ease; }
+.store-fab.full .sf-fill { stroke: #e0b020; }
+.store-fab.over .sf-fill { stroke: var(--danger); }
+.sf-ico { line-height: 0; pointer-events: none; }
+.sf-ico .ic { width: 22px; height: 22px; }
+.sf-val { position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px; pointer-events: none;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.store-fab.over .sf-val { color: var(--danger); }
+body.hide-floaters .store-fab { opacity: 0; pointer-events: none; }
+body:has(.modal:not([hidden])) #storeFabs, body:has(.modal:not([hidden])) #storePop { display: none; }
+/* Janelinha da mochila */
+.store-pop { position: fixed; z-index: 8800; max-height: min(72vh, 560px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px; border-radius: 14px; background: var(--frame); border: 1px solid var(--border); color: var(--text); box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  opacity: 0; transform: scale(.96); transition: opacity .18s ease, transform .18s ease; }
+.store-pop.show { opacity: 1; transform: none; }
+.store-pop[hidden] { display: none; }
+.sp-head { display: flex; align-items: center; gap: 8px; }
+.sp-head .sp-hico { line-height: 0; color: var(--accent); }
+.sp-head .sp-hico .ic { width: 22px; height: 22px; }
+.sp-head h4 { flex: 1; min-width: 0; font-size: 14.5px; overflow-wrap: anywhere; }
+.sp-cap { font-size: 12px; color: var(--text-2); display: flex; flex-direction: column; gap: 5px; }
+.sp-cap.over { color: var(--danger); }
+.sp-bar { display: block; height: 5px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.sp-bar i { display: block; height: 100%; border-radius: 3px; background: var(--ok); transition: width .3s ease, background-color .3s ease; }
+.sp-cap.full .sp-bar i { background: #e0b020; }
+.sp-cap.over .sp-bar i { background: var(--danger); }
+.sp-sec { margin-top: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.sp-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--border); }
+.sp-row .sp-ico { line-height: 0; color: var(--text-2); }
+.sp-row .sp-ico .ic { width: 18px; height: 18px; }
+.sp-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.sp-name small { font-size: 10.5px; font-weight: 400; color: var(--text-2); }
+.sp-act { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-2); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+.sp-act:hover { border-color: var(--accent); color: var(--text); }
+.sp-act .ic { width: 13px; height: 13px; }
+.sp-empty { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.sp-count { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 0; }
+.sp-count button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 20px; font-weight: 700; cursor: pointer; }
+.sp-count button:hover { border-color: var(--accent); }
+.sp-count input { width: 70px; font-size: 18px; font-weight: 800; }
+.sp-count span { font-size: 12px; color: var(--text-2); }
+.sp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.sp-link { padding: 0; border: none; background: none; color: var(--accent); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .store-fab, .store-pop { transition: opacity .15s ease; } body.card-dragging .store-fab { animation: none; } }
 
 </style>
 </head>
@@ -1746,6 +1813,8 @@ textarea.autogrow { resize: none; overflow: hidden; }
 
 <!-- Confirmação (excluir personagens) -->
 <!-- Aviso com "Desfazer" (remover um cartão, adicionar um item do livro) -->
+<div class="store-fabs" id="storeFabs" aria-label="Armazenamentos" hidden></div>
+<div class="store-pop" id="storePop" role="dialog" aria-labelledby="storePopTitle" hidden></div>
 <div class="undo-bar" id="undoBar" role="status" hidden><span id="undoText"></span><button type="button" id="undoBtn">Desfazer</button></div>
 
 <!-- Itens do livro: lista por tier com pesquisa; tocar manda o item para o Inventário -->
@@ -2746,7 +2815,7 @@ const KIND_LIST={weapon:'weaponList',armor:'armorList',item:'itemList'};
 const KIND_NAME={weapon:'Armas',armor:'Armaduras',item:'Itens'};
 const foldText=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const isMod=e=>/^Modifica/.test(e.g);
-const ICONS={sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',pistol:'<path d="M3 6h17v4h-8.5l-1.2 2.4H8.6L7 19H3.6l1.9-9H3z"/><path d="M10.3 12.4 9.5 10"/>',rifle:'<path d="M2 9.5h3.5l1-1.5H22v3h-7l-1.6 2H11l-1 4.5H7.2l1-4.5H5.5L2 15z"/><path d="M16 8V6.5"/>',crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',shield:'<path d="M12 3 19 6v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6z"/>',cloak:'<path d="M9 3h6l1.6 3.6L20 21H4L7.4 6.6z"/><path d="M9 3c0 2.1 1.3 3.6 3 3.6S15 5.1 15 3"/><path d="M12 6.6V21"/>',backpack:'<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M8 10h8"/>',quiver:'<path d="M6.5 11h11L16 21.5H8z"/><path d="M9.5 11 7.6 3.2"/><path d="M12 11V2.5"/><path d="M14.5 11l1.9-7.8"/><path d="M6.3 4.8 7.6 3.2l1.6 1.2"/><path d="M10.7 3.8 12 2.5l1.3 1.3"/><path d="M14.8 4.4l1.6-1.2 1.3 1.6"/><path d="M8.6 15h6.8"/>',cog:'<path d="M18.7 9.5 21.4 10.1V13.9L18.7 14.5 18.6 15 20 17.3 17.3 20 15 18.6 14.5 18.7 13.9 21.4H10.1L9.5 18.7 9 18.6 6.7 20 4 17.3 5.4 15 5.3 14.5 2.6 13.9V10.1L5.3 9.5 5.4 9 4 6.7 6.7 4 9 5.4 9.5 5.3 10.1 2.6H13.9L14.5 5.3 15 5.4 17.3 4 20 6.7 18.6 9z"/><circle cx="12" cy="12" r="3"/>',bomb:'<circle cx="11" cy="14" r="7"/><path d="m15.5 8.5 2-2"/><path d="M18 3.5V2M20.5 6H22M20 4l1-1"/>',flask:'<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/>',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',medkit:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/>',flame:'<path d="M12 3c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2.2-4.8.1 1.9 1 3 2.3 3.1C11.5 9 10.6 6.4 12 3z"/>',mountain:'<path d="m3 20 6.5-12 4 7 2.5-4L21 20z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',hammer:'<path d="m13.5 9.5-9 9a1.6 1.6 0 0 0 2.3 2.3l9-9"/><path d="M12 6.5 15.5 3l5.5 5.5-3.5 3.5z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',eyeoff:'<path d="m3 3 18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.4 3.1"/><path d="M6.6 6.6C4.2 8.2 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',person:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',book:'<path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/>'};
+const ICONS={sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',pistol:'<path d="M3 6h17v4h-8.5l-1.2 2.4H8.6L7 19H3.6l1.9-9H3z"/><path d="M10.3 12.4 9.5 10"/>',rifle:'<path d="M2 9.5h3.5l1-1.5H22v3h-7l-1.6 2H11l-1 4.5H7.2l1-4.5H5.5L2 15z"/><path d="M16 8V6.5"/>',crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',shield:'<path d="M12 3 19 6v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6z"/>',cloak:'<path d="M9 3h6l1.6 3.6L20 21H4L7.4 6.6z"/><path d="M9 3c0 2.1 1.3 3.6 3 3.6S15 5.1 15 3"/><path d="M12 6.6V21"/>',backpack:'<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M8 10h8"/>',quiver:'<path d="M6.5 11h11L16 21.5H8z"/><path d="M9.5 11 7.6 3.2"/><path d="M12 11V2.5"/><path d="M14.5 11l1.9-7.8"/><path d="M6.3 4.8 7.6 3.2l1.6 1.2"/><path d="M10.7 3.8 12 2.5l1.3 1.3"/><path d="M14.8 4.4l1.6-1.2 1.3 1.6"/><path d="M8.6 15h6.8"/>',cog:'<path d="M18.7 9.5 21.4 10.1V13.9L18.7 14.5 18.6 15 20 17.3 17.3 20 15 18.6 14.5 18.7 13.9 21.4H10.1L9.5 18.7 9 18.6 6.7 20 4 17.3 5.4 15 5.3 14.5 2.6 13.9V10.1L5.3 9.5 5.4 9 4 6.7 6.7 4 9 5.4 9.5 5.3 10.1 2.6H13.9L14.5 5.3 15 5.4 17.3 4 20 6.7 18.6 9z"/><circle cx="12" cy="12" r="3"/>',bomb:'<circle cx="11" cy="14" r="7"/><path d="m15.5 8.5 2-2"/><path d="M18 3.5V2M20.5 6H22M20 4l1-1"/>',flask:'<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/>',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',medkit:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/>',flame:'<path d="M12 3c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2.2-4.8.1 1.9 1 3 2.3 3.1C11.5 9 10.6 6.4 12 3z"/>',mountain:'<path d="m3 20 6.5-12 4 7 2.5-4L21 20z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',hammer:'<path d="m13.5 9.5-9 9a1.6 1.6 0 0 0 2.3 2.3l9-9"/><path d="M12 6.5 15.5 3l5.5 5.5-3.5 3.5z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',eyeoff:'<path d="m3 3 18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.4 3.1"/><path d="M6.6 6.6C4.2 8.2 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',person:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',takeout:'<path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',putin:'<path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',book:'<path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/>'};
 const ico=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.box)+'</svg>';
 // Ícone pelo grupo do item na planilha
 const GROUP_ICON=[[/Pistola|Revolver/,'pistol'],[/distância/,'rifle'],[/Lend/,'crown'],[/^Manto/,'cloak'],[/^Armadura/,'shield'],
@@ -2933,6 +3002,10 @@ function hiddenInput(cls,v){const i=document.createElement('input');i.type='hidd
 function decorateInv(card,d){
   if(card._inv)return;card._inv=true;d=d||card._data||{};
   const body=card.querySelector('.coll-body'),rm=body.querySelector('.remove-btn');
+  const hdr=card.querySelector('.coll-header'),x=document.createElement('button');
+  x.type='button';x.className='coll-x';x.innerHTML=ico('x');x.title='Remover (dá para desfazer)';x.setAttribute('aria-label','Remover este item');
+  x.addEventListener('click',e=>{e.stopPropagation();if(rm)rm.click();});
+  hdr.appendChild(x);
   if(d.cap){
     card.classList.add('store-card');
     body.appendChild(hiddenInput('f-uid',d.uid||newUid()));body.appendChild(hiddenInput('f-cu',d.cu||'carga'));
@@ -3011,6 +3084,7 @@ function refreshStorage(){
   const f=byUid[storeFilterUid];
   $('storeFilter').hidden=!f;
   if(f)$('storeFilterTxt').textContent='Mostrando só o que está em '+f.name+'.';
+  renderStoreFabs(stores);
   calcLoad();
 }
 $('storageBar').addEventListener('click',ev=>{
@@ -3037,6 +3111,166 @@ INV_LISTS.forEach(id=>{
   }).observe(l,{childList:true});
   l.addEventListener('input',queueStorageRefresh);
 });
+
+/* ===== MOCHILAS FLUTUANTES ===== */
+// Cada armazenamento vira um ícone redondo na lateral da tela. Arrastar e soltar: ele gruda na borda
+// mais próxima (ímã) e a posição fica guardada neste navegador. Tocar abre a janelinha da mochila.
+// No computador, dá também para arrastar um cartão do Inventário até o ícone para guardar o item.
+const FAB=52;
+let fabPos={},popUid='';
+try{fabPos=JSON.parse(localStorage.getItem('rpgStorePos')||'{}')||{};}catch(e){fabPos={};}
+const vw=()=>document.documentElement.clientWidth||innerWidth;
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fabXY(uid,i){
+  const p=fabPos[uid]||{side:'r',y:Math.min(.22+i*.13,.68)},W=vw(),H=innerHeight;
+  return {x:p.side==='l'?12:W-FAB-12,y:clampN(p.y*H,64,Math.max(64,H-FAB-110)),side:p.side};
+}
+function placeFab(b,i){const q=fabXY(b.dataset.uid,i);b.style.transform='translate('+q.x+'px,'+q.y+'px)';b.dataset.side=q.side;}
+function renderStoreFabs(stores){
+  const wrap=$('storeFabs'),keep=new Set();
+  stores.forEach((s,i)=>{
+    keep.add(s.uid);
+    let b=Array.from(wrap.children).find(x=>x.dataset.uid===s.uid);
+    if(!b){
+      b=document.createElement('button');b.type='button';b.className='store-fab enter';b.dataset.uid=s.uid;
+      b.innerHTML='<svg class="sf-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="sf-track" cx="18" cy="18" r="15.915"/><circle class="sf-fill" cx="18" cy="18" r="15.915"/></svg><span class="sf-ico" aria-hidden="true"></span><span class="sf-val" aria-hidden="true"></span>';
+      wrap.appendChild(b);bindFab(b);placeFab(b,i);setTimeout(()=>b.classList.remove('enter'),30);
+    }
+    const unit=s.cu==='carga'?'de carga':s.cu,pct=s.cap?Math.min(100,Math.round(s.val/s.cap*100)):0;
+    b.querySelector('.sf-fill').style.strokeDasharray=pct+' 100';
+    b.querySelector('.sf-ico').innerHTML=storeIcon(s.cu);
+    b.querySelector('.sf-val').textContent=s.val+'/'+s.cap;
+    b.classList.toggle('over',s.val>s.cap);b.classList.toggle('full',!!s.cap&&s.val>=s.cap&&s.val<=s.cap);
+    b.title=s.name+': '+s.val+' / '+s.cap+' '+unit+'. Toque para abrir; arraste para mudar de lugar';
+    b.setAttribute('aria-label',s.name+', '+s.val+' de '+s.cap+' '+unit+'. Abrir');
+    b.setAttribute('aria-expanded',popUid===s.uid?'true':'false');
+    b._i=i;if(!b._drag)placeFab(b,i);
+  });
+  Array.from(wrap.children).forEach(b=>{if(!keep.has(b.dataset.uid))b.remove();});
+  wrap.hidden=!stores.length;
+  if(popUid){if(keep.has(popUid))renderStorePop();else closeStorePop(false);}
+}
+function draggedInvCard(){return document.querySelector('#weaponList > .coll-card.dragging, #armorList > .coll-card.dragging, #itemList > .coll-card.dragging:not(.store-card)');}
+function bagByUid(uid){return storageList().find(b=>b.uid===uid);}
+function bindFab(b){
+  let st=null;
+  b.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;const r=b.getBoundingClientRect();
+    st={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};
+    try{b.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  b.addEventListener('pointermove',e=>{
+    if(!st)return;
+    if(!st.moved){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)<6)return;st.moved=true;b._drag=true;b.classList.add('dragging');if(popUid)closeStorePop(false);}
+    st.px=clampN(e.clientX-st.dx,4,vw()-FAB-4);st.py=clampN(e.clientY-st.dy,4,innerHeight-FAB-4);
+    b.style.transform='translate('+st.px+'px,'+st.py+'px)';
+  });
+  const end=()=>{
+    if(!st)return;const q=st;st=null;if(!q.moved)return;
+    b._drag=false;b.classList.remove('dragging');
+    fabPos[b.dataset.uid]={side:(q.px+FAB/2)<vw()/2?'l':'r',y:Math.round(q.py/innerHeight*1000)/1000};
+    try{localStorage.setItem('rpgStorePos',JSON.stringify(fabPos));}catch(e){}
+    placeFab(b,b._i||0);b._noClick=Date.now()+350;
+  };
+  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+  b.addEventListener('click',()=>{if(Date.now()<(b._noClick||0))return;if(popUid===b.dataset.uid)closeStorePop(true);else openStorePop(b.dataset.uid);});
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('dragover',e=>{const c=draggedInvCard(),s=bagByUid(b.dataset.uid);if(!c||!s||s.cu!=='carga')return;e.preventDefault();b.classList.add('drop-over');});
+  b.addEventListener('dragleave',()=>b.classList.remove('drop-over'));
+  b.addEventListener('drop',e=>{
+    b.classList.remove('drop-over');const c=draggedInvCard(),s=bagByUid(b.dataset.uid);if(!c||!s||s.cu!=='carga')return;
+    e.preventDefault();setCardStore(c,s.uid);showToast('✓ '+(((c.querySelector('.f-name')||{}).value||'').trim()||'Item')+' foi para '+s.name);
+  });
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.coll-card');if(c&&c.parentElement&&INV_LISTS.includes(c.parentElement.id)&&!c.classList.contains('store-card'))document.body.classList.add('card-dragging');});
+document.addEventListener('dragend',()=>document.body.classList.remove('card-dragging'));
+window.addEventListener('resize',()=>{Array.from($('storeFabs').children).forEach(b=>placeFab(b,b._i||0));if(popUid)positionStorePop();});
+function setCardStore(card,uid){const h=card.querySelector('.f-store');if(!h)return;h.value=uid;unsavedChanges=true;scheduleAutoSave();refreshStorage();}
+// Cartões do Inventário que podem ir para uma mochila (os próprios armazenamentos ficam de fora)
+let popCards=[];
+function invCardsInfo(){
+  const live=new Set(storageList().filter(b=>b.cu==='carga').map(b=>b.uid));
+  return INV_LISTS.flatMap(id=>Array.from(document.querySelectorAll('#'+id+' > .coll-card:not(.store-card)')).map(c=>{
+    const st=c.querySelector('.f-store'),name=((c.querySelector('.f-name')||{}).value||'').trim();
+    const e=ITEM_CATALOG.find(x=>x.n===name);
+    return {card:c,name:name||'Sem nome',load:parseFloat((c.querySelector('.f-load')||{}).value)||0,
+      where:st&&live.has(st.value)?st.value:'',icon:e?catIcon(e):ico(id==='weaponList'?'sword':id==='armorList'?'shield':'box')};
+  }));
+}
+function spRow(c,i,act){
+  return '<div class="sp-row"><span class="sp-ico" aria-hidden="true">'+c.icon+'</span><span class="sp-name">'+esc(c.name)+'<small>'+c.load+' de carga</small></span>'
+    +(act==='out'?'<button type="button" class="sp-act" data-act="out" data-i="'+i+'" title="Tirar da mochila (fica com o personagem)">'+ico('takeout')+'Tirar</button>'
+      :'<button type="button" class="sp-act" data-act="in" data-i="'+i+'" title="Guardar nesta mochila">'+ico('putin')+'Guardar</button>')+'</div>';
+}
+function renderStorePop(){
+  const s=bagByUid(popUid),p=$('storePop');if(!s){closeStorePop(false);return;}
+  let h='<div class="sp-head"><span class="sp-hico" aria-hidden="true">'+storeIcon(s.cu)+'</span><h4 id="storePopTitle">'+esc(s.name)+'</h4>'
+    +'<button type="button" class="cat-x" data-act="close" title="Fechar" aria-label="Fechar a janela da mochila">'+ico('x')+'</button></div>';
+  if(s.cu==='carga'){
+    popCards=invCardsInfo();
+    const inside=popCards.map((c,i)=>[c,i]).filter(([c])=>c.where===s.uid),out=popCards.map((c,i)=>[c,i]).filter(([c])=>!c.where);
+    const used=Math.round(inside.reduce((a,[c])=>a+c.load,0)*100)/100,pct=s.cap?Math.min(100,Math.round(used/s.cap*100)):0;
+    const st=used>s.cap?' over':(s.cap&&used>=s.cap?' full':'');
+    h+='<div class="sp-cap'+st+'"><span>'+used+' / '+s.cap+' de carga'+(used>s.cap?' · passou do espaço':'')+'</span>'
+      +'<span class="sp-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span></div>';
+    h+='<div class="sp-sec">Dentro'+(inside.length?' ('+inside.length+')':'')+'</div>'
+      +(inside.length?inside.map(([c,i])=>spRow(c,i,'out')).join(''):'<p class="sp-empty">Vazia. Guarde itens abaixo, ou arraste um cartão do Inventário até o ícone.</p>');
+    h+='<div class="sp-sec">Com o personagem</div>'
+      +(out.length?out.map(([c,i])=>spRow(c,i,'in')).join(''):'<p class="sp-empty">Nada fora das mochilas.</p>');
+    h+='<div class="sp-foot"><span>A mochila soma +'+s.cap+' na carga máxima.</span><button type="button" class="sp-link" data-act="ver">Ver no Inventário</button></div>';
+  }else{
+    h+='<p class="sp-empty">Quantos '+esc(s.cu)+' estão guardados agora (cabem '+s.cap+').</p>'
+      +'<div class="sp-count"><button type="button" data-act="minus" aria-label="Um a menos">−</button>'
+      +'<input type="number" min="0" value="'+s.fill+'" id="spFill" aria-label="'+esc(s.cu)+' guardados"><span>/ '+s.cap+'</span>'
+      +'<button type="button" data-act="plus" aria-label="Um a mais">+</button></div>';
+  }
+  const keepFocus=document.activeElement&&p.contains(document.activeElement)?document.activeElement.dataset.act:null;
+  p.innerHTML=h;
+  if(keepFocus){const f=p.querySelector('[data-act="'+keepFocus+'"]')||p.querySelector('[data-act="close"]');if(f)f.focus({preventScroll:true});}
+  positionStorePop();
+}
+function positionStorePop(){
+  const p=$('storePop'),b=Array.from($('storeFabs').children).find(x=>x.dataset.uid===popUid);if(!b||p.hidden)return;
+  const W=vw(),H=innerHeight,r=b.getBoundingClientRect(),w=Math.min(320,W-24);
+  p.style.width=w+'px';
+  const ph=p.offsetHeight;let left,top;
+  if(W>=w+FAB+48){left=(r.left+FAB/2)<W/2?r.right+12:r.left-12-w;top=clampN(r.top-12,12,H-ph-12);}
+  else{left=(W-w)/2;top=r.top+FAB/2>H/2?clampN(r.top-ph-14,12,H-ph-12):clampN(r.bottom+14,12,H-ph-12);}
+  p.style.left=Math.round(left)+'px';p.style.top=Math.round(top)+'px';
+  p.style.transformOrigin=(left<r.left?'right':'left')+' top';
+}
+function openStorePop(uid){
+  popUid=uid;const p=$('storePop');p.hidden=false;
+  renderStorePop();refreshStorage();
+  setTimeout(()=>p.classList.add('show'),10);
+  const c=p.querySelector('[data-act="close"]');if(c)c.focus({preventScroll:true});
+}
+function closeStorePop(focusFab){
+  const p=$('storePop'),uid=popUid;popUid='';p.classList.remove('show');
+  setTimeout(()=>{if(!popUid)p.hidden=true;},200);
+  const b=Array.from($('storeFabs').children).find(x=>x.dataset.uid===uid);
+  if(b){b.setAttribute('aria-expanded','false');if(focusFab)b.focus({preventScroll:true});}
+}
+$('storePop').addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const act=t.dataset.act,uid=popUid;
+  if(act==='close')closeStorePop(true);
+  else if(act==='out'||act==='in'){const c=popCards[+t.dataset.i];if(c&&c.card.isConnected)setCardStore(c.card,act==='in'?uid:'');}
+  else if(act==='ver'){
+    closeStorePop(false);const tb=document.querySelector('.tab-btn[data-tab="inventario"]');if(tb)tb.click();
+    storeFilterUid=uid;refreshStorage();setTimeout(()=>$('storageBar').scrollIntoView({block:'center',behavior:'smooth'}),60);
+  }else if(act==='minus'||act==='plus'){
+    const s=bagByUid(uid),f=s&&s.card.querySelector('.f-fill');if(!f)return;
+    f.value=Math.max(0,(parseInt(f.value)||0)+(act==='plus'?1:-1));f.dispatchEvent(new Event('input',{bubbles:true}));
+    unsavedChanges=true;scheduleAutoSave();refreshStorage();
+  }
+});
+$('storePop').addEventListener('change',e=>{
+  if(e.target.id!=='spFill')return;const s=bagByUid(popUid),f=s&&s.card.querySelector('.f-fill');if(!f)return;
+  f.value=Math.max(0,parseInt(e.target.value)||0);f.dispatchEvent(new Event('input',{bubbles:true}));unsavedChanges=true;scheduleAutoSave();refreshStorage();
+});
+// Fora da janela fecha; Esc fecha e volta ao ícone
+document.addEventListener('pointerdown',e=>{if(popUid&&!e.target.closest('#storePop, .store-fab, .undo-bar'))closeStorePop(false);},true);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&popUid&&!document.querySelector('.modal:not([hidden])')){e.stopPropagation();closeStorePop(true);}},true);
 
 /* ===== DESFAZER ===== */
 // Um aviso por vez; trocar de personagem cancela (o cartão guardado era do personagem anterior)
@@ -3402,7 +3636,7 @@ function loadFromData(data){
   if(data.weapons)restoreCollList('weaponList',data.weapons,weaponBodyHTML,'weapon-card',calcLoad);
   if(data.armors)restoreCollList('armorList',data.armors,armorBodyHTML,'armor-card',calcLoad);
   if(data.items)restoreCollList('itemList',data.items,itemBodyHTML,null,calcLoad);
-  hideUndo();storeFilterUid=''; // aviso e filtro valiam para a ficha anterior
+  hideUndo();storeFilterUid='';if(popUid)closeStorePop(false); // aviso, filtro e janelinha valiam para a ficha anterior
   $('loadAttr').value=data.loadAttr||'FOR';$('loadMult').value=data.loadMult??2;$('loadBonus').value=data.loadBonus??0;calcLoad();
   $('money').value=data.money??0;$('moneyQuick').value=0;$('moneyInfo').textContent='';
   $('famaLevel').value=data.fama??0;updateFama();
