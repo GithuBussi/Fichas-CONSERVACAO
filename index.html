@@ -6,7 +6,7 @@
 <title>Ficha de Personagem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Skranji&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Skranji&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
 <style>
@@ -74,7 +74,6 @@ body {
 .tab-btn[data-tab="tecnicas"].active   { color: var(--tab-tecnicas);   border-color: var(--tab-tecnicas); }
 .tab-btn[data-tab="inventario"].active { color: var(--tab-inventario);  border-color: var(--tab-inventario); }
 .tab-btn[data-tab="perfil"].active     { color: var(--tab-perfil);     border-color: var(--tab-perfil); }
-.tab-btn[data-tab="diario"].active     { color: var(--tab-diario);     border-color: var(--tab-diario); }
 .tab-content { display: none; flex-direction: column; gap: 18px; }
 .tab-content.active { display: flex; }
 
@@ -84,7 +83,6 @@ body {
 .tab-content[data-tab="tecnicas"]   { --tab-bg: rgba(77,208,225,0.03); }
 .tab-content[data-tab="inventario"] { --tab-bg: rgba(126,217,87,0.03); }
 .tab-content[data-tab="perfil"]     { --tab-bg: rgba(212,192,38,0.03); }
-.tab-content[data-tab="diario"]     { --tab-bg: rgba(226,92,224,0.03); }
 .tab-content.active { background: var(--tab-bg); border-radius: 8px; padding: 4px 2px; }
 
 /* Tech tab extras */
@@ -580,53 +578,6 @@ body.light .money-top input[type="number"] { color: #8a7a00; }
 }
 
 /* DIARY: páginas de papel lado a lado, da mais antiga para a mais nova */
-.diary-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.diary-nav-btn {
-  background: transparent; border: 1px solid #555; color: #ccc; border-radius: 8px;
-  width: 42px; height: 34px; font-size: 22px; line-height: 1;
-}
-.diary-nav-btn:disabled { opacity: .3; cursor: default; }
-.diary-page-label { font-size: 12px; color: var(--muted, #888); font-weight: 700; }
-.diary-book {
-  position: relative; display: flex; align-items: flex-start; gap: 12px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  overscroll-behavior-x: contain; padding: 2px 2px 10px;
-}
-.diary-pages { display: contents; }
-.diary-page {
-  flex: 0 0 100%; scroll-snap-align: start; min-height: 380px; position: relative;
-  background: #fdfbf5; color: #2b2b2b; border-radius: 3px 10px 10px 3px;
-  padding: 16px 16px 12px 36px; display: flex; flex-direction: column; gap: 6px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 6px 0 10px -6px rgba(0,0,0,0.25);
-  font-family: Georgia, "Times New Roman", serif;
-}
-.diary-page::before { content: ''; position: absolute; top: 0; bottom: 0; left: 26px; width: 1px; background: rgba(226,92,92,0.4); }
-.diary-page-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; }
-.diary-entry-date { font-size: 11px; color: #8a8270; font-style: italic; }
-.diary-remove {
-  background: transparent; border: 1px solid transparent; color: #b9a9a0; border-radius: 6px;
-  padding: 2px 7px; font-size: 12px; font-family: inherit;
-}
-.diary-remove:hover { color: #c0392b; border-color: rgba(192,57,43,0.4); }
-.diary-remove.confirm { color: #fff; background: #c0392b; border-color: #c0392b; }
-.card .diary-page input[type="text"] {
-  background: transparent; border: none; border-bottom: 1px dashed #d8d0c0; border-radius: 0;
-  color: #2b2b2b; font-family: inherit; font-size: 18px; font-weight: 700; padding: 2px 2px 6px;
-}
-.card .diary-page textarea {
-  background: transparent repeating-linear-gradient(to bottom, transparent 0 27px, #e2e6ee 27px 28px);
-  border: none; border-radius: 0; color: #2b2b2b; font-family: inherit;
-  font-size: 15px; line-height: 28px; padding: 0 2px; min-height: 224px;
-}
-.card .diary-page input[type="text"]:focus, .card .diary-page textarea:focus { outline: none; }
-.card .diary-page input[type="text"]:focus { border-bottom-color: #c9a96e; }
-.diary-page-num { text-align: center; font-size: 11px; color: #a39a88; margin-top: auto; padding-top: 6px; }
-.diary-add-btn {
-  align-self: flex-end; background: #2b2b2b; color: #fdfbf5; border: none; border-radius: 8px;
-  padding: 9px 14px; font-size: 13px; font-weight: 700; font-family: inherit;
-}
-body.light .diary-nav-btn { border-color: #bbb; color: #555; }
-body.light .diary-page { box-shadow: 0 3px 12px rgba(0,0,0,0.15), inset 6px 0 10px -6px rgba(0,0,0,0.15); border: 1px solid #e6e0d2; }
 
 /* BUTTONS */
 button { cursor: pointer; }
@@ -1050,9 +1001,6 @@ body.light .skill-group { color: color-mix(in srgb, var(--sc, #4760d6) 72%, #000
 /* Botão Salvar como aviso quando já está tudo salvo */
 :is(body,body.light) .primary-btn.is-saved { background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 55%, var(--border)); }
 .primary-btn { transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
-/* Diário: sem a barra de rolagem cinza (há setas e o deslize com o dedo) */
-.diary-book { scrollbar-width: none; }
-.diary-book::-webkit-scrollbar { display: none; }
 
 /* DESCANSO E JORNADA */
 .rest-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
@@ -1382,7 +1330,7 @@ body.bloco-dragging .blocos-col.is-empty:not(:has(.bloco-placeholder)) .bloco-co
 .reset-layout-btn[hidden] { display: none; }
 /* Tela larga: baseada na largura real da folha (reage automaticamente à mesa de dados aberta) */
 @container sheet (min-width: 720px) {
-  .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .blocos-cols:not(.is-single) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1613,13 +1561,6 @@ body.light {
 :is(#_, body) #techSkillTotal { color: var(--accent) !important; }
 
 /* DIÁRIO: papel cru */
-:is(#_, body) .card .diary-page { border-radius: 10px 16px 12px 18px / 14px 10px 18px 12px; border: 0; background: #e4e8d8; font-family: Georgia, "Times New Roman", serif; box-shadow: none; }
-:is(#_, body) .card .diary-page::before { background: rgba(179,41,77,.4); } :is(#_, body) .diary-entry-date { color: #5d6552; }
-:is(#_, body) .card .diary-page :is(input[type="text"], textarea) { font-family: inherit; background-color: transparent; color: #17211a; border: 0; border-radius: 0; min-height: 0; padding: 2px; } :is(#_, body) .card .diary-page :is(input, textarea):focus { box-shadow: none; }
-:is(#_, body) .card .diary-page input[type="text"] { font-size: 18px; border-bottom: 1px solid #a9b29c; }
-:is(#_, body) .card .diary-page textarea { font-size: 16px; padding: 0 2px; min-height: 224px; background-image: repeating-linear-gradient(to bottom, transparent 0 27px, #c9d0bc 27px 28px); }
-:is(#_, body) .card .diary-page ::placeholder { color: #5d6552; } :is(#_, body) .diary-add-btn { border-radius: var(--pedra); background: #22643a; color: #fff; font-family: var(--font-texto); font-size: 16px; padding: 9px 17px; }
-:is(#_, body) .diary-nav-btn { border: 0; border-radius: var(--seixo); background: var(--surface-2); color: var(--text); }
 
 /* MEDALHÃO, JANELAS E AVISOS */
 :is(#_, body) .store-chip { border: 0; border-radius: var(--pedra); background: var(--surface-2); padding: 10px 14px; } :is(#_, body) .store-chip[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tinta-viva); } :is(#_, body) .sc-name { font-size: 16px; } :is(#_, body) .sc-val { font-size: 14px; }
@@ -1660,6 +1601,254 @@ body.light {
 }
 @media (max-width: 480px) { :is(#_, body) .card .skill-row select { -webkit-appearance: none; appearance: none; padding: 3px 5px; font-size: 14px; } :is(#_, body) #hpDmgType { flex: 1 1 60%; } :is(#_, body) .temp-row { flex-wrap: wrap; } :is(#_, body) .temp-hint { flex-basis: 100%; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .ventos, .roda *, :is(#_, body) :is(.bar-fill, .tab-btn, .attr-box)::before, :is(#_, body) .bar-fill { transition: none !important; } }
+
+/* CADERNO: diário do jogador e registro da ficha, aberto pelo menu */
+:is(#_, body) .nb {
+  --font-book: "Alegreya", "Palatino Linotype", Georgia, serif;
+  --paper: #ebeedf; --paper-2: #dbe2cd; --paper-edge: #c5cfb5; --ink: #17211a; --ink-2: #52604f; --line: rgba(104, 130, 100, .34); --margin: rgba(179, 41, 77, .34); --leather: #15221a; --leather-2: #1f3227; --gold: #8fc29b; --ribbon: #b3294d;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  width: min(1160px, 100%); height: min(790px, calc(100vh - 28px)); height: min(790px, calc(100dvh - 28px)); display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 14px 14px; border-radius: 16px;
+  background: var(--leather);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(143,194,155,.08), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.22)),
+    var(--paper-grain);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.62),
+    0 2px 0 rgba(200,235,205,.08) inset,
+    inset 0 0 0 1px rgba(143,194,155,.38),
+    inset 0 0 0 6px var(--leather),
+    inset 0 0 0 7px rgba(143,194,155,.2);
+  color: var(--ink); font-family: var(--font-book); animation: soft-in .24s ease-out;
+  position: relative;
+}
+:is(#_, body) .nb::before {
+  content: ''; position: absolute; inset: 5px; border-radius: 12px; pointer-events: none;
+  border: 1px dashed rgba(143,194,155,.26);
+}
+:is(#_, body) .nb button { font-family: inherit; }
+:is(#_, body) .nb .ic { width: 18px; height: 18px; }
+:is(#_, body) .nb-bar { display: flex; align-items: center; gap: 8px; color: #e3ecdd; padding: 2px 4px 0; position: relative; z-index: 2; }
+:is(#_, body) .nb-camp { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; color: var(--gold); }
+:is(#_, body) .nb .nb-bar .nb-camp input {
+  flex: 1; min-width: 0; height: 40px; padding: 0 8px; border: none; border-bottom: 1px solid transparent; border-radius: 6px; background: transparent;
+  color: #f0f5ea; font: 700 18px/1.2 var(--font-book);
+}
+:is(#_, body) .nb .nb-bar .nb-camp input::placeholder { color: #a3b6a3; font-weight: 400; font-style: italic; }
+:is(#_, body) .nb .nb-bar .nb-camp input:hover, :is(#_, body) .nb .nb-bar .nb-camp input:focus { background: rgba(255,255,255,.07); outline: none; }
+:is(#_, body) .nb .nb-bar .nb-camp input:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+:is(#_, body) .nb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; height: 40px; padding: 0 12px; border-radius: 10px;
+  border: none; background: rgba(255,255,255,.09); color: #e3ecdd; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .15s ease;
+}
+:is(#_, body) .nb-btn:hover { background: rgba(143,194,155,.26); }
+:is(#_, body) .nb-btn.round { padding: 0; }
+:is(#_, body) .nb button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:is(#_, body) .nb-tabs { display: none; }
+:is(#_, body) .nb-spread { position: relative; z-index: 2; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr); }
+:is(#_, body) .nb-page {
+  min-width: 0; min-height: 0; display: flex; flex-direction: column;
+  background-color: var(--paper); background-image: var(--paper-grain);
+  padding: 18px 24px 12px; position: relative; overflow: hidden;
+}
+:is(#_, body) .nb-left {
+  border-radius: 7px; padding: 14px 16px 8px;
+  box-shadow:
+    -4px 0 0 -1px var(--paper-edge), -5px 0 0 -1px rgba(24,42,28,.18),
+    -8px 0 0 -2px #d6dec7, -9px 0 0 -2px rgba(24,42,28,.14),
+    4px 0 0 -1px var(--paper-edge), 5px 0 0 -1px rgba(24,42,28,.18),
+    8px 0 0 -2px #d6dec7, 9px 0 0 -2px rgba(24,42,28,.14),
+    0 10px 26px rgba(0,0,0,.32);
+}
+:is(#_, body) .nb-right {
+  border-radius: 7px;
+  box-shadow:
+    inset 18px 0 28px -26px rgba(24,42,28,.45),
+    4px 0 0 -1px var(--paper-edge), 5px 0 0 -1px rgba(24,42,28,.18),
+    0 10px 26px rgba(0,0,0,.3);
+}
+:is(#_, body) .nb[data-section="campanha"] .nb-right, :is(#_, body) .nb[data-section="registro"] .nb-left { display: none; }
+:is(#_, body) .nb[data-section="registro"] .nb-right { animation: nbFlipInR .28s ease-out; }
+:is(#_, body) .nb[data-section="campanha"] .nb-left { animation: nbFlipInL .28s ease-out; }
+@keyframes nbFlipInR { from { opacity: 0; transform: translateX(18px); } }
+@keyframes nbFlipInL { from { opacity: 0; transform: translateX(-18px); } }
+:is(#_, body) .nb-spread::before { display: none; }
+:is(#_, body) .nb-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 6px 8px; border-bottom: 1.5px solid var(--line); transition: opacity .18s ease; }
+:is(#_, body) .nb-page:has(.nb-ear.is-folded) .nb-h { opacity: 0; pointer-events: none; }
+:is(#_, body) .nb-left .nb-h { padding-right: 54px; }
+:is(#_, body) .nb-right .nb-h { padding-left: 54px; }
+:is(#_, body) .nb-corner { position: absolute; top: 0; z-index: 12; pointer-events: none; width: 320px; height: 92px; }
+:is(#_, body) .nb-corner-right { right: 0; }
+:is(#_, body) .nb-corner-left { left: 0; }
+:is(#_, body) .nb-ear {
+  position: absolute; top: 0; z-index: 12; width: 46px; height: 46px; padding: 0;
+  border: none; background: transparent; cursor: pointer; overflow: visible;
+  pointer-events: auto;
+  transition: width .2s ease, height .2s ease;
+}
+:is(#_, body) .nb-ear-right { right: 0; border-top-right-radius: 7px; }
+:is(#_, body) .nb-ear-left { left: 0; border-top-left-radius: 7px; }
+:is(#_, body) .nb-ear::before {
+  content: ''; position: absolute; top: 0; width: 100%; height: 100%;
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+:is(#_, body) .nb-ear-right::before {
+  right: 0; background: linear-gradient(225deg, #0f1913 0 49%, #cfd9be 50%, #a9b896 100%);
+  box-shadow: -3px 3px 8px rgba(16,30,20,.24); border-bottom-left-radius: 6px;
+}
+:is(#_, body) .nb-ear-left::before {
+  left: 0; background: linear-gradient(135deg, #0f1913 0 49%, #cfd9be 50%, #a9b896 100%);
+  box-shadow: 3px 3px 8px rgba(16,30,20,.24); border-bottom-right-radius: 6px;
+}
+:is(#_, body) .nb-ear.is-folded { width: 78px; height: 78px; }
+:is(#_, body) .nb-ear-right.is-folded::before { box-shadow: -6px 6px 16px rgba(16,30,20,.36); }
+:is(#_, body) .nb-ear-left.is-folded::before { box-shadow: 6px 6px 16px rgba(16,30,20,.36); }
+:is(#_, body) .nb-ear-go {
+  position: absolute; top: 14px; z-index: 13; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border: none; border-radius: 8px;
+  background: #1c2f23; color: #f0f5ea; font: 600 13px/1.2 var(--font-book);
+  box-shadow: 0 8px 20px rgba(0,0,0,.34); cursor: pointer; white-space: nowrap;
+  opacity: 0; pointer-events: none; transform: translateY(-4px);
+  transition: opacity .18s ease, transform .18s ease, background-color .15s ease;
+}
+:is(#_, body) .nb-ear-go-right { right: 86px; }
+:is(#_, body) .nb-ear-go-left { left: 86px; }
+:is(#_, body) .nb-ear-go.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+:is(#_, body) .nb-ear-go:hover { background: #2f5a3e; }
+:is(#_, body) .nb-ear:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+:is(#_, body) .nb-h h3 { font: 700 19px/1.2 var(--font-book); color: var(--ink); letter-spacing: .01em; }
+:is(#_, body) .nb-h small { font-size: 12px; color: var(--ink-2); font-style: italic; }
+:is(#_, body) .nb-book-stage {
+  position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column;
+  perspective: 1800px; transform-style: preserve-3d;
+}
+:is(#_, body) .nb-book-stage::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(24,42,28,0) 0%, rgba(24,42,28,.12) 44%, rgba(16,30,20,.26) 50%, rgba(24,42,28,.12) 56%, rgba(24,42,28,0) 100%);
+  pointer-events: none; z-index: 4;
+}
+:is(#_, body) .nb-ribbon {
+  position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 14px; height: 48px;
+  background: linear-gradient(90deg, #7d1935, var(--ribbon) 45%, #cf4a6c 70%, #7d1935);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,.32); pointer-events: none; z-index: 5;
+}
+:is(#_, body) .nb-turn-leaf {
+  position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; z-index: 8; opacity: 0;
+  background: linear-gradient(90deg, #dde4cf 0%, #ebeedf 28%, #e6ead8 88%, #cbd5b8 100%);
+  background-image: var(--paper-grain);
+  box-shadow: 0 10px 30px rgba(16,30,20,.28);
+  backface-visibility: hidden; transform-style: preserve-3d;
+}
+:is(#_, body) .nb-turn-leaf.flip-next {
+  left: 50%; transform-origin: left center;
+  animation: nbLeafNext .48s cubic-bezier(.34,.1,.28,1) forwards;
+}
+:is(#_, body) .nb-turn-leaf.flip-prev {
+  left: 0; transform-origin: right center;
+  background: linear-gradient(270deg, #dde4cf 0%, #ebeedf 28%, #e6ead8 88%, #cbd5b8 100%);
+  animation: nbLeafPrev .48s cubic-bezier(.34,.1,.28,1) forwards;
+}
+@keyframes nbLeafNext {
+  0% { opacity: .96; transform: rotateY(0deg); box-shadow: -4px 6px 18px rgba(16,30,20,.2); }
+  45% { opacity: 1; box-shadow: -18px 12px 32px rgba(12,24,16,.34); }
+  100% { opacity: 0; transform: rotateY(-172deg); box-shadow: 0 2px 6px rgba(16,30,20,.08); }
+}
+@keyframes nbLeafPrev {
+  0% { opacity: .96; transform: rotateY(0deg); box-shadow: 4px 6px 18px rgba(16,30,20,.2); }
+  45% { opacity: 1; box-shadow: 18px 12px 32px rgba(12,24,16,.34); }
+  100% { opacity: 0; transform: rotateY(172deg); box-shadow: 0 2px 6px rgba(16,30,20,.08); }
+}
+:is(#_, body) #diaryList { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; }
+:is(#_, body) .diary-page {
+  display: none; min-width: 0; min-height: 0; flex-direction: column; position: relative;
+  padding: 10px 24px 6px 34px;
+}
+:is(#_, body) .diary-page.is-left { display: flex; order: 1; padding: 10px 28px 6px 30px; box-shadow: inset -18px 0 24px -26px rgba(24,42,28,.35); }
+:is(#_, body) .diary-page.is-right { display: flex; order: 2; padding: 10px 22px 6px 36px; box-shadow: inset 18px 0 24px -26px rgba(24,42,28,.35); }
+:is(#_, body) .diary-page::before { content: ''; position: absolute; top: 8px; bottom: 26px; left: 16px; width: 1px; background: var(--margin); }
+:is(#_, body) .diary-page.is-right::before { left: 24px; }
+:is(#_, body) .diary-page-head { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+:is(#_, body) .diary-entry-date { font-size: 12.5px; font-style: italic; color: var(--ink-2); }
+:is(#_, body) .diary-page-num {
+  text-align: center; font: italic 400 11.5px/1.2 var(--font-book); color: #52604f;
+  padding-top: 4px; user-select: none; letter-spacing: .04em;
+}
+:is(#_, body) .nb .diary-page .diary-entry-title { height: 34px; padding: 0 2px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font: 600 17px/1.2 var(--font-book); }
+:is(#_, body) .nb .diary-page .diary-entry-text {
+  flex: 1 1 0; min-height: 0; padding: 0 2px; border: none; border-radius: 0; resize: none; overflow: hidden; scrollbar-width: thin; scrollbar-color: #a9b896 transparent;
+  color: var(--ink); font: 400 15px/28px var(--font-book);
+  background: transparent repeating-linear-gradient(to bottom, transparent 0 27px, var(--line) 27px 28px); background-attachment: local;
+}
+:is(#_, body) .nb .diary-page :is(input, textarea)::placeholder { color: #66745f; font-style: italic; font-weight: 400; }
+:is(#_, body) .nb .diary-page :is(input, textarea):focus { outline: none; }
+:is(#_, body) #diaryList .diary-page .diary-entry-text:focus { outline: none; background: transparent repeating-linear-gradient(to bottom, transparent 0 27px, var(--line) 27px 28px); background-attachment: local; }
+:is(#_, body) #diaryList .diary-page .diary-entry-title:focus { outline: none; background: transparent; }
+:is(#_, body) .nb .diary-page .diary-entry-title:focus { border-bottom-color: #348a4c; }
+:is(#_, body) .nb-ico { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: 0 0 auto; padding: 0; border: none; border-radius: 8px; background: transparent; color: var(--ink-2); cursor: pointer; }
+:is(#_, body) .nb-ico:hover { background: var(--paper-2); color: var(--ink); }
+:is(#_, body) .nb-ico.x:hover { color: #a81f45; }
+:is(#_, body) .nb-ico.x.diary-remove.confirm, :is(#_, body) .nb-ico.x.diary-remove.confirm:hover { width: auto; padding: 0 10px; background: #a81f45; color: #fff; font-size: 12px; font-weight: 600; }
+:is(#_, body) .nb-ico.x.diary-remove.confirm:hover { background: #8c1838; }
+:is(#_, body) .diary-new-page .diary-remove, :is(#_, body) .is-cont .diary-remove { visibility: hidden; }
+:is(#_, body) .nb .diary-page.is-cont .diary-entry-title { font-weight: 400; font-style: italic; font-size: 14px; color: var(--ink-2); cursor: default; }
+:is(#_, body) .nb .diary-page :is(input, textarea):disabled { opacity: 1; cursor: text; }
+:is(#_, body) .nb .diary-page.is-idle :is(input, textarea) { pointer-events: none; }
+:is(#_, body) .nb .diary-probe { position: absolute; left: 0; top: 0; height: 0; min-height: 0; margin: 0; border: 0; box-sizing: border-box; overflow: hidden; resize: none; visibility: hidden; pointer-events: none; }
+:is(#_, body) .nb-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px 0; min-height: 42px; font-size: 13px; color: var(--ink-2); }
+:is(#_, body) .nb-foot button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 40px; height: 34px; padding: 0 10px; border: none; border-radius: 8px; background: var(--paper-2); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+:is(#_, body) .nb-foot button:hover:not(:disabled) { background: #cdd7ba; }
+:is(#_, body) .nb-foot button:disabled { opacity: .4; cursor: default; }
+:is(#_, body) .nb-foot button.plain { background: transparent; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); }
+:is(#_, body) .nb-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a9b896 transparent; padding: 0 2px 0 0; list-style: none; margin: 0; }
+:is(#_, body) .nb-day { position: sticky; top: 0; z-index: 1; padding: 10px 0 4px; background: var(--paper); font-size: 14px; font-weight: 700; color: #1f6537; }
+:is(#_, body) .nb-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+:is(#_, body) .nb-row > .ic { flex: 0 0 auto; margin-top: 7px; width: 17px; height: 17px; color: #1f6537; }
+:is(#_, body) .nb-row time { flex: 0 0 auto; margin-top: 6px; font: 400 12px/20px var(--font-texto); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+:is(#_, body) .nb-row .txt { flex: 1; min-width: 0; padding: 5px 0; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; white-space: pre-line; }
+:is(#_, body) .nb .nb-row .edit { flex: 1; min-width: 0; min-height: 36px; padding: 5px 8px; border: 1px solid #41a35c; border-radius: 6px; background: #f7f9f1; color: var(--ink); font: 400 16px/22px var(--font-book); resize: none; }
+:is(#_, body) .nb-row .nb-ico .ic { width: 17px; height: 17px; }
+:is(#_, body) .nb-empty { padding: 24px 12px; text-align: center; font-size: 15px; line-height: 1.6; font-style: italic; color: var(--ink-2); }
+:is(#_, body) .nb-more { display: block; margin: 10px auto; padding: 8px 14px; border: none; border-radius: 8px; background: var(--paper-2); color: var(--ink); font-size: 14px; cursor: pointer; }
+@media (max-width: 760px) {
+:is(#_, body) .nb-modal { padding: 0 !important; }
+:is(#_, body) .nb { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+:is(#_, body) .nb::before { display: none; }
+:is(#_, body) .nb-btn .lbl { display: none; }
+:is(#_, body) .nb-btn { padding: 0; }
+:is(#_, body) .nb-tabs { display: none; }
+:is(#_, body) .nb-spread { grid-template-columns: minmax(0,1fr); }
+:is(#_, body) .nb-spread::before { display: none; }
+:is(#_, body) .nb-page, :is(#_, body) .nb-left, :is(#_, body) .nb-right { padding: 14px 12px 8px; border-radius: 8px; box-shadow: none; }
+:is(#_, body) .nb-book-stage::before, :is(#_, body) .nb-ribbon, :is(#_, body) .nb-turn-leaf { display: none; }
+:is(#_, body) #diaryList { grid-template-columns: minmax(0,1fr); }
+:is(#_, body) .diary-page.is-left { padding: 8px 6px 4px 20px; box-shadow: none; }
+:is(#_, body) .diary-page.is-right { display: none !important; }
+:is(#_, body) .diary-page::before { left: 8px; }
+:is(#_, body) .nb .diary-page .diary-entry-text { font-size: 16px; }
+:is(#_, body) .nb-ear { width: 42px; height: 42px; }
+:is(#_, body) .nb-ear.is-folded { width: 64px; height: 64px; }
+:is(#_, body) .nb-ear-go { top: 12px; font-size: 12px; padding: 6px 10px; }
+:is(#_, body) .nb-ear-go-right { right: 68px; }
+:is(#_, body) .nb-ear-go-left { left: 68px; }
+:is(#_, body) .nb-left .nb-h { padding-right: 48px; }
+:is(#_, body) .nb-right .nb-h { padding-left: 48px; }
+:is(#_, body) .nb-ico { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+:is(#_, body) .nb, :is(#_, body) .nb-turn-leaf, :is(#_, body) .nb-ear, :is(#_, body) .nb-ear::before, :is(#_, body) .nb-ear-go, :is(#_, body) .nb[data-section="registro"] .nb-right, :is(#_, body) .nb[data-section="campanha"] .nb-left { animation: none !important; transition: none !important; }
+}
+:is(#_, body) .nb :is(.nb-h h3, .nb-camp input) { font-family: var(--font-bruta); font-weight: 400; letter-spacing: 0; }
+:is(#_, body) .nb .nb-h h3 { font-size: 22px; }
+:is(#_, body) .nb .nb-camp input { font-size: 20px; }
+:is(#_, body) .nb { border-radius: 20px 26px 18px 28px / 24px 18px 28px 20px; }
+:is(#_, body) .nb .nb-row .edit { background-image: none; }
+:is(#_, body) .pdf-opts { display: flex; gap: 18px; align-items: center; }
+:is(#_, body) .cover { flex: 0 0 150px; width: 150px; height: 212px; border-radius: 4px 9px 11px 4px; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+:is(#_, body) .pdf-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+:is(#_, body) .pdf-side .chk { min-height: 40px; display: flex; align-items: center; gap: 10px; font-size: 16px; }
+:is(#_, body) .pdf-side .chk input { width: 20px; height: 20px; accent-color: var(--tinta-viva); }
 </style>
 </head>
 <body>
@@ -1715,7 +1904,6 @@ body.light {
   <button class="tab-btn" data-tab="tecnicas"><span class="ti">◈</span>Técnicas</button>
   <button class="tab-btn" data-tab="inventario"><span class="ti">◉</span>Inventário</button>
   <button class="tab-btn" data-tab="perfil"><span class="ti">◎</span>Perfil</button>
-  <button class="tab-btn" data-tab="diario"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.800 2-1.600 5-2.100 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></span>Diário</button>
 </div>
 
 <!-- ===== PRINCIPAL ===== -->
@@ -2046,25 +2234,7 @@ body.light {
 <button class="add-btn" id="addContactBtn">+ Adicionar contato</button>
 </div>
 
-<!-- ===== DIÁRIO ===== -->
-<div class="tab-content" data-tab="diario">
-<h2><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.800 2-1.600 5-2.100 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></span>Diário do jogador</h2>
-<div class="diary-nav">
-  <button class="diary-nav-btn" id="diaryPrev" aria-label="Página anterior">‹</button>
-  <span id="diaryPageLabel" class="diary-page-label">Nova página</span>
-  <button class="diary-nav-btn" id="diaryNext" aria-label="Próxima página">›</button>
-</div>
-<div class="diary-book" id="diaryBook">
-  <div id="diaryList" class="diary-pages"></div>
-  <div class="diary-page diary-new-page">
-    <div class="diary-page-head"><span class="diary-entry-date">Nova página</span></div>
-    <input type="text" id="diaryTitle" placeholder="Título (opcional)">
-    <textarea id="diaryText" rows="8" placeholder="O que aconteceu na sessão..."></textarea>
-    <button class="diary-add-btn" id="addDiaryBtn">+ Adicionar ao diário</button>
-  </div>
-</div>
-</div>
-
+<input type="hidden" id="campaign" value=""><!-- nome da campanha, editado no caderno -->
 
 <!-- ACTIONS -->
 <div class="action-buttons" id="action-buttons-row">
@@ -2093,6 +2263,66 @@ body.light {
     <div class="modal-btns">
       <button class="secondary-btn" id="migraDownload" title="Baixa um arquivo com a ficha como ela era antes da atualização">⬇ Baixar cópia</button>
       <button class="primary-btn" id="migraOk">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CADERNO: diário do jogador + registro da ficha ===== -->
+<div class="modal nb-modal" id="notebookModal" role="dialog" aria-modal="true" aria-label="Diário e registro da ficha" hidden>
+  <div class="nb" id="nb" data-side="diario" data-section="campanha">
+    <div class="nb-bar">
+      <label class="nb-camp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.8 2-1.6 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg><input type="text" id="nbCampaign" maxlength="80" placeholder="Nome da campanha" aria-label="Nome da campanha" autocomplete="off"></label>
+      <button type="button" class="nb-btn" id="nbPdf" title="Exportar o diário em PDF" aria-label="Exportar o diário em PDF"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1"/><path d="M8.2 13.2l7.6 4.1"/></svg><span class="lbl">Exportar PDF</span></button>
+      <button type="button" class="nb-btn round" id="nbClose" title="Fechar" aria-label="Fechar o diário"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="nb-spread">
+      <section class="nb-page nb-left" aria-label="Diário da Campanha">
+        <div class="nb-corner nb-corner-right" id="nbCornerRight">
+          <button type="button" class="nb-ear nb-ear-right" id="nbEarToReg" aria-expanded="false" aria-label="Ir para Diário de Registro" title="Ir para Diário de Registro"></button>
+          <button type="button" class="nb-ear-go nb-ear-go-right" id="nbGoReg">Ir para Diário de Registro →</button>
+        </div>
+        <div class="nb-h"><h3>Diário da Campanha</h3><small id="nbAuthor"></small></div>
+        <div class="nb-book-stage" id="nbBookStage">
+          <div class="nb-ribbon" aria-hidden="true"></div>
+          <div id="diaryList"></div>
+          <div class="nb-turn-leaf" id="nbTurnLeaf" aria-hidden="true"></div>
+        </div>
+        <div class="nb-foot">
+          <button type="button" id="diaryPrev" aria-label="Página anterior">‹</button>
+          <span id="diaryPageLabel" aria-live="polite">Página em branco</span>
+          <button type="button" id="diaryNext" aria-label="Próxima página">›</button>
+        </div>
+      </section>
+      <section class="nb-page nb-right" aria-label="Diário de Registro">
+        <div class="nb-corner nb-corner-left" id="nbCornerLeft">
+          <button type="button" class="nb-ear nb-ear-left" id="nbEarToCamp" aria-expanded="false" aria-label="Voltar ao Diário da Campanha" title="Voltar ao Diário da Campanha"></button>
+          <button type="button" class="nb-ear-go nb-ear-go-left" id="nbGoCamp">← Voltar ao Diário da Campanha</button>
+        </div>
+        <div class="nb-h"><h3>Diário de Registro</h3><small id="logCount"></small></div>
+        <ul class="nb-log" id="logList"></ul>
+        <div class="nb-foot">
+          <button type="button" class="plain" id="logClear">Limpar registro</button>
+          <button type="button" id="logAdd" title="Anotar algo à mão no registro">+ Anotar</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="modal" id="diaryPdfModal" role="dialog" aria-modal="true" aria-labelledby="diaryPdfTitle" hidden>
+  <div class="modal-box">
+    <h3 id="diaryPdfTitle">Exportar o diário</h3>
+    <div class="pdf-opts">
+      <canvas class="cover" id="coverArt" aria-hidden="true"></canvas>
+      <div class="pdf-side">
+        <label class="chk"><input type="checkbox" id="pdfDiary" checked> <span>Diário <small id="pdfDiaryN"></small></span></label>
+        <label class="chk"><input type="checkbox" id="pdfLog" checked> <span>Registro da ficha <small id="pdfLogN"></small></span></label>
+        <p id="diaryPdfHint"></p>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="primary-btn" id="diaryPdfSave">Baixar PDF</button>
+      <button class="s-btn" id="diaryPdfShare" hidden>Compartilhar</button>
+      <button class="s-btn" id="diaryPdfClose">Cancelar</button>
     </div>
   </div>
 </div>
@@ -2181,6 +2411,7 @@ body.light {
   </button>
   <div class="dock-menu" id="dockMenu" inert>
     <button type="button" class="dock-row" id="vitalsHud"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2.200c0 3.300-2 6.800-9 11.800z"/></svg><span class="dk-name">Vida<small id="hudSpTxt"></small></span><span class="dk-val" id="hudHpTxt"></span></button>
+    <button type="button" class="dock-row" id="diaryFab" title="Diário e registro da ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.800 2-1.600 5-2.100 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span class="dk-name">Diário<small>páginas e registro da ficha</small></span></button>
     <p class="dock-hint">Solte em uma mochila</p>
     <div class="store-fabs" id="storeFabs" role="group" aria-label="Armazenamentos" hidden></div>
     <button type="button" class="dock-row dock-trash" id="trashBtn" title="Lixeira"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.500 7V4.500h5V7M6 7l1 13h10l1-13M10 11v5.500M14 11v5.500"/></svg><span class="dk-name">Lixeira</span><span class="trash-count" id="trashCount" hidden></span></button>
@@ -2248,6 +2479,7 @@ function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 /* ===== CAIXAS DE TEXTO QUE CRESCEM ===== */
 // A altura acompanha o texto. Caixas escondidas (aba ou card fechado) são ajustadas quando aparecem.
 function autoGrow(el){
+  if(el.matches('.diary-entry-text,.diary-probe,.nb-log .edit'))return; // a folha do diário tem tamanho fixo
   el.classList.add('autogrow');
   if(!el.offsetParent)return;
   const y=window.scrollY;
@@ -2270,7 +2502,6 @@ const hints={
   '.tab-btn[data-tab="tecnicas"]':['Técnicas e a perícia usada nelas'],
   '.tab-btn[data-tab="inventario"]':['Dinheiro, limite de carga, armas, armaduras e itens'],
   '.tab-btn[data-tab="perfil"]':['Identidade, foto, descrições, fama e contatos'],
-  '.tab-btn[data-tab="diario"]':['Diário do jogador, em páginas'],
   '.def-up':['Mover esta defesa para cima',true],
   '.def-down':['Mover esta defesa para baixo',true],
   '#addResBtn':['Adiciona uma resistência ou vulnerabilidade a um tipo de dano'],
@@ -2311,7 +2542,6 @@ const hints={
   '#addContactBtn':['Adiciona um novo contato'],
   '#diaryPrev':['Página anterior do diário'],
   '#diaryNext':['Próxima página do diário'],
-  '#addDiaryBtn':['Guarda o texto como uma nova página do diário'],
   '#saveBtn':['Salva a ficha neste navegador'],
   '#exportPdfBtn':['Baixa a ficha em PDF'],
   '#exportJsonBtn':['Baixa um arquivo JSON com a ficha inteira, para backup'],
@@ -2521,8 +2751,6 @@ document.querySelectorAll('.tab-content').forEach(tab=>{
       const open=body.hidden;set(open);
       closedSections=closedSections.filter(x=>x!==key);if(!open)closedSections.push(key);
       try{localStorage.setItem('rpgClosedSections',JSON.stringify(closedSections));}catch(e){}
-      // Diário aberto agora: só dá para posicionar as páginas quando elas estão visíveis
-      if(open&&body.querySelector('#diaryBook'))setTimeout(syncDiaryPosition,0);
     });
     if(!single){
       bindBlocoGrip(grip,bloco,tabId,label);
@@ -3020,7 +3248,7 @@ function shareSheet(){
   try{
     const data=getData();
     const hadPhoto=!!data.photo;
-    data.photo='';delete data._charId;
+    data.photo='';delete data._charId;delete data.log; // o registro é pessoal e deixaria o link enorme
     const compressed=LZString.compressToEncodedURIComponent(JSON.stringify(data));
     const url=window.location.href.split(/[?#]/)[0]+'#ficha='+compressed;
     const msg=hadPhoto?'✓ Link copiado, sem a foto. Para enviar com a foto, use ⬇ JSON.':'✓ Link copiado! Cole em outro navegador para abrir a ficha.';
@@ -4078,91 +4306,251 @@ function filterContacts(){
 $('contactSearch').addEventListener('input',filterContacts);
 $('contactFilter').addEventListener('change',filterContacts);
 
-/* ===== DIÁRIO ===== */
-// Cada entrada é uma página: da mais antiga (esquerda) para a mais nova, e a última
-// é sempre a folha em branco para escrever. O formato salvo continua o mesmo de antes
-// (lista da mais nova para a mais antiga), por isso getDiaryData inverte a ordem.
-function createDiaryEntry(d){
-  const page=document.createElement('div');
-  page.className='diary-page diary-entry';
-  const date=d?.date||new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  page.dataset.date=date;
-  page.innerHTML=`
-    <div class="diary-page-head">
-      <span class="diary-entry-date"></span>
-      <button class="diary-remove" title="Remover esta página (pede confirmação)" aria-label="Remover esta página">✕</button>
-    </div>
-    <input type="text" class="diary-entry-title" placeholder="Sem título">
-    <textarea class="diary-entry-text" rows="8"></textarea>
-    <div class="diary-page-num"></div>`;
-  page.querySelector('.diary-entry-date').textContent=date;
-  page.querySelector('.diary-entry-title').value=d?.title||'';
-  page.querySelector('.diary-entry-text').value=d?.text||'';
-  // Remoção em dois cliques, para não apagar uma página sem querer
-  const rm=page.querySelector('.diary-remove');
-  rm.addEventListener('click',()=>{
-    if(!rm.classList.contains('confirm')){
-      rm.classList.add('confirm');rm.textContent='Remover página?';rm.setAttribute('aria-label','Confirmar: remover esta página');
-      clearTimeout(rm._t);rm._t=setTimeout(()=>{rm.classList.remove('confirm');rm.textContent='✕';},3000);
-      return;
+/* ===== DIÁRIO (livro de 2 páginas; as páginas são só visuais) ===== */
+// O texto mora em diaryBook: uma entrada por registro, da mais antiga para a mais nova. Um registro
+// longo é repartido em pedaços (chunks) do tamanho da folha só para exibir. Nada disso é salvo:
+// getDiaryData junta os pedaços e devolve o registro inteiro, no formato de sempre.
+// Um registro nunca escreve dentro de outro, e virar a folha ou mudar a tela não altera o texto.
+const nowText=()=>new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const X_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const QUILL_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-6 0-12 3-13.500 10.500L5.500 20"/><path d="M20.500 3.500c.5 6-2.500 11.500-9.500 12.500H6.800"/><path d="M7 14 15 8.500"/><path d="M3.500 21H12"/></svg>';
+const diaryIsSpread=()=>window.innerWidth>760;
+const diaryStep=()=>diaryIsSpread()?2:1;
+let diaryBook=[],diaryIdx=0,diaryOpened=false,diaryBox=null;
+const diaryPlain=t=>String(t??'').replace(/\r\n?/g,'\n'); // o mesmo que um textarea faz
+function makeDiaryEntry(d){return {title:diaryPlain(d?.title).replace(/\n/g,''),date:String(d?.date||nowText()),chunks:[diaryPlain(d?.text)],box:'',undo:[],redo:[],at:0};}
+const diaryText=en=>en.chunks.join('');
+const diaryEmpty=en=>!en.title.trim()&&!diaryText(en).trim();
+function loadDiary(list){
+  diaryBook=(Array.isArray(list)?list:[]).filter(d=>d&&typeof d==='object').reverse().map(makeDiaryEntry);
+  diaryOpened=false;diaryIdx=0;updateDiaryNav();
+}
+// Registro que o jogador esvaziou nesta sessão não é gravado
+function getDiaryData(){
+  return diaryBook.filter(en=>!(en.touched&&diaryEmpty(en))).map(en=>({title:en.title,date:en.date,text:diaryText(en)})).reverse();
+}
+function diaryChanged(){unsavedChanges=true;scheduleAutoSave();}
+
+/* --- As duas folhas fixas e o medidor --- */
+const diarySheets=['is-left','is-right'].map(side=>{
+  const s=document.createElement('div');s.className='diary-page '+side;
+  s.innerHTML='<div class="diary-page-head"><span class="diary-entry-date"></span>'
+    +'<button type="button" class="nb-ico x diary-remove">'+X_ICON+'</button></div>'
+    +'<input type="text" class="diary-entry-title" autocomplete="off">'
+    +'<textarea class="diary-entry-text"></textarea>'
+    +'<div class="diary-page-num" aria-hidden="true"></div>';
+  $('diaryList').appendChild(s);
+  const q=c=>s.querySelector(c);
+  return {el:s,date:q('.diary-entry-date'),rm:q('.diary-remove'),title:q('.diary-entry-title'),ta:q('.diary-entry-text'),num:q('.diary-page-num'),v:null};
+});
+const diaryProbe=document.createElement('textarea');
+diaryProbe.className='diary-probe';diaryProbe.tabIndex=-1;diaryProbe.setAttribute('aria-hidden','true');
+$('nbBookStage').appendChild(diaryProbe);
+
+/* --- Repartir em páginas --- */
+const diaryStart=(en,i)=>en.chunks.slice(0,i).join('').length;
+// A quebra de linha que coincide com o fim da folha fica guardada no pedaço, mas não aparece
+const diaryTail=(en,i)=>i<en.chunks.length-1&&en.chunks[i].endsWith('\n')?'\n':'';
+const diaryShown=(en,i)=>{const c=en.chunks[i];return diaryTail(en,i)?c.slice(0,-1):c;};
+function diaryFits(t){diaryProbe.value=t;return diaryProbe.scrollHeight<=diaryBox.h;}
+function diaryCut(rest){
+  let lo=1,hi=Math.min(rest.length-1,diaryBox.max),best=1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(diaryFits(rest.slice(0,m))){best=m;lo=m+1;}else hi=m-1;}
+  if(rest[best]==='\n')return best+1;
+  if(!/\s/.test(rest[best-1])){ // não parte palavra ao meio, a não ser que ela ocupe meia folha
+    const s=rest.slice(0,best),b=Math.max(s.lastIndexOf('\n'),s.lastIndexOf(' '))+1;
+    if(b>best*.45)return b;
+  }
+  const c=rest.charCodeAt(best-1);
+  return c>=0xD800&&c<=0xDBFF?best+1:best;
+}
+// Refaz a divisão a partir do pedaço anterior ao editado e para assim que os cortes voltam a coincidir
+function diarySplit(en,from){
+  if(!diaryBox)return;
+  const all=from===undefined,old=[];
+  if(all)en.chunks=[diaryText(en)];
+  en.chunks.reduce((o,c)=>{old.push(o);return o+c.length;},0);
+  const text=diaryText(en),k=all?0:Math.max(0,from-1),out=en.chunks.slice(0,k);
+  let pos=old[k];
+  for(;;){
+    const rest=text.slice(pos);
+    if(diaryFits(rest)){out.push(rest);break;}
+    const cut=diaryCut(rest);out.push(rest.slice(0,cut));pos+=cut;
+    const j=all?-1:old.indexOf(pos);
+    if(j>from){out.push(...en.chunks.slice(j));break;}
+  }
+  en.chunks=out;en.box=diaryBox.key;
+}
+const diaryPages=()=>diaryBook.flatMap(en=>en.chunks.map((c,i)=>({en,i})));
+function diaryLocate(en,g,near){
+  let o=0,i=0;
+  for(;i<en.chunks.length-1;i++){
+    const len=diaryShown(en,i).length;
+    if(g<o+len||(g===o+len&&(diaryTail(en,i)||!(near>i))))break;
+    o+=en.chunks[i].length;
+  }
+  return {i,pos:Math.max(0,g-o)};
+}
+function diaryFocused(){
+  const s=diarySheets.find(s=>s.ta===document.activeElement);
+  return s&&s.v&&s.v.en?{en:s.v.en,near:s.v.i,g:diaryStart(s.v.en,s.v.i)+s.ta.selectionStart}:null;
+}
+// Mede a folha e reparte o que ainda não foi repartido nesse tamanho
+function diaryLayout(){
+  const ta=diarySheets[0].ta,w=ta.offsetWidth-1,cs=getComputedStyle(ta),lh=parseFloat(cs.lineHeight)||28,lines=Math.floor(ta.offsetHeight/lh);
+  if(ta.offsetHeight<40)return; // caderno fechado
+  const writing=diarySheets.some(s=>s.el.contains(document.activeElement));
+  // O teclado do celular encolhe a tela: não reparte tudo de novo enquanto se escreve
+  if(!(diaryBox&&!diaryIsSpread()&&writing&&w===diaryBox.w&&lines<diaryBox.lines)){
+    const key=[w,lines,cs.font,document.fonts?document.fonts.check(cs.font):''].join('|');
+    if(!diaryBox||diaryBox.key!==key){
+      Object.assign(diaryProbe.style,{width:w+'px',font:cs.font,lineHeight:cs.lineHeight,letterSpacing:cs.letterSpacing,padding:cs.padding});
+      diaryBox={key,w,lines,h:lines*lh,max:lines*Math.ceil(w/3)};
     }
-    page.remove();updateDiaryNav();
-  });
-  return page;
-}
-function diaryPages(){return Array.from($('diaryBook').querySelectorAll('.diary-page'));}
-// Página atual fica numa variável: as setas atualizam na hora (mesmo com cliques
-// rápidos durante a animação) e o deslize com o dedo atualiza quando a rolagem para.
-let diaryIdx=0,diarySettle=null;
-function diaryNearest(){
-  const sl=$('diaryBook').scrollLeft;let best=0,dist=Infinity;
-  diaryPages().forEach((p,i)=>{const dd=Math.abs(p.offsetLeft-sl);if(dd<dist){dist=dd;best=i;}});
-  return best;
-}
-function diaryGoTo(i,instant){
+  }
+  const late=diaryBook.filter(en=>en.box!==diaryBox.key&&!en.composing);if(!late.length)return;
+  const v=diarySheets[0].v,at=v&&v.en?diaryStart(v.en,v.i):-1,past=v&&v.blank,caret=diaryFocused();
+  late.forEach(en=>diarySplit(en));
   const pages=diaryPages();
-  diaryIdx=Math.max(0,Math.min(pages.length-1,i));
-  $('diaryBook').scrollTo({left:pages[diaryIdx].offsetLeft,behavior:instant?'instant':'smooth'});
-  updateDiaryNav();
+  if(past)diaryIdx=pages.length;
+  else if(at>=0){const i=diaryLocate(v.en,at,v.i+1e6).i,n=pages.findIndex(p=>p.en===v.en&&p.i===i);if(n>=0)diaryIdx=n;}
+  if(caret)diaryCaret(caret.en,caret.g,caret.near);
+}
+
+/* --- Mostrar --- */
+function setIfNew(el,v){if(el.value!==v)el.value=v;}
+function fillDiarySheet(s,v,n){
+  s.v=v;s.num.textContent=v?String(n+1):'';
+  const en=v&&v.en,cont=!!en&&v.i>0;
+  s.el.classList.toggle('diary-new-page',!en);s.el.classList.toggle('is-cont',cont);s.el.classList.toggle('is-idle',!v);
+  s.date.textContent=en?en.date+(cont?' · continuação':''):v?'Página em branco':'';
+  setIfNew(s.title,en?en.title:'');
+  s.title.readOnly=cont;s.title.tabIndex=cont?-1:0;s.title.placeholder=v&&!cont?'Título':'';
+  s.title.setAttribute('aria-label',cont?'Título do registro (continuação)':'Título da página');
+  setIfNew(s.ta,en?diaryShown(en,v.i):'');
+  s.ta.placeholder=v&&!cont?'O que aconteceu hoje? Quem vocês encontraram, o que deu certo, o que deu muito errado...':'';
+  s.ta.setAttribute('aria-label',cont?'Texto da página, continuação':'Texto da página');
+  s.title.disabled=s.ta.disabled=!v;
+  resetDiaryRemove(s);
 }
 function updateDiaryNav(){
-  const pages=diaryPages(),n=pages.length;
-  diaryIdx=Math.max(0,Math.min(n-1,diaryIdx));
-  const i=diaryIdx;
-  pages.forEach((p,k)=>{const num=p.querySelector('.diary-page-num');if(num)num.textContent='— '+(k+1)+' —';});
-  $('diaryPageLabel').textContent=i>=n-1?'Nova página':'Página '+(i+1)+' de '+(n-1);
-  $('diaryPrev').disabled=i<=0;
-  $('diaryNext').disabled=i>=n-1;
+  diaryLayout();
+  const spread=diaryIsSpread(),pages=diaryPages(),used=pages.length,max=spread?Math.floor(used/2)*2:used;
+  diaryIdx=Math.max(0,Math.min(max,spread?Math.floor(diaryIdx/2)*2:diaryIdx));
+  // Só a primeira folha livre aceita escrita: um registro novo entra sempre logo depois do último
+  diarySheets.forEach((s,k)=>{const n=diaryIdx+k;fillDiarySheet(s,k&&!spread?null:pages[n]||(n===used?{blank:true}:null),n);});
+  // A barra só aparece se o texto não couber (a presença dela estreita a linha e criaria a própria sobra)
+  diarySheets.forEach(({ta})=>{ta.style.overflowY='hidden';if(ta.scrollHeight>ta.clientHeight+1)ta.style.overflowY='auto';});
+  const l=diaryIdx+1,r=Math.min(used,diaryIdx+2);
+  $('diaryPageLabel').textContent=!used?'Comece a escrever':diaryIdx>=used?'Página nova ('+l+')':spread&&r>l?'Páginas '+l+'–'+r+' de '+used:'Página '+l+' de '+used;
+  $('diaryPrev').disabled=diaryIdx<=0;$('diaryNext').disabled=diaryIdx>=max;
 }
-$('diaryPrev').addEventListener('click',()=>diaryGoTo(diaryIdx-1));
-$('diaryNext').addEventListener('click',()=>diaryGoTo(diaryIdx+1));
-function diarySyncFromScroll(){
-  const p=diaryPages()[diaryIdx];
-  if(!p||Math.abs($('diaryBook').scrollLeft-p.offsetLeft)>p.offsetWidth/2){diaryIdx=diaryNearest();updateDiaryNav();}
+function playDiaryFlip(dir){
+  const leaf=$('nbTurnLeaf');
+  if(!leaf||!diaryIsSpread()||!dir)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  leaf.classList.remove('flip-next','flip-prev');
+  void leaf.offsetWidth;
+  leaf.classList.add(dir==='prev'?'flip-prev':'flip-next');
+  clearTimeout(leaf._t);
+  leaf._t=setTimeout(()=>leaf.classList.remove('flip-next','flip-prev'),520);
 }
-if('onscrollend' in window)$('diaryBook').addEventListener('scrollend',diarySyncFromScroll);
-else $('diaryBook').addEventListener('scroll',()=>{clearTimeout(diarySettle);diarySettle=setTimeout(diarySyncFromScroll,250);},{passive:true});
-// Ao abrir a aba pela primeira vez, mostra a página mais recente
-let diaryOpened=false;
-// Posiciona o diário quando ele fica visível (aba aberta e seção não recolhida). Com a seção
-// recolhida as páginas não têm posição, então espera ela abrir.
-function syncDiaryPosition(){
-  if(!$('diaryBook').clientWidth)return;
-  if(!diaryOpened){diaryOpened=true;diaryGoTo(Math.max(0,diaryPages().length-2),true);}
-  else diaryGoTo(diaryIdx,true);
+function diaryGoTo(i){
+  const before=diaryIdx,to=diaryPages()[i];
+  diaryBook=diaryBook.filter(en=>!(en.touched&&diaryEmpty(en))); // registro esvaziado some ao virar a folha
+  const pages=diaryPages();
+  diaryIdx=to?Math.max(0,pages.findIndex(p=>p.en===to.en&&p.i===to.i)):Math.max(0,Math.min(i,pages.length));
+  updateDiaryNav();
+  if(diaryIdx!==before)playDiaryFlip(diaryIdx>before?'next':'prev');
+}
+// Põe o cursor na posição g do registro, virando a folha se for preciso
+function diaryCaret(en,g,near){
+  const {i,pos}=diaryLocate(en,g,near),n=diaryPages().findIndex(p=>p.en===en&&p.i===i),before=diaryIdx;
+  if(n<0)return;
+  if(n<diaryIdx||n>=diaryIdx+diaryStep())diaryIdx=diaryIsSpread()?Math.floor(n/2)*2:n;
+  updateDiaryNav();
+  if(diaryIdx!==before)playDiaryFlip(diaryIdx>before?'next':'prev');
+  const ta=diarySheets[n-diaryIdx]?.ta;if(!ta)return;
+  if(document.activeElement!==ta)ta.focus({preventScroll:true});
+  if(ta.selectionStart!==pos||ta.selectionEnd!==pos)ta.setSelectionRange(pos,pos);
+}
+
+/* --- Escrever --- */
+// Repartir troca o texto das caixas e apaga o Ctrl+Z do navegador, então o diário guarda o seu
+function keepDiaryUndo(en){
+  const now=Date.now(),t=diaryText(en);
+  if(now-en.at>700&&en.undo[en.undo.length-1]!==t){en.undo.push(t);if(en.undo.length>100)en.undo.shift();}
+  en.at=now;en.redo=[];
+}
+function diaryUndo(en,redo){
+  const from=redo?en.redo:en.undo,to=redo?en.undo:en.redo,old=diaryText(en);
+  let t;do{t=from.pop();}while(t===old);
+  if(t===undefined)return;
+  to.push(old);en.at=0;
+  let tail=0;while(tail<Math.min(t.length,old.length)&&t[t.length-1-tail]===old[old.length-1-tail])tail++;
+  en.chunks=[t];diarySplit(en);diaryCaret(en,t.length-tail);diaryChanged();
+}
+function diaryEdit(el,composing){
+  const s=diarySheets.find(s=>s.el.contains(el)),v=s&&s.v;if(!v)return;
+  if(v.blank){
+    if(!el.value.trim())return;
+    const en=makeDiaryEntry();diaryBook.push(en);s.v={en,i:0};
+  }
+  const {en,i}=s.v;en.touched=true;
+  if(el===s.title){if(!i)en.title=el.value;updateDiaryNav();return;}
+  const g=diaryStart(en,i)+el.selectionStart,next=el.value+diaryTail(en,i),same=en.chunks[i]===next;
+  if(!same){keepDiaryUndo(en);en.chunks[i]=next;}
+  en.composing=composing; // acento ou teclado do celular no meio da palavra: não mexe na caixa até terminar
+  if(!composing){
+    diarySplit(en,i);
+    if(document.activeElement===el){diaryCaret(en,g,i);return;}
+  }
   updateDiaryNav();
 }
-document.querySelector('.tab-btn[data-tab="diario"]').addEventListener('click',()=>{setTimeout(syncDiaryPosition,0);});
-$('addDiaryBtn').addEventListener('click',()=>{
-  const text=$('diaryText').value.trim();
-  if(!text){$('diaryText').focus();return;}
-  const page=createDiaryEntry({title:$('diaryTitle').value.trim(),text});
-  $('diaryList').appendChild(page);
-  $('diaryTitle').value='';$('diaryText').value='';
-  autoGrowAll();updateDiaryNav();
-  diaryGoTo(diaryPages().indexOf(page));
-  showToast('✓ Página adicionada ao diário');
+$('diaryList').addEventListener('input',e=>{if(!e.target.readOnly)diaryEdit(e.target,e.isComposing&&e.target.tagName==='TEXTAREA');});
+$('diaryList').addEventListener('compositionend',e=>{if(e.target.tagName==='TEXTAREA')diaryEdit(e.target,false);});
+$('diaryList').addEventListener('keydown',e=>{
+  const s=diarySheets.find(s=>s.ta===e.target),v=s&&s.v;if(!v||!v.en||e.isComposing)return;
+  const {en,i}=v,ta=s.ta,k=e.key;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[zy]$/i.test(k)){e.preventDefault();diaryUndo(en,/y/i.test(k)||e.shiftKey);return;}
+  if(ta.selectionStart!==ta.selectionEnd||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
+  const start=diaryStart(en,i),first=ta.selectionStart===0&&i>0,last=ta.selectionStart===ta.value.length&&i<en.chunks.length-1;
+  // Nas beiradas da folha, apagar e andar com as setas seguem o mesmo registro (nunca o vizinho)
+  if((first&&k==='Backspace')||(last&&k==='Delete')){
+    e.preventDefault();keepDiaryUndo(en);en.touched=true;
+    const at=first?start-1:start+ta.value.length,c=first?i-1:diaryTail(en,i)?i:i+1,t=en.chunks[c],o=at-diaryStart(en,c);
+    const code=t.charCodeAt(o),pair=first?code>=0xDC00&&code<=0xDFFF:code>=0xD800&&code<=0xDBFF; // letra de dois códigos sai inteira
+    const a=first&&pair?o-1:o,b=!first&&pair?o+2:o+1;
+    en.chunks[c]=t.slice(0,a)+t.slice(b);
+    diarySplit(en,Math.min(c,i));diaryCaret(en,first&&pair?at-1:at,i);diaryChanged();
+  }else if(first&&(k==='ArrowLeft'||k==='ArrowUp')){e.preventDefault();diaryCaret(en,start-(diaryTail(en,i-1)?1:0),i-1);}
+  else if(last&&(k==='ArrowRight'||k==='ArrowDown')){e.preventDefault();diaryCaret(en,start+en.chunks[i].length,i+1);}
 });
+
+/* --- Remover (dois cliques) e navegar --- */
+function resetDiaryRemove(s){
+  clearTimeout(s.rm._t);const many=s.v&&s.v.en&&s.v.en.chunks.length>1;
+  s.rm.classList.remove('confirm');s.rm.innerHTML=X_ICON;
+  s.rm.title=(many?'Remover este registro inteiro':'Remover esta página')+' (pede confirmação)';s.rm.setAttribute('aria-label',many?'Remover este registro inteiro':'Remover esta página');
+}
+$('diaryList').addEventListener('click',e=>{
+  const b=e.target.closest('.diary-remove'),s=b&&diarySheets.find(s=>s.rm===b);
+  if(!s){if(e.target.closest('.is-idle')){const f=diarySheets.find(s=>s.v&&s.v.blank);if(f)f.ta.focus();}return;}
+  const en=s.v&&s.v.en;if(!en)return;
+  if(!b.classList.contains('confirm')){
+    const n=en.chunks.length;
+    b.classList.add('confirm');b.textContent=n>1?'Remover as '+n+' páginas?':'Remover página?';b.setAttribute('aria-label','Confirmar: '+b.textContent);
+    b._t=setTimeout(()=>resetDiaryRemove(s),3000);
+    return;
+  }
+  const n=diaryPages().findIndex(p=>p.en===en);
+  diaryBook=diaryBook.filter(x=>x!==en);diaryIdx=Math.min(diaryIdx,Math.max(0,n));updateDiaryNav();diaryChanged();
+});
+$('diaryPrev').addEventListener('click',()=>diaryGoTo(Math.max(0,diaryIdx-diaryStep())));
+$('diaryNext').addEventListener('click',()=>diaryGoTo(diaryIdx+diaryStep()));
+const diaryRelayout=()=>{if(!$('notebookModal').hidden&&$('nb').dataset.section==='campanha')updateDiaryNav();};
+window.addEventListener('resize',diaryRelayout);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',diaryRelayout); // a letra do caderno chega depois
 
 /* ===== FOTO ===== */
 $('photoBox').addEventListener('click',()=>$('photoInput').click());
@@ -4228,13 +4616,6 @@ function getContactData(){
     open:c.classList.contains('open')
   }));
 }
-function getDiaryData(){
-  return Array.from(document.querySelectorAll('#diaryList .diary-entry')).map(e=>({
-    title:e.querySelector('.diary-entry-title').value,
-    date:e.dataset.date,
-    text:e.querySelector('.diary-entry-text').value
-  })).reverse();
-}
 function getData(){
   const skillData=[];
   skillRowsByIdx().forEach(r=>{
@@ -4269,7 +4650,7 @@ function getData(){
     money:$('money').value,
     fama:$('famaLevel').value,
     contacts:getContactData(),
-    diary:getDiaryData(),
+    diary:getDiaryData(),campaign:$('campaign').value,log:logRows.map(r=>r.slice()),
     _charId:currentCharId
   };
 }
@@ -4307,7 +4688,7 @@ function loadFromData(data){
   if(!data)return;
   data=fillMissing(data);
   deathDismissed=false;
-  ['abilityList','techList','weaponList','armorList','itemList','contactList','diaryList'].forEach(id=>$(id).innerHTML='');
+  ['abilityList','techList','weaponList','armorList','itemList','contactList'].forEach(id=>$(id).innerHTML='');
   $('charName').value=data.name||'';$('playerName').value=data.player||'';$('charClass').value=data.cls||'';$('charLevel').value=data.level||1;
   if(data.attrs){Object.keys(attrIds).forEach(k=>{$(attrIds[k]).value=data.attrs[k]??0;});}
   $('atkBase').value=data.atkBase??0;$('moveSpeed').value=data.moveSpeed??6;
@@ -4365,10 +4746,7 @@ function loadFromData(data){
     rebuildCategoryFilter();
     filterContacts();
   }
-  $('diaryList').innerHTML='';
-  if(data.diary)data.diary.slice().reverse().forEach(d=>$('diaryList').appendChild(createDiaryEntry(d)));
-  diaryOpened=false;diaryIdx=0;updateDiaryNav();
-  if(document.querySelector('.tab-content.active')?.dataset.tab==='diario')setTimeout(syncDiaryPosition,0);
+  $('campaign').value=data.campaign||'';loadDiary(data.diary);loadLog(data.log);
   if(data.photo){
     showPhoto(data.photo);
     // Foto grande de antes desta versão: reduz só na tela. Ela vai para o armazenamento
@@ -4390,9 +4768,9 @@ function loadFromData(data){
   refreshHP();refreshSP();
   sortSkills();
   updatePassives(); // passivas dependem das perícias: sem isto ficavam com os números do anterior
-  $('diaryTitle').value='';$('diaryText').value=''; // rascunho do diário não passa para outro personagem
   autoGrowAll();
   lastSavedJson=JSON.stringify(getData()); // o que acabou de abrir já está salvo
+  rebaseLog();if(!$('notebookModal').hidden)renderNotebook();
 }
 
 function showToast(msg,ms=1800){
@@ -4504,9 +4882,13 @@ $('autoSaveToggle').addEventListener('change',()=>{
 });
 
 /* JSON export/import */
+function saveFile(blob,name){
+  const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
 $('exportJsonBtn').addEventListener('click',()=>{
   const data=getData();const fn=fileNameFor(data.name);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=fn+'.json';a.click();
+  saveFile(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),fn+'.json');
 });
 $('importJsonInput').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
@@ -4521,14 +4903,18 @@ $('exportPdfBtn').addEventListener('click',()=>{
   const doc=new jsPDF({unit:'pt',format:'a4'});
   const pw=doc.internal.pageSize.getWidth();const ml=40;let y=50;
   const chk=n=>{if(y+n>780){doc.addPage();y=50;}};
-  const hd=t=>{chk(28);doc.setFontSize(12);doc.setFont(undefined,'bold');doc.text(t,ml,y);y+=5;doc.line(ml,y,pw-ml,y);y+=14;doc.setFont(undefined,'normal');doc.setFontSize(10);};
-  const ln=t=>{const sp=doc.splitTextToSize(t,pw-ml*2);sp.forEach(l=>{chk(13);doc.text(l,ml,y);y+=13;});};
-  doc.setFontSize(18);doc.setFont(undefined,'bold');doc.text(data.name||'Ficha',ml,y);y+=22;doc.setFont(undefined,'normal');doc.setFontSize(10);
+  const hd=t=>{chk(56);doc.setFontSize(12);doc.setFont(undefined,'bold');doc.text(pdfText(t),ml,y);y+=5;doc.line(ml,y,pw-ml,y);y+=14;doc.setFont(undefined,'normal');doc.setFontSize(10);};
+  // Setas e emojis não existem nas fontes do PDF: sem o pdfText a linha inteira sairia embaralhada
+  const ln=t=>{const sp=doc.splitTextToSize(pdfText(t),pw-ml*2);sp.forEach(l=>{chk(13);doc.text(l,ml,y);y+=13;});};
+  doc.setFontSize(18);doc.setFont(undefined,'bold');doc.splitTextToSize(pdfText(data.name)||'Ficha',pw-ml*2).forEach(l=>{doc.text(l,ml,y);y+=22;});doc.setFont(undefined,'normal');doc.setFontSize(10);
   hd('Identidade');ln('Jogador: '+(data.player||'-'));ln('Classe: '+(data.cls||'-'));ln('Nível: '+(data.level||'-'));y+=4;
   hd('Atributos');Object.keys(attrNames).filter(k=>k!=='NONE').forEach(k=>ln(attrNames[k]+': '+(data.attrs?.[k]??0)));y+=4;
   hd('Combate');ln('Ataque base: '+(data.atkBase??0));ln('Deslocamento: '+(data.moveSpeed??0)+' quad.');y+=4;
+  hd('Passivas');ln('Percepção passiva: '+$('passivePerc').textContent+(parseInt(data.passivePercOther)?' (outros: '+data.passivePercOther+')':''));ln('Iniciativa passiva: '+$('passiveInit').textContent+(parseInt(data.passiveInitOther)?' (outros: '+data.passiveInitOther+')':''));y+=4;
   hd('Vida & Stamina');ln('PV: '+(data.hp??0)+' / '+(data.hpMax??0)+(data.hpDice?' ('+data.hpDice+')':'')+(parseInt(data.hpTemp)>0?' | Temporário: '+data.hpTemp:''));ln('PS: '+(data.sp??0)+' / '+(data.spMax??0)+(data.spDice?' ('+data.spDice+')':'')+(parseInt(data.spTemp)>0?' | Temporário: '+data.spTemp:''));y+=4;
-  hd('Defesas');(data.defenses||[]).forEach(d=>{const lbl={reflexos:'Reflexos',fortitude:'Fortitude',vontade:'Vontade'}[d.def]||d.def;ln(lbl+' — '+attrNames[d.attr]+' | Classe: '+(d.cls||0)+' | Outros: '+(d.other||0)+(d.armor!=null?' | Armadura: '+d.armor:''));});y+=4;
+  ln('Marcas de morte: '+(data.death||[]).filter(Boolean).length+' de 3');y+=4;
+  hd('Estado');ln('Vitalidade: '+(data.cond??0)+' de 4');ln('Estado emocional: '+(data.emo??0)+' de 4'+(data.emoDesc?' · '+data.emoDesc:''));(data.status||[]).forEach((s,i)=>{if(s)ln('Estado '+(i+1)+': '+s);});y+=4;
+  hd('Defesas');(data.defenses||[]).forEach(d=>{const lbl={reflexos:'Reflexos',fortitude:'Fortitude',vontade:'Vontade'}[d.def]||d.def;ln(lbl+' — '+attrNames[d.attr]+' | Classe: '+(d.cls||0)+' | Outros: '+(d.other||0)+(d.armor!=null?' | Armadura: '+d.armor:'')+' | Total: '+((document.querySelector('.def-card[data-def="'+d.def+'"] .def-total')||{}).textContent||'-'));});ln('Limite de dano: '+$('dmgLimitOut').textContent+(parseInt(data.dmgLimitOther)?' (outros: '+data.dmgLimitOther+')':''));y+=4;
   hd('Resistências');
   if((data.resistances||[]).length===0)ln('Nenhuma registrada.');
   (data.resistances||[]).forEach(r=>{
@@ -4542,15 +4928,15 @@ $('exportPdfBtn').addEventListener('click',()=>{
   doc.addPage();y=50;
   hd('Habilidade especial');ln('Nome: '+(data.specialAbility?.name||'-'));ln(data.specialAbility?.desc||'-');y+=4;
   hd('Habilidades');(data.abilities||[]).forEach(a=>{ln('• '+(a.name||'-')+' [PS: '+(a.cost||'-')+'] dur:'+(a.duration||'-')+' alc:'+(a.range||'-'));if(a.desc)ln('  '+a.desc);y+=2;});
-  hd('Técnicas');ln('Perícia: '+(data.techSkill||'-'));(data.techniques||[]).forEach(t=>{ln('• '+(t.name||'-')+' [PS: '+(t.cost||'-')+']');if(t.desc)ln('  '+t.desc);y+=2;});
+  hd('Técnicas');ln('Perícia: '+(data.techSkill||'-'));(data.techniques||[]).forEach(t=>{ln('• '+(t.name||'-')+' [PS: '+(t.cost||'-')+'] dur:'+(t.duration||'-')+' alc:'+(t.range||'-'));if(t.desc)ln('  '+t.desc);y+=2;});
   doc.addPage();y=50;
-  hd('Armas');(data.weapons||[]).forEach(w=>{ln('• '+(w.name||'-')+' Dano:'+(w.dmg||'-')+' Alc:'+(w.range||'-')+' Mun:'+(w.ammo||'-')+' Alvo:'+(w.target||'-'));if(w.desc)ln('  '+w.desc);y+=2;});
-  hd('Armaduras');(data.armors||[]).forEach(a=>{ln('• '+(a.name||'-')+' Bônus:'+(a.cost||'-')+' Tipo:'+(a.armortype||'-'));if(a.desc)ln('  '+a.desc);y+=2;});
+  const bag=o=>{const b=o.store&&(data.items||[]).find(x=>x.uid===o.store);return b?' (em '+(b.name||'mochila')+')':'';};
+  hd('Armas');(data.weapons||[]).forEach(w=>{ln('• '+(w.name||'-')+bag(w)+' Car:'+(w.load||0)+' Dano:'+(w.dmg||'-')+' Alc:'+(w.range||'-')+' Mun:'+(w.ammo||'-')+' Alvo:'+(w.target||'-'));if(w.desc)ln('  '+w.desc);y+=2;});
+  hd('Armaduras');(data.armors||[]).forEach(a=>{ln('• '+(a.name||'-')+bag(a)+' Car:'+(a.load||0)+' Bônus:'+(a.cost||'-')+' Tipo:'+(a.armortype||'-'));if(a.desc)ln('  '+a.desc);y+=2;});
   hd('Itens');
-  const limCarga=Math.floor((parseInt(data.attrs?.[data.loadAttr]||0))*(parseFloat(data.loadMult)||0))+(parseFloat(data.loadBonus)||0);
   ln('Dinheiro: '+(data.money??0)+' moedas');
-  ln('Limite de carga: '+limCarga+' ('+(attrNames[data.loadAttr]||data.loadAttr||'-')+' x'+(data.loadMult??2)+' + bônus '+(data.loadBonus??0)+')');
-  (data.items||[]).forEach(it=>{ln('• '+(it.name||'-')+' Car:'+(it.load||0)+' Rar:'+(it.rarity||'-')+' Tam:'+(it.size||'-'));if(it.desc)ln('  '+it.desc);y+=2;});
+  ln('Carga: '+$('loadCurrentOut').textContent+' de '+$('loadLimitOut').textContent+' ('+(attrNames[data.loadAttr]||data.loadAttr||'-')+' x'+(data.loadMult??2)+' + bônus '+(data.loadBonus??0)+')');
+  (data.items||[]).forEach(it=>{ln('• '+(it.name||'-')+bag(it)+' Car:'+(it.load||0)+' Rar:'+(it.rarity||'-')+' Tam:'+(it.size||'-'));if(it.desc)ln('  '+it.desc);y+=2;});
   hd('Perfil');
   ln('Fama: '+(famaLabels[parseInt(data.fama)]||'-'));
   if(data.descIdiomas)ln('Idiomas: '+data.descIdiomas);
@@ -4562,13 +4948,326 @@ $('exportPdfBtn').addEventListener('click',()=>{
   y+=4;
   hd('Contatos');
   if((data.contacts||[]).length===0)ln('Nenhum contato cadastrado.');
-  (data.contacts||[]).forEach(c=>{ln('• '+(c.name||'-')+' ['+(c.category||c.type||'-')+']');if(c.desc)ln('  '+c.desc);});
+  (data.contacts||[]).forEach(c=>{ln('• '+(c.name||'-')+' ['+([c.type,c.category].filter(Boolean).join(' · ')||'-')+']');if(c.desc)ln('  '+c.desc);});
   y+=4;
-  hd('Diário');
+  hd('Diário'+(data.campaign?': '+data.campaign:''));
   if((data.diary||[]).length===0)ln('Nenhuma entrada no diário.');
   (data.diary||[]).slice().reverse().forEach(d=>{ln((d.title||'Entrada')+' — '+(d.date||''));if(d.text)ln('  '+d.text);y+=2;});
   const fn=fileNameFor(data.name);
-  doc.save(fn+'.pdf');
+  saveFile(doc.output('blob'),fn+'.pdf');
+});
+
+/* ===== REGISTRO DA FICHA (segunda parte do caderno) ===== */
+// Compara a ficha com a última foto dela e anota o que mudou. Vai no campo 'log' da ficha:
+// [[quando(ms), tipo, texto], ...], do mais antigo ao mais novo. Nada é anotado só por abrir a ficha.
+const LOG_MAX=1500;
+const LOG_ICON={
+  pv:'<path d="M12 20.5C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2.200c0 3.300-2 6.800-9 11.800z"/>',
+  ps:'<path d="M13.500 3 5.500 13.500h5.500L10 21l8.500-11H13z"/>',
+  tecnica:'<path d="M12 3l6 9-6 9-6-9z"/><path d="M12 8.500l2.300 3.500-2.300 3.500L9.700 12z"/>',
+  item:ICONS.backpack,ataque:ICONS.sword,
+  moeda:'<ellipse cx="10" cy="8.5" rx="5.5" ry="2.5"/><path d="M4.500 8.500v4c0 1.400 2.500 2.500 5.500 2.500s5.500-1.100 5.500-2.500v-4"/><path d="M9.500 15v2c0 1.400 2.500 2.500 5.500 2.500s5.500-1.100 5.500-2.500v-4c0-1.100-1.500-2-3.700-2.300"/>',
+  morte:'<circle cx="12" cy="10.5" r="6.5"/><path d="M9 17v2.500h6V17"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/><path d="M12 12.200v1.300"/>',
+  ficha:'<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M5 18a2 2 0 0 1 2-2h11"/><path d="M9 8h5"/><path d="M9 11.500h4"/>'
+};
+const logIco=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(LOG_ICON[k]||LOG_ICON.ficha)+'</svg>';
+let logRows=[],logBase=null,logDirty=false,logTimer=null,logShown=150,logEditing=null;
+const LOG_LISTS={abilities:['Habilidades','tecnica'],techniques:['Técnicas','tecnica'],weapons:['Armas','ataque'],armors:['Armaduras','item'],items:['Itens','item'],contacts:['Contatos','ficha']};
+const LOG_FIELD={name:'nome',cost:'custo',duration:'duração',range:'alcance',load:'carga',dmg:'dano',ammo:'munição',target:'alvo',armortype:'tipo',rarity:'raridade',size:'tamanho',fill:'ocupado',type:'tipo',category:'categoria'};
+const DEF_NAME={reflexos:'Reflexos',fortitude:'Fortitude',vontade:'Vontade'},TRAIN_NAME=['Nenhum','Treinado','Graduado','Mestrado'],RV_NAME={R:'resistência',V:'vulnerabilidade'};
+// A ficha guarda listas dentro de listas: aqui ela vira uma lista plana de [chave, rótulo, tipo, valor]
+function logFlat(d){
+  const o=[],p=(k,l,t,v)=>o.push([k,l,t,v]);
+  p('name','Nome do personagem','ficha',d.name);p('player','Jogador','ficha',d.player);p('cls','Classe','ficha',d.cls);p('level','Nível','ficha',d.level);
+  p('hp','PV','pv',d.hp);p('hpMax','PV máximo','pv',d.hpMax);p('hpTemp','PV temporário','pv',d.hpTemp);p('hpDice','Dado de vida','pv',d.hpDice);p('openWound','Ferida aberta','pv',!!d.openWound);
+  p('sp','PS','ps',d.sp);p('spMax','PS máximo','ps',d.spMax);p('spTemp','PS temporário','ps',d.spTemp);p('spDice','Dado de stamina','ps',d.spDice);
+  p('money','Moedas','moeda',d.money);p('death','Marcas de morte','morte',(d.death||[]).filter(Boolean).length);
+  p('cond','Vitalidade','ficha',d.cond);p('emo','Estado emocional','ficha',d.emo);p('emoDesc','Descrição do estado emocional','ficha',d.emoDesc);
+  (d.status||[]).forEach((s,i)=>p('st'+i,'Estado '+(i+1),'ficha',s));
+  Object.entries(d.attrs||{}).forEach(([k,v])=>p('at'+k,attrNames[k]||k,'ficha',v));
+  p('atkBase','Ataque base','ficha',d.atkBase);p('moveSpeed','Deslocamento','ficha',d.moveSpeed);p('dmgLimitOther','Limite de dano (outros)','ficha',d.dmgLimitOther);
+  p('passivePercOther','Percepção passiva (outros)','ficha',d.passivePercOther);p('passiveInitOther','Iniciativa passiva (outros)','ficha',d.passiveInitOther);
+  (d.defenses||[]).forEach(x=>{const n=DEF_NAME[x.def]||x.def;p('df'+x.def+'a',n+' (atributo)','ficha',attrNames[x.attr]);p('df'+x.def+'c',n+' (classe)','ficha',x.cls);p('df'+x.def+'o',n+' (outros)','ficha',x.other);
+    if(x.armor!==undefined)p('df'+x.def+'b',n+' (armadura)','ficha',x.armor);if(x.refMode)p('df'+x.def+'m',n+' (base)','ficha',x.refMode==='armor'?'bônus da armadura':'metade do nível');});
+  const res={};(d.resistances||[]).forEach(r=>{if(!(r.type||'').trim())return;const t=[parseInt(r.rd)?'RD '+r.rd:'',RV_NAME[r.rv]||''].filter(Boolean).join(', ')||'sem efeito';res[r.type]=(res[r.type]?res[r.type]+' e ':'')+t;});
+  Object.entries(res).forEach(([k,v])=>p('rs'+k,'Resistência a '+k,'ficha',v));
+  (d.skills||[]).forEach((s,i)=>{const n=skills[i]&&skills[i].name;if(!n)return;p('sk'+i+'t',n+' (treino)','ficha',TRAIN_NAME[parseInt(s.train)||0]);p('sk'+i+'p',n+' (aprimoramento)','ficha',s.aprim);p('sk'+i+'o',n+' (outros)','ficha',s.other);p('sk'+i+'a',n+' (atributo)','ficha',attrNames[s.attr]);});
+  p('techSkill','Perícia das técnicas','tecnica',d.techSkill);p('saN','Habilidade especial','tecnica',(d.specialAbility||{}).name);p('saD','Descrição da habilidade especial','tecnica',(d.specialAbility||{}).desc);
+  p('loadAttr','Atributo da carga','ficha',attrNames[d.loadAttr]);p('loadMult','Multiplicador da carga','ficha',d.loadMult);p('loadBonus','Bônus de carga','ficha',d.loadBonus);
+  p('fama','Fama','ficha',famaLabels[parseInt(d.fama)||0]);p('notes','Notas','ficha',d.notes);
+  [['descAparencia','Aparência'],['descPersonalidade','Personalidade'],['descIdiomas','Idiomas'],['descMedos','Medos'],['descSonhos','Sonhos'],['descPassado','Passado']].forEach(([k,l])=>p(k,l,'ficha',d[k]));
+  return o;
+}
+function logChange(label,a,b){
+  const s=v=>v===true?'sim':v===false?'não':String(v??'').trim();a=s(a);b=s(b);
+  if(a===b)return '';
+  if(a.length>60||b.length>60||/\n/.test(a+b))return label+': '+(!b?'texto apagado':!a?'texto escrito':'texto alterado');
+  return !a?label+': '+b:!b?label+': apagado (era '+a+')':label+': '+a+' → '+b;
+}
+function logListDiff(key,la,lb,data){
+  const [title,kind]=LOG_LISTS[key],out=[],id=o=>JSON.stringify(o);
+  const named=l=>(l||[]).filter(o=>(o.name||'').trim()).map(o=>{const c={...o};['open','uid','cu','cap'].forEach(f=>delete c[f]);return c;});
+  const A=named(la),B=named(lb),take=(l,o)=>l.splice(l.indexOf(o),1);
+  B.slice().forEach(o=>{const x=A.find(a=>id(a)===id(o));if(x){take(A,x);take(B,o);}});
+  const pairs=[];
+  B.slice().forEach(o=>{const x=A.find(a=>foldText(a.name)===foldText(o.name));if(x){pairs.push([x,o]);take(A,x);take(B,o);}});
+  if(A.length===1&&B.length===1)pairs.push([A.pop(),B.pop()]);
+  pairs.forEach(([a,b])=>{
+    const parts=[];
+    new Set([...Object.keys(a),...Object.keys(b)]).forEach(f=>{
+      if(id(a[f])===id(b[f]))return;
+      if(f==='store'){const bag=(data.items||[]).find(x=>x.uid===b.store);parts.push(bag?'guardado em '+bag.name:'fora da mochila');return;}
+      if(f==='desc'){parts.push(b.desc?'descrição alterada':'descrição apagada');return;}
+      const t=logChange(key==='armors'&&f==='cost'?'bônus':LOG_FIELD[f]||f,a[f],b[f]);
+      if(t)parts.push(t.replace(': ',' '));
+    });
+    if(parts.length)out.push([kind,b.name.trim()+': '+parts.join('; ')]);
+  });
+  const many=(l,verb,prep)=>{
+    if(l.length>3)out.push([kind,verb+' '+l.length+' '+prep+' '+title+': '+l.map(o=>o.name.trim()).join(', ')]);
+    else l.forEach(o=>out.push([kind,verb+' '+o.name.trim()+' '+prep+' '+title]));
+  };
+  many(B,'Adicionou','em');many(A,'Removeu','de');
+  return out;
+}
+function logDiff(a,b){
+  const out=[],old=new Map(logFlat(a).map(r=>[r[0],r])),now=logFlat(b),seen=new Set();
+  now.forEach(([k,label,kind,v])=>{
+    seen.add(k);const was=old.has(k)?old.get(k)[3]:'';let t=logChange(label,was,v);if(!t)return;
+    const n=/^(hp|sp|hpTemp|spTemp|money)$/.test(k)?(parseInt(v)||0)-(parseInt(was)||0):0;
+    out.push([kind,t+(n?' ('+(n<0?'−':'+')+Math.abs(n)+')':'')]);
+  });
+  old.forEach(([k,label,kind],key)=>{if(!seen.has(key))out.push([kind,label+': removida']);});
+  if(a.photo!==b.photo)out.push(['ficha','Foto do personagem'+(!b.photo?' removida':a.photo?' trocada':' adicionada')]);
+  Object.keys(LOG_LISTS).forEach(k=>{if(JSON.stringify(a[k])!==JSON.stringify(b[k]))out.push(...logListDiff(k,a[k],b[k],b));});
+  return out;
+}
+function storeLog(){
+  if(logRows.length>LOG_MAX)logRows.splice(0,logRows.length-LOG_MAX);
+  unsavedChanges=true;scheduleAutoSave();
+  if(!$('notebookModal').hidden)renderLog();
+}
+function addLog(kind,text){
+  if(viewMode)return null;
+  const row=[Date.now(),kind,text];logRows.push(row);storeLog();return row;
+}
+function rebaseLog(){clearTimeout(logTimer);logDirty=false;logBase=viewMode?null:getData();}
+function flushLog(){
+  clearTimeout(logTimer);if(!logDirty||!logBase||viewMode)return;
+  logDirty=false;const now=getData(),rows=logDiff(logBase,now);logBase=now;
+  if(!rows.length)return;
+  const t=Date.now();rows.forEach(([k,x])=>logRows.push([t,k,x]));storeLog();
+}
+// Enquanto se digita num campo, espera terminar: vale o valor final, não cada letra
+function queueLog(e){
+  if(!logBase||viewMode||(e.target.closest&&e.target.closest('#notebookModal')))return;
+  logDirty=true;clearTimeout(logTimer);
+  const a=document.activeElement,typing=a&&a.closest('.card')&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/checkbox|radio|button|range/.test(a.type);
+  logTimer=setTimeout(flushLog,typing&&e.type!=='click'?15000:450);
+}
+['input','change','click','dragend','pointerup','focusout'].forEach(ev=>document.addEventListener(ev,queueLog));
+// O clique seguinte fecha o que estava pendente: dois danos seguidos viram duas linhas, e trocar de personagem não mistura registros
+document.addEventListener('click',flushLog,true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushLog();},true);
+['pagehide','beforeunload'].forEach(ev=>window.addEventListener(ev,flushLog,true));
+function loadLog(list){
+  logRows=Array.isArray(list)?list.filter(r=>Array.isArray(r)&&r.length>2&&isFinite(r[0])).map(r=>[+r[0],String(r[1]),String(r[2])]):[];
+  logShown=150;logEditing=null;$('nbCampaign').value=$('campaign').value;
+}
+
+/* --- Lista do registro --- */
+const dayText=t=>new Date(t).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+const hourText=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function renderLog(){
+  const ul=$('logList'),n=logRows.length;
+  $('logCount').textContent=n?n+(n===1?' anotação':' anotações'):'';$('logClear').disabled=!n;
+  if(!n){ul.innerHTML='<li class="nb-empty">Nada por aqui ainda. Dano, cura, stamina, moedas, itens e qualquer mudança na ficha aparecem nesta página, com data e hora.</li>';return;}
+  let day='',html='';
+  for(let i=n-1;i>=Math.max(0,n-logShown);i--){
+    const [t,k,x]=logRows[i],d=dayText(t);
+    if(d!==day){day=d;html+='<li class="nb-day">'+esc(d)+'</li>';}
+    html+='<li class="nb-row" data-i="'+i+'">'+(k==='nota'?QUILL_ICON:logIco(k))+'<time>'+hourText(t)+'</time>'
+      +(logEditing===logRows[i]?'<textarea class="edit" rows="2" aria-label="Editar anotação">'+esc(x)+'</textarea>'
+        :'<span class="txt">'+esc(x)+'</span><button type="button" class="nb-ico" data-act="edit" title="Editar" aria-label="Editar anotação">'+QUILL_ICON+'</button>'
+        +'<button type="button" class="nb-ico x" data-act="del" title="Apagar" aria-label="Apagar anotação">'+X_ICON+'</button>')+'</li>';
+  }
+  if(n>logShown)html+='<li><button type="button" class="nb-more" data-act="more">Mostrar mais antigas ('+(n-logShown)+')</button></li>';
+  ul.innerHTML=html;
+  const ed=ul.querySelector('.edit');if(ed){ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length);}
+}
+function endLogEdit(keep){
+  const row=logEditing,ed=$('logList').querySelector('.edit');if(!row)return;
+  logEditing=null;const v=ed?ed.value.trim():row[2];
+  if(keep&&v)row[2]=v;
+  if(!row[2])logRows=logRows.filter(r=>r!==row); // anotação nova que ficou vazia
+  storeLog();
+}
+$('logList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='more'){logShown+=300;renderLog();return;}
+  const row=logRows[+b.closest('.nb-row').dataset.i];
+  if(b.dataset.act==='edit'){logEditing=row;renderLog();return;}
+  const at=logRows.indexOf(row),char=currentCharId;logRows.splice(at,1);storeLog();
+  showUndo('Anotação apagada',()=>{if(char!==currentCharId)return;logRows.splice(Math.min(at,logRows.length),0,row);storeLog();});
+});
+$('logList').addEventListener('keydown',e=>{
+  if(!e.target.classList.contains('edit'))return;
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();endLogEdit(true);}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();endLogEdit(false);}
+});
+$('logList').addEventListener('focusout',e=>{if(e.target.classList.contains('edit')&&logEditing&&document.hasFocus())endLogEdit(true);});
+$('logAdd').addEventListener('click',()=>{const r=addLog('nota','');if(!r)return;logEditing=r;renderLog();$('logList').scrollTop=0;});
+$('logClear').addEventListener('click',()=>confirmBox('Limpar o registro?','As '+logRows.length+' anotações do registro da ficha saem do caderno. As páginas do diário ficam.','Limpar',()=>{
+  const old=logRows,char=currentCharId;logRows=[];storeLog();
+  showUndo('Registro limpo',()=>{if(char!==currentCharId)return;logRows=old.concat(logRows);storeLog();});
+}));
+
+/* --- Abrir e fechar o caderno --- */
+function renderNotebook(){$('nbAuthor').textContent=$('charName').value.trim()?'por '+$('charName').value.trim():'';updateDiaryNav();renderLog();}
+function resetNbEars(){
+  ['nbEarToReg','nbEarToCamp'].forEach(id=>{const e=$(id);if(e){e.classList.remove('is-folded');e.setAttribute('aria-expanded','false');}});
+  ['nbGoReg','nbGoCamp'].forEach(id=>{const g=$(id);if(g)g.classList.remove('show');});
+}
+function nbAnyFolded(){return $('nbEarToReg').classList.contains('is-folded')||$('nbEarToCamp').classList.contains('is-folded');}
+function showNbSection(sec){
+  resetNbEars();
+  $('nb').dataset.section=sec;
+  $('nb').dataset.side=sec==='registro'?'ficha':'diario';
+  if(sec==='registro')renderLog();else updateDiaryNav();
+}
+function showSide(s){showNbSection(s==='ficha'?'registro':'campanha');}
+function openNotebook(){
+  flushLog();resetNbEars();
+  $('nb').dataset.section='campanha';$('nb').dataset.side='diario';
+  openModal('notebookModal','nbClose'); // só depois de aberto dá para medir a folha
+  if(!diaryOpened){ // primeira vez: a página de hoje, se houver; senão, a primeira em branco
+    diaryOpened=true;updateDiaryNav();
+    const pages=diaryPages(),last=pages[pages.length-1];
+    diaryIdx=last&&last.en.date.startsWith(nowText().slice(0,10))?pages.length-1:pages.length;
+  }
+  renderNotebook();
+}
+function closeNotebook(){resetNbEars();diaryGoTo(diaryIdx);closeModal('notebookModal');}
+$('diaryFab').addEventListener('click',openNotebook);
+$('nbClose').addEventListener('click',closeNotebook);
+$('notebookModal').addEventListener('mousedown',e=>{if(e.target===$('notebookModal'))closeNotebook();});
+function setNbEarFold(earId,goId,on){
+  const ear=$(earId),go=$(goId);if(!ear||!go)return;
+  ear.classList.toggle('is-folded',on);
+  ear.setAttribute('aria-expanded',on?'true':'false');
+  go.classList.toggle('show',on);
+}
+function bindNbCorner(wrapId,earId,goId,targetSec){
+  const wrap=$(wrapId),ear=$(earId),go=$(goId);
+  let lastTouch=false,leaveT=null;
+  const open=()=>{clearTimeout(leaveT);setNbEarFold(earId,goId,true);};
+  const closeSoon=()=>{clearTimeout(leaveT);leaveT=setTimeout(()=>setNbEarFold(earId,goId,false),120);};
+  // Só dobra quando o ponteiro do mouse entra no próprio canto
+  ear.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){lastTouch=false;open();}});
+  go.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&ear.classList.contains('is-folded'))open();});
+  wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeSoon();});
+  ear.addEventListener('pointerdown',e=>{lastTouch=e.pointerType!=='mouse';});
+  ear.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(lastTouch&&!ear.classList.contains('is-folded')){open();return;}
+    if(ear.classList.contains('is-folded'))showNbSection(targetSec);
+    else open();
+  });
+  go.addEventListener('click',e=>{e.stopPropagation();showNbSection(targetSec);});
+  ear.addEventListener('focus',()=>{if(ear.matches(':focus-visible'))open();});
+  ear.addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==go)setNbEarFold(earId,goId,false);},80);});
+}
+bindNbCorner('nbCornerRight','nbEarToReg','nbGoReg','registro');
+bindNbCorner('nbCornerLeft','nbEarToCamp','nbGoCamp','campanha');
+$('nb').addEventListener('click',e=>{if(!e.target.closest('.nb-ear,.nb-ear-go'))resetNbEars();});
+$('nbCampaign').addEventListener('input',()=>{$('campaign').value=$('nbCampaign').value;});
+
+/* ===== DIÁRIO EM PDF ===== */
+const campaignTitle=()=>$('campaign').value.trim()||'Diário de Campanha';
+const diaryAuthor=()=>$('charName').value.trim()||'Caçador sem nome';
+// As fontes do PDF só têm o alfabeto latino: troca setas e tira emojis
+function pdfText(t){
+  return String(t||'').replace(/→/g,'»').replace(/−/g,'-').replace(/[\u00a0\u202f]/g,' ').replace(/\t/g,'  ').replace(/\r/g,'')
+    .replace(/[^\n\x20-\x7e\u00a1-\u00ff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/gu,c=>c.normalize('NFD').replace(/[^\x20-\x7e]/g,''));
+}
+// Capa: casca escura, raízes nos cantos e o olho da Roda dos Ventos. O mesmo desenho aparece na janela e no PDF.
+const CAPA_V=["M203.4 103.1Q203.4 103.1 208.0 102.1Q212.5 101.2 217.1 99.8Q221.7 98.4 226.7 97.2Q231.8 96.1 236.8 95.4Q241.9 94.8 247.3 93.2Q252.7 91.7 258.3 91.1Q263.8 90.6 269.7 90.8Q275.5 91.0 281.7 90.5Q287.9 90.0 294.4 89.5Q300.9 89.1 307.6 90.3Q314.4 91.4 321.5 92.9Q328.5 94.4 335.7 96.9Q342.8 99.4 350.0 102.3Q357.2 105.2 364.6 108.8Q372.0 112.4 372.0 112.4Q372.0 112.4 365.5 107.4Q358.9 102.4 352.1 97.9Q345.3 93.5 338.3 90.1Q331.2 86.8 324.2 84.2Q317.2 81.7 310.0 79.8Q302.9 77.9 295.9 75.8Q288.9 73.8 282.1 73.1Q275.2 72.3 268.5 72.8Q261.7 73.3 255.5 74.5Q249.2 75.8 243.5 77.7Q237.8 79.6 232.5 82.6Q227.3 85.6 222.5 88.1Q217.8 90.6 214.0 93.5Q210.2 96.3 206.8 99.7Q203.4 103.1 203.4 103.1ZM232.2 94.8Q232.2 94.8 235.8 95.1Q239.4 95.4 243.4 95.2Q247.3 95.0 251.5 94.8Q255.6 94.6 260.0 94.5Q264.4 94.4 269.0 94.8Q273.5 95.2 278.3 95.3Q283.1 95.5 288.0 96.5Q293.0 97.6 298.1 98.1Q303.3 98.7 308.6 99.5Q314.0 100.4 319.4 101.9Q324.7 103.5 330.3 105.5Q335.9 107.6 341.6 109.9Q347.2 112.2 352.9 115.0Q358.5 117.9 364.2 121.1Q369.9 124.3 369.9 124.3Q369.9 124.3 364.5 120.6Q359.0 116.9 353.6 113.7Q348.1 110.6 342.5 107.7Q337.0 104.9 331.5 102.5Q326.0 100.2 320.5 98.6Q315.0 97.0 309.6 95.4Q304.2 93.9 298.9 92.6Q293.7 91.3 288.6 91.2Q283.5 91.1 278.6 91.0Q273.6 90.9 269.0 90.9Q264.3 90.9 259.9 91.4Q255.4 92.0 251.3 92.4Q247.1 92.9 243.2 93.4Q239.3 94.0 235.8 94.4Q232.2 94.8 232.2 94.8ZM306.7 72.8Q306.7 72.8 306.5 70.0Q306.3 67.3 304.9 63.9Q303.6 60.6 301.2 57.4Q298.9 54.2 297.5 51.6Q296.0 48.9 295.4 47.0Q294.7 45.0 294.8 43.0Q294.9 40.9 295.5 38.7Q296.1 36.6 296.9 34.5Q297.7 32.5 298.1 30.9Q298.5 29.4 298.5 29.4Q298.5 29.4 297.4 30.5Q296.2 31.6 294.8 33.3Q293.4 35.1 291.8 37.2Q290.3 39.4 289.5 42.2Q288.6 45.0 288.9 48.1Q289.1 51.2 290.6 54.7Q292.0 58.3 294.4 61.8Q296.7 65.4 299.4 67.8Q302.0 70.2 304.4 71.5Q306.7 72.8 306.7 72.8ZM262.2 77.9Q262.2 77.9 261.5 80.1Q260.8 82.3 260.8 85.0Q260.7 87.7 261.7 90.6Q262.7 93.6 264.2 96.5Q265.7 99.4 266.9 102.0Q268.2 104.6 269.9 107.1Q271.7 109.7 273.6 112.2Q275.4 114.7 277.0 116.7Q278.7 118.7 280.0 120.1Q281.3 121.5 281.3 121.5Q281.3 121.5 280.7 119.7Q280.0 118.0 278.9 115.6Q277.8 113.2 276.5 110.5Q275.1 107.8 274.0 105.0Q272.9 102.2 272.1 99.7Q271.2 97.2 270.4 94.3Q269.5 91.4 268.9 88.5Q268.2 85.5 266.8 83.2Q265.4 80.9 263.8 79.4Q262.2 77.9 262.2 77.9Z", "M285.6 154.5Q285.6 154.5 288.7 158.0Q291.8 161.5 295.1 164.7Q298.5 167.9 302.3 171.4Q306.1 174.9 309.2 179.3Q312.2 183.7 315.9 187.9Q319.6 192.1 322.2 196.3Q324.8 200.6 328.9 205.3Q332.9 210.1 336.0 215.6Q339.0 221.1 342.1 226.8Q345.2 232.4 348.2 238.6Q351.2 244.9 353.6 251.7Q356.0 258.6 357.6 265.9Q359.2 273.2 360.1 281.0Q360.9 288.8 361.4 296.9Q361.9 305.1 361.9 305.1Q361.9 305.1 363.1 296.9Q364.3 288.7 364.4 280.7Q364.4 272.7 364.2 265.0Q363.9 257.2 362.7 249.7Q361.4 242.2 359.9 234.9Q358.3 227.6 355.7 221.1Q353.1 214.6 350.2 208.4Q347.2 202.3 344.1 196.1Q341.0 189.9 336.7 185.0Q332.4 180.2 327.8 176.7Q323.1 173.3 318.1 169.5Q313.0 165.7 308.4 163.4Q303.8 161.2 299.3 159.0Q294.8 156.7 290.2 155.6Q285.6 154.5 285.6 154.5ZM307.2 175.3Q307.2 175.3 308.8 178.5Q310.4 181.8 312.4 185.1Q314.3 188.5 316.6 192.1Q318.8 195.7 321.0 199.4Q323.2 203.0 325.5 207.0Q327.8 211.1 329.5 215.6Q331.3 220.0 333.3 224.6Q335.3 229.2 337.4 234.0Q339.6 238.8 341.4 244.0Q343.2 249.1 344.7 254.5Q346.1 259.9 347.1 265.7Q348.1 271.4 348.8 277.5Q349.5 283.5 350.0 289.9Q350.5 296.2 350.5 302.8Q350.5 309.3 350.5 309.3Q350.5 309.3 351.0 302.8Q351.5 296.2 351.5 289.8Q351.5 283.4 351.1 277.3Q350.7 271.1 349.8 265.1Q348.9 259.2 347.9 253.6Q347.0 248.0 345.7 242.6Q344.4 237.2 342.4 232.0Q340.3 226.9 338.5 222.3Q336.6 217.7 334.1 213.4Q331.7 209.1 329.2 205.2Q326.7 201.2 324.1 197.5Q321.5 193.8 319.0 190.5Q316.5 187.3 314.0 184.2Q311.5 181.1 309.4 178.2Q307.2 175.3 307.2 175.3ZM363.5 228.8Q363.5 228.8 365.7 227.2Q368.0 225.5 370.3 222.7Q372.6 219.8 374.3 216.4Q376.0 213.0 377.5 210.1Q378.9 207.2 380.1 205.8Q381.3 204.4 383.2 203.4Q385.1 202.4 387.4 202.0Q389.6 201.6 391.8 201.3Q394.0 201.0 395.5 200.5Q397.0 200.0 397.0 200.0Q397.0 200.0 395.5 199.6Q394.0 199.2 391.8 198.7Q389.6 198.2 386.9 198.1Q384.2 198.0 381.5 198.5Q378.7 199.1 376.0 200.9Q373.3 202.8 371.2 205.9Q369.0 209.1 366.9 212.5Q364.8 216.0 364.0 219.7Q363.3 223.3 363.4 226.1Q363.5 228.8 363.5 228.8ZM336.8 192.8Q336.8 192.8 334.7 193.3Q332.5 193.8 329.9 195.1Q327.3 196.4 325.5 199.0Q323.6 201.5 321.6 203.9Q319.7 206.3 318.3 208.8Q316.9 211.4 315.5 214.1Q314.2 216.9 313.0 219.7Q311.7 222.6 310.7 225.0Q309.7 227.5 309.2 229.3Q308.6 231.1 308.6 231.1Q308.6 231.1 309.9 229.7Q311.1 228.3 312.6 226.1Q314.1 223.9 315.8 221.5Q317.6 219.0 319.3 216.6Q320.9 214.2 322.6 212.2Q324.4 210.1 326.7 208.1Q329.1 206.1 331.2 204.1Q333.4 202.2 334.7 199.7Q336.1 197.2 336.5 195.0Q336.8 192.8 336.8 192.8Z", "M282.3 251.4Q282.3 251.4 280.6 255.7Q278.9 260.1 277.6 264.8Q276.3 269.5 275.3 274.4Q274.2 279.3 273.0 284.3Q271.8 289.3 268.9 294.4Q266.0 299.5 263.7 304.6Q261.5 309.8 259.7 315.2Q258.0 320.7 255.1 325.8Q252.2 330.9 248.8 336.5Q245.4 342.0 240.8 347.8Q236.3 353.6 231.8 359.0Q227.3 364.4 221.8 369.2Q216.2 374.1 209.9 378.9Q203.5 383.7 196.7 388.2Q189.9 392.7 189.9 392.7Q189.9 392.7 197.5 389.6Q205.2 386.5 212.2 382.6Q219.3 378.8 225.7 374.5Q232.2 370.3 238.1 365.3Q244.0 360.4 249.5 355.7Q255.0 351.0 259.5 345.4Q264.1 339.9 268.6 334.4Q273.1 328.9 275.4 323.1Q277.7 317.3 280.5 310.9Q283.4 304.4 283.9 298.7Q284.5 292.9 285.2 287.0Q286.0 281.2 286.1 275.8Q286.2 270.3 285.2 265.3Q284.2 260.4 283.2 255.9Q282.3 251.4 282.3 251.4ZM275.0 280.4Q275.0 280.4 273.0 283.5Q270.9 286.5 269.1 289.9Q267.3 293.4 265.4 297.1Q263.5 300.9 261.2 304.6Q258.9 308.3 256.4 312.2Q253.9 316.1 251.1 320.1Q248.3 324.1 245.4 327.9Q242.5 331.8 239.3 335.9Q236.2 340.0 232.6 344.2Q228.9 348.4 224.9 352.4Q220.9 356.4 216.6 360.2Q212.3 364.1 207.4 367.7Q202.5 371.4 197.2 374.9Q191.9 378.4 186.2 381.7Q180.6 385.0 180.6 385.0Q180.6 385.0 186.5 382.1Q192.4 379.2 198.0 376.1Q203.5 372.9 208.7 369.6Q213.8 366.2 218.5 362.4Q223.1 358.6 227.4 354.8Q231.7 351.1 235.8 347.2Q239.8 343.3 243.3 339.1Q246.7 335.0 249.8 330.9Q252.9 326.7 255.4 322.6Q257.9 318.5 260.0 314.2Q262.1 310.0 264.1 306.0Q266.1 302.1 267.6 298.2Q269.1 294.4 270.7 290.7Q272.2 287.0 273.6 283.7Q275.0 280.4 275.0 280.4ZM256.8 356.0Q256.8 356.0 259.3 357.1Q261.9 358.3 265.5 358.5Q269.1 358.8 272.9 358.6Q276.6 358.5 279.8 358.5Q283.0 358.5 285.0 358.9Q286.9 359.3 288.6 360.4Q290.2 361.5 291.8 363.3Q293.4 365.0 294.8 366.7Q296.2 368.5 297.3 369.5Q298.5 370.6 298.5 370.6Q298.5 370.6 298.1 369.1Q297.7 367.6 297.0 365.4Q296.3 363.3 295.0 361.0Q293.7 358.7 291.8 356.6Q289.9 354.4 287.1 353.2Q284.3 352.0 280.5 351.3Q276.6 350.6 272.6 350.7Q268.6 350.9 265.0 352.1Q261.5 353.3 259.1 354.7Q256.8 356.0 256.8 356.0ZM274.6 314.9Q274.6 314.9 273.1 313.3Q271.7 311.6 269.3 310.2Q266.9 308.8 263.7 308.5Q260.6 308.1 257.5 307.7Q254.3 307.3 251.4 307.1Q248.6 307.0 245.5 307.1Q242.4 307.2 239.3 307.6Q236.3 308.0 233.6 308.4Q231.0 308.8 229.2 309.2Q227.3 309.6 227.3 309.6Q227.3 309.6 229.2 310.0Q231.1 310.3 233.7 310.5Q236.3 310.7 239.3 311.0Q242.3 311.3 245.3 311.7Q248.2 312.1 250.8 312.5Q253.5 312.9 256.3 313.6Q259.1 314.3 262.0 315.3Q264.9 316.4 267.6 316.3Q270.3 316.2 272.5 315.6Q274.6 314.9 274.6 314.9Z", "M196.6 296.9Q196.6 296.9 192.1 297.7Q187.7 298.4 183.0 299.7Q178.3 301.0 173.3 302.5Q168.3 304.0 163.3 304.9Q158.3 305.8 152.8 306.4Q147.2 306.9 141.7 307.1Q136.3 307.4 130.4 309.0Q124.5 310.6 118.3 310.5Q112.1 310.5 105.6 310.0Q99.0 309.5 92.3 308.8Q85.5 308.2 78.4 306.9Q71.3 305.6 64.2 303.4Q57.2 301.2 49.9 298.1Q42.6 294.9 35.3 291.3Q28.0 287.6 28.0 287.6Q28.0 287.6 34.6 292.6Q41.1 297.6 47.9 301.9Q54.6 306.2 61.7 309.6Q68.7 312.9 75.7 316.1Q82.8 319.3 89.8 321.0Q96.9 322.7 104.0 324.1Q111.1 325.6 117.9 325.9Q124.8 326.2 131.5 326.4Q138.3 326.7 144.5 325.1Q150.8 323.6 156.6 321.5Q162.4 319.4 167.5 317.3Q172.7 315.3 177.2 312.5Q181.8 309.8 185.9 306.7Q190.0 303.6 193.3 300.3Q196.6 296.9 196.6 296.9ZM167.8 305.2Q167.8 305.2 164.2 304.9Q160.6 304.6 156.6 304.7Q152.7 304.8 148.5 304.9Q144.4 304.9 140.0 304.9Q135.6 304.9 131.0 304.7Q126.5 304.5 121.7 304.5Q116.9 304.5 112.0 303.7Q107.0 302.9 101.9 302.0Q96.7 301.0 91.4 300.0Q86.1 299.0 80.7 297.7Q75.3 296.5 69.6 294.5Q64.0 292.5 58.4 290.2Q52.8 287.8 47.1 284.9Q41.5 282.1 35.8 278.9Q30.1 275.7 30.1 275.7Q30.1 275.7 35.5 279.4Q40.9 283.1 46.4 286.3Q51.9 289.4 57.5 292.1Q63.1 294.8 68.6 297.3Q74.0 299.8 79.5 301.7Q85.0 303.6 90.4 304.7Q95.9 305.7 101.0 307.2Q106.2 308.7 111.4 308.8Q116.5 308.9 121.5 309.2Q126.4 309.5 131.0 309.2Q135.7 308.9 140.1 308.4Q144.6 308.0 148.7 307.6Q152.9 307.3 156.8 306.7Q160.6 306.1 164.2 305.7Q167.8 305.2 167.8 305.2ZM93.3 327.2Q93.3 327.2 93.6 330.0Q93.9 332.8 95.5 336.1Q97.0 339.4 98.9 342.6Q100.8 345.8 102.4 348.5Q104.0 351.2 104.8 353.1Q105.6 355.0 105.4 357.0Q105.3 359.0 104.6 361.2Q104.0 363.4 103.1 365.5Q102.2 367.5 101.8 369.1Q101.5 370.6 101.5 370.6Q101.5 370.6 102.6 369.5Q103.7 368.4 105.2 366.7Q106.8 365.0 108.1 362.7Q109.5 360.5 110.5 357.8Q111.5 355.0 111.1 351.9Q110.7 348.8 109.3 345.3Q107.9 341.8 105.7 338.2Q103.5 334.7 100.8 332.2Q98.1 329.8 95.7 328.5Q93.3 327.2 93.3 327.2ZM137.8 322.1Q137.8 322.1 138.6 319.9Q139.4 317.8 139.4 315.1Q139.5 312.3 138.3 309.4Q137.1 306.4 135.7 303.5Q134.4 300.6 133.0 298.1Q131.6 295.5 130.0 293.0Q128.4 290.4 126.5 287.9Q124.7 285.4 123.0 283.3Q121.3 281.2 120.0 279.9Q118.7 278.5 118.7 278.5Q118.7 278.5 119.4 280.3Q120.0 282.1 121.1 284.4Q122.3 286.8 123.6 289.5Q124.9 292.2 126.1 295.0Q127.3 297.7 128.1 300.2Q129.0 302.7 129.6 305.6Q130.1 308.4 130.9 311.5Q131.8 314.5 133.0 316.8Q134.3 319.2 136.0 320.6Q137.8 322.1 137.8 322.1Z", "M114.4 245.5Q114.4 245.5 111.4 242.0Q108.4 238.5 104.7 235.2Q101.0 231.8 97.6 228.0Q94.2 224.2 90.8 220.1Q87.5 216.1 84.6 212.4Q81.6 208.8 77.6 204.1Q73.7 199.4 70.0 194.4Q66.4 189.5 63.4 184.5Q60.3 179.6 57.3 173.6Q54.4 167.7 51.5 161.4Q48.7 155.1 46.4 148.3Q44.1 141.4 42.7 134.1Q41.4 126.8 40.2 119.0Q39.1 111.2 38.6 103.1Q38.1 94.9 38.1 94.9Q38.1 94.9 37.1 103.1Q36.1 111.3 35.5 119.3Q35.0 127.3 35.7 135.1Q36.4 143.0 37.4 150.5Q38.3 157.9 40.5 165.1Q42.6 172.2 45.2 178.8Q47.8 185.3 50.1 191.7Q52.4 198.1 56.0 204.2Q59.7 210.3 63.5 214.6Q67.3 218.9 72.3 223.0Q77.2 227.0 82.2 230.2Q87.1 233.4 91.8 236.0Q96.5 238.7 101.1 240.9Q105.6 243.1 110.0 244.3Q114.4 245.5 114.4 245.5ZM92.8 224.7Q92.8 224.7 91.3 221.4Q89.8 218.2 87.6 214.8Q85.4 211.5 83.2 207.9Q80.9 204.3 78.9 200.6Q76.9 196.8 74.6 192.8Q72.3 188.8 70.3 184.5Q68.4 180.3 66.3 175.7Q64.2 171.0 62.4 166.1Q60.6 161.3 58.7 156.2Q56.7 151.1 55.4 145.6Q54.1 140.1 53.0 134.3Q51.9 128.6 51.1 122.5Q50.3 116.5 49.9 110.1Q49.6 103.8 49.5 97.2Q49.5 90.7 49.5 90.7Q49.5 90.7 49.0 97.2Q48.5 103.8 48.5 110.2Q48.5 116.6 49.0 122.8Q49.5 128.9 50.2 134.8Q50.9 140.7 51.9 146.4Q52.9 152.0 54.6 157.5Q56.3 162.9 57.9 167.8Q59.5 172.8 61.6 177.5Q63.8 182.2 66.3 186.6Q68.9 191.0 71.1 194.9Q73.3 198.7 75.9 202.4Q78.4 206.1 81.0 209.4Q83.7 212.8 86.1 215.9Q88.6 219.0 90.7 221.9Q92.8 224.7 92.8 224.7ZM36.5 171.2Q36.5 171.2 34.4 172.9Q32.2 174.6 30.0 177.4Q27.9 180.2 26.1 183.6Q24.3 187.0 22.9 189.8Q21.5 192.5 20.1 194.2Q18.7 195.9 16.8 196.6Q14.9 197.3 12.6 197.8Q10.4 198.3 8.2 198.7Q6.0 199.1 4.5 199.6Q3.0 200.0 3.0 200.0Q3.0 200.0 4.5 200.4Q6.0 200.9 8.2 201.2Q10.4 201.6 13.1 201.7Q15.7 201.9 18.6 201.2Q21.5 200.6 24.1 198.8Q26.6 197.0 29.0 194.0Q31.4 191.0 33.4 187.5Q35.4 184.0 35.9 180.3Q36.5 176.6 36.5 173.9Q36.5 171.2 36.5 171.2ZM63.2 207.2Q63.2 207.2 65.5 206.7Q67.7 206.2 70.0 204.9Q72.3 203.7 74.2 201.2Q76.1 198.8 78.1 196.2Q80.1 193.5 81.5 191.1Q83.0 188.7 84.4 185.9Q85.9 183.1 87.1 180.2Q88.3 177.4 89.3 174.9Q90.3 172.4 90.8 170.6Q91.4 168.9 91.4 168.9Q91.4 168.9 90.2 170.3Q89.0 171.7 87.5 173.9Q86.0 176.0 84.3 178.6Q82.6 181.2 80.8 183.5Q79.1 185.9 77.1 187.9Q75.2 189.9 73.2 191.8Q71.1 193.8 68.8 195.8Q66.5 197.8 65.2 200.2Q64.0 202.7 63.6 204.9Q63.2 207.2 63.2 207.2Z", "M117.7 148.6Q117.7 148.6 119.2 144.2Q120.6 139.9 122.0 135.2Q123.3 130.4 124.3 125.6Q125.3 120.8 126.8 115.7Q128.2 110.7 130.7 105.6Q133.1 100.5 135.2 95.6Q137.2 90.7 139.7 85.3Q142.2 79.9 145.5 74.2Q148.8 68.6 152.2 63.0Q155.6 57.4 159.5 52.1Q163.4 46.8 168.1 41.5Q172.9 36.3 178.3 31.1Q183.8 26.0 190.2 21.1Q196.5 16.3 203.3 11.8Q210.1 7.3 210.1 7.3Q210.1 7.3 202.5 10.5Q194.9 13.6 187.7 17.2Q180.6 20.8 174.3 25.2Q167.9 29.5 161.7 34.5Q155.5 39.5 150.6 44.3Q145.7 49.0 141.1 54.9Q136.6 60.8 132.2 66.1Q127.9 71.4 124.7 77.1Q121.4 82.9 119.6 88.9Q117.8 94.9 116.6 101.0Q115.3 107.1 115.0 113.0Q114.8 118.9 114.6 124.3Q114.3 129.6 114.7 134.6Q115.0 139.6 116.4 144.1Q117.7 148.6 117.7 148.6ZM125.0 119.6Q125.0 119.6 127.0 116.6Q129.0 113.6 130.9 110.1Q132.9 106.6 135.0 102.9Q137.0 99.2 139.2 95.4Q141.4 91.5 143.5 87.7Q145.6 83.9 148.4 80.0Q151.3 76.2 154.3 72.2Q157.3 68.1 160.4 64.0Q163.5 59.9 167.3 55.8Q171.2 51.7 175.2 47.7Q179.2 43.6 183.5 39.8Q187.8 36.0 192.7 32.4Q197.5 28.7 202.8 25.2Q208.1 21.7 213.7 18.3Q219.4 15.0 219.4 15.0Q219.4 15.0 213.5 17.9Q207.5 20.8 202.0 23.9Q196.6 27.1 191.5 30.6Q186.3 34.1 181.4 37.7Q176.5 41.2 172.2 45.1Q167.9 49.0 164.0 52.7Q160.2 56.5 156.8 60.8Q153.5 65.0 150.6 69.0Q147.7 72.9 144.8 77.2Q142.0 81.4 139.7 85.7Q137.5 90.0 135.7 93.9Q133.8 97.8 132.3 101.7Q130.7 105.5 129.2 109.2Q127.8 113.0 126.4 116.3Q125.0 119.6 125.0 119.6ZM143.2 44.0Q143.2 44.0 140.7 43.0Q138.1 42.1 134.5 41.3Q130.9 40.6 127.1 40.8Q123.4 41.0 120.2 41.2Q117.0 41.4 115.0 41.0Q113.1 40.6 111.4 39.4Q109.7 38.3 108.1 36.7Q106.6 35.0 105.2 33.3Q103.9 31.5 102.7 30.5Q101.5 29.4 101.5 29.4Q101.5 29.4 101.9 30.9Q102.2 32.5 103.0 34.6Q103.8 36.7 105.1 39.0Q106.3 41.3 108.2 43.4Q110.1 45.6 113.0 47.0Q115.8 48.3 119.6 48.7Q123.4 49.2 127.4 49.2Q131.4 49.2 135.0 47.9Q138.5 46.7 140.9 45.4Q143.2 44.0 143.2 44.0ZM125.4 85.1Q125.4 85.1 126.9 86.8Q128.4 88.5 130.8 90.1Q133.2 91.6 136.3 91.9Q139.4 92.1 142.5 92.6Q145.6 93.0 148.6 93.1Q151.5 93.1 154.6 92.9Q157.6 92.6 160.7 92.3Q163.7 92.1 166.4 91.6Q169.0 91.2 170.8 90.8Q172.7 90.4 172.7 90.4Q172.7 90.4 170.8 90.0Q168.9 89.7 166.3 89.5Q163.7 89.3 160.7 89.0Q157.7 88.7 154.7 88.3Q151.8 87.9 149.2 87.6Q146.6 87.3 143.8 86.3Q140.9 85.4 138.1 84.4Q135.2 83.5 132.4 83.6Q129.6 83.7 127.5 84.4Q125.4 85.1 125.4 85.1Z"],CAPA_OLHO="M148.0 205.0Q148.0 205.0 150.0 203.6Q152.1 202.1 154.4 199.6Q156.7 197.2 159.2 194.3Q161.8 191.3 164.7 188.6Q167.6 185.8 169.9 183.3Q172.2 180.9 174.6 179.8Q177.1 178.7 179.4 177.2Q181.7 175.7 184.1 175.5Q186.5 175.4 188.9 174.8Q191.3 174.2 193.5 174.0Q195.7 173.8 197.9 173.4Q200.1 172.9 202.5 173.0Q204.8 173.2 207.3 173.5Q209.8 173.8 212.3 173.9Q214.8 174.0 217.4 174.6Q220.1 175.3 222.6 176.1Q225.1 176.9 227.4 178.3Q229.7 179.7 232.3 181.9Q235.0 184.1 237.7 186.8Q240.3 189.4 242.7 192.2Q245.1 195.0 247.3 197.4Q249.4 199.9 251.2 201.4Q253.0 203.0 253.0 203.0Q253.0 203.0 252.1 200.9Q251.2 198.8 249.7 195.9Q248.2 193.0 246.2 189.7Q244.2 186.4 242.0 183.1Q239.9 179.9 237.6 176.9Q235.2 173.9 232.7 171.9Q230.1 169.8 227.2 168.0Q224.2 166.2 221.4 164.4Q218.5 162.6 215.4 161.4Q212.3 160.3 209.2 159.5Q206.1 158.6 203.0 158.4Q199.9 158.1 196.8 158.4Q193.8 158.7 190.8 159.6Q187.8 160.5 184.9 162.2Q182.1 163.9 179.5 165.4Q176.9 167.0 174.2 168.6Q171.6 170.2 169.1 172.6Q166.7 175.0 164.2 178.0Q161.8 181.0 159.4 184.2Q157.0 187.5 154.9 191.0Q152.9 194.6 151.3 197.5Q149.7 200.4 148.8 202.7Q148.0 205.0 148.0 205.0ZM154.0 208.0Q154.0 208.0 155.2 209.5Q156.5 210.9 158.3 212.8Q160.1 214.6 162.5 216.7Q164.8 218.8 167.2 221.0Q169.6 223.3 172.1 225.1Q174.6 226.8 176.8 228.0Q179.0 229.1 181.3 230.2Q183.6 231.2 185.8 232.2Q188.0 233.2 190.3 233.7Q192.6 234.1 195.0 234.4Q197.4 234.7 199.8 234.7Q202.2 234.8 204.6 234.6Q207.1 234.4 209.7 233.7Q212.2 233.0 214.8 232.2Q217.3 231.3 219.8 230.5Q222.2 229.7 224.6 228.4Q227.0 227.0 229.2 225.7Q231.3 224.5 233.4 222.6Q235.4 220.7 237.5 218.6Q239.6 216.6 241.3 214.5Q243.0 212.3 244.5 210.5Q246.0 208.7 247.0 207.4Q248.0 206.0 248.0 206.0Q248.0 206.0 246.6 207.0Q245.3 207.9 243.5 209.5Q241.7 211.0 239.7 212.7Q237.7 214.5 235.6 216.3Q233.5 218.0 231.3 219.6Q229.1 221.1 227.0 222.1Q224.9 223.1 222.6 223.8Q220.4 224.4 218.0 225.1Q215.6 225.8 213.2 226.3Q210.8 226.7 208.5 226.8Q206.3 226.9 204.0 227.2Q201.8 227.4 199.7 227.4Q197.7 227.3 195.7 227.1Q193.6 226.9 191.6 226.9Q189.5 226.9 187.5 226.5Q185.4 226.1 183.3 225.3Q181.3 224.5 179.1 223.6Q177.0 222.6 174.5 221.3Q172.0 220.1 169.3 218.2Q166.7 216.3 164.2 214.6Q161.7 212.9 159.6 211.3Q157.4 209.7 155.7 208.9Q154.0 208.0 154.0 208.0ZM158.0 176.0Q158.0 176.0 159.2 175.3Q160.3 174.6 161.7 173.4Q163.1 172.2 164.8 170.7Q166.4 169.2 168.1 167.6Q169.7 166.0 171.6 164.5Q173.5 163.0 175.2 161.6Q176.9 160.2 178.5 159.0Q180.2 157.8 182.0 157.2Q183.7 156.6 185.2 156.1Q186.8 155.7 188.5 155.1Q190.1 154.6 191.7 153.9Q193.3 153.2 195.0 152.6Q196.7 152.1 198.4 152.0Q200.1 151.9 201.8 151.5Q203.5 151.2 205.3 151.1Q207.0 151.0 209.0 151.5Q210.9 151.9 213.1 152.3Q215.3 152.6 217.5 153.2Q219.8 153.8 221.9 154.5Q224.0 155.2 226.0 155.9Q228.0 156.6 229.7 157.0Q231.4 157.5 232.7 157.8Q234.0 158.0 234.0 158.0Q234.0 158.0 232.9 157.3Q231.7 156.7 230.2 155.9Q228.6 155.0 226.7 154.1Q224.9 153.1 222.8 152.2Q220.7 151.3 218.4 150.3Q216.2 149.3 214.0 148.7Q211.8 148.1 209.7 147.6Q207.5 147.2 205.5 146.7Q203.6 146.2 201.6 146.4Q199.7 146.5 197.7 146.5Q195.8 146.5 193.8 146.8Q191.9 147.1 189.9 147.3Q188.0 147.4 186.1 148.3Q184.3 149.3 182.6 150.2Q181.0 151.0 179.2 152.3Q177.4 153.5 175.6 154.9Q173.8 156.3 172.1 158.0Q170.3 159.8 168.7 161.6Q167.1 163.5 165.6 165.3Q164.1 167.1 162.8 168.8Q161.5 170.6 160.4 172.1Q159.3 173.6 158.7 174.8Q158.0 176.0 158.0 176.0ZM186.0 227.0Q186.0 227.0 184.8 228.0Q183.6 228.9 182.6 230.6Q181.6 232.2 181.5 234.2Q181.4 236.1 181.4 238.0Q181.5 239.9 181.8 241.7Q182.1 243.5 182.6 245.2Q183.2 247.0 183.7 248.5Q184.1 250.0 184.7 251.0Q185.2 252.0 185.2 252.0Q185.2 252.0 185.5 250.9Q185.7 249.8 185.8 248.2Q185.9 246.6 186.0 244.9Q186.0 243.2 186.2 241.6Q186.3 240.1 186.9 238.5Q187.5 236.9 187.9 235.1Q188.3 233.3 188.1 231.5Q187.9 229.7 186.9 228.4Q186.0 227.0 186.0 227.0ZM203.0 227.0Q203.0 227.0 202.1 228.3Q201.2 229.5 200.8 231.0Q200.5 232.6 201.0 234.2Q201.5 235.8 202.0 237.9Q202.6 240.0 202.7 243.1Q202.9 246.1 203.0 249.9Q203.2 253.7 203.3 257.4Q203.3 261.0 203.6 263.5Q203.8 266.0 203.8 266.0Q203.8 266.0 204.3 263.5Q204.8 261.1 205.3 257.5Q205.8 253.9 206.2 250.1Q206.7 246.3 207.0 243.1Q207.4 240.0 207.6 237.6Q207.7 235.2 207.5 233.2Q207.4 231.3 206.5 229.9Q205.7 228.6 204.3 227.8Q203.0 227.0 203.0 227.0ZM219.0 227.0Q219.0 227.0 218.2 228.4Q217.5 229.8 217.2 231.7Q216.9 233.5 217.4 235.3Q217.9 237.2 218.1 238.6Q218.3 240.1 218.6 241.2Q219.0 242.4 219.0 243.5Q219.1 244.6 219.3 245.5Q219.4 246.5 219.6 247.3Q219.8 248.0 219.8 248.0Q219.8 248.0 220.3 247.4Q220.8 246.9 221.3 246.0Q221.8 245.1 222.3 243.9Q222.8 242.7 223.2 241.3Q223.7 239.9 223.5 238.2Q223.4 236.4 223.5 234.4Q223.7 232.4 222.6 230.7Q221.5 229.0 220.2 228.0Q219.0 227.0 219.0 227.0Z",CAPA_IRIS="M195.2 185.8Q200.0 185.0 204.7 186.0Q209.5 187.0 211.2 191.4Q212.8 195.8 214.0 200.4Q215.1 204.9 212.1 208.7Q209.0 212.4 204.5 213.0Q200.0 213.7 195.2 213.5Q190.4 213.3 188.3 208.9Q186.3 204.5 186.3 200.0Q186.4 195.6 188.3 191.1Q190.3 186.7 195.2 185.8Z",CAPA_ANEL="M195.7 112.2Q200.0 112.0 204.3 112.1Q208.7 112.2 213.0 112.6Q217.3 113.0 221.6 113.8Q225.9 114.7 230.1 115.9Q234.3 117.2 238.4 118.9Q242.4 120.6 246.3 122.8Q250.2 124.9 253.7 127.5Q257.3 130.1 260.6 133.1Q263.9 136.1 266.8 139.5Q269.7 142.8 272.3 146.4Q274.9 150.0 277.1 153.8Q279.3 157.6 281.2 161.6Q283.1 165.6 284.6 169.7Q286.1 173.9 287.2 178.2Q288.4 182.4 289.1 186.8Q289.8 191.2 290.1 195.6Q290.4 200.0 290.2 204.4Q290.0 208.9 289.4 213.3Q288.8 217.7 287.6 222.0Q286.5 226.3 285.0 230.4Q283.4 234.6 281.5 238.5Q279.5 242.5 277.2 246.3Q274.9 250.0 272.2 253.5Q269.5 257.1 266.6 260.4Q263.6 263.6 260.4 266.6Q257.1 269.6 253.6 272.3Q250.1 275.0 246.4 277.4Q242.6 279.7 238.6 281.7Q234.6 283.6 230.5 285.1Q226.3 286.6 222.0 287.7Q217.6 288.7 213.2 289.3Q208.8 289.8 204.4 289.9Q200.0 290.0 195.6 289.6Q191.2 289.3 186.9 288.5Q182.6 287.7 178.3 286.6Q174.1 285.4 170.0 283.9Q165.9 282.4 161.9 280.6Q157.9 278.7 154.1 276.5Q150.3 274.4 146.7 271.8Q143.1 269.3 139.8 266.4Q136.4 263.6 133.4 260.3Q130.4 257.1 127.7 253.6Q125.1 250.0 122.9 246.2Q120.6 242.4 118.9 238.4Q117.1 234.3 115.7 230.2Q114.4 226.0 113.4 221.7Q112.5 217.4 111.9 213.1Q111.4 208.7 111.2 204.4Q110.9 200.0 111.0 195.6Q111.2 191.2 111.6 186.9Q112.0 182.5 112.8 178.1Q113.6 173.8 114.7 169.5Q115.9 165.2 117.5 161.0Q119.2 156.8 121.3 152.8Q123.4 148.8 126.0 145.1Q128.6 141.4 131.7 138.1Q134.7 134.7 138.2 131.8Q141.7 128.9 145.5 126.5Q149.3 124.1 153.3 122.1Q157.3 120.2 161.5 118.7Q165.7 117.2 169.9 116.0Q174.2 114.9 178.5 114.1Q182.8 113.3 187.1 112.9Q191.4 112.4 195.7 112.2ZM196.2 122.6Q192.4 122.4 188.5 122.6Q184.6 122.8 180.8 123.4Q176.9 124.0 173.2 125.0Q169.4 126.0 165.7 127.6Q162.1 129.1 158.7 131.1Q155.3 133.1 152.2 135.5Q149.1 138.0 146.4 140.8Q143.6 143.6 141.3 146.8Q139.0 149.9 137.0 153.2Q135.0 156.6 133.4 160.0Q131.7 163.5 130.4 167.1Q129.0 170.6 127.9 174.2Q126.8 177.8 125.9 181.4Q125.1 185.1 124.4 188.8Q123.8 192.5 123.5 196.2Q123.1 200.0 123.1 203.8Q123.1 207.6 123.4 211.4Q123.8 215.2 124.6 218.9Q125.4 222.6 126.6 226.3Q127.8 229.9 129.5 233.4Q131.1 236.8 133.1 240.1Q135.1 243.3 137.5 246.3Q139.9 249.4 142.5 252.1Q145.1 254.9 148.0 257.4Q150.9 259.9 153.9 262.1Q157.0 264.4 160.2 266.4Q163.4 268.4 166.8 270.1Q170.2 271.9 173.8 273.3Q177.3 274.7 181.0 275.8Q184.7 276.9 188.5 277.6Q192.3 278.2 196.1 278.5Q200.0 278.8 203.9 278.6Q207.7 278.4 211.5 277.8Q215.3 277.2 219.1 276.1Q222.8 275.1 226.4 273.7Q230.0 272.3 233.4 270.6Q236.8 268.9 240.1 266.8Q243.3 264.8 246.4 262.5Q249.4 260.2 252.3 257.7Q255.1 255.1 257.7 252.3Q260.4 249.5 262.7 246.5Q265.0 243.4 267.0 240.2Q269.1 236.9 270.7 233.4Q272.4 230.0 273.7 226.4Q274.9 222.7 275.8 219.0Q276.7 215.3 277.2 211.5Q277.7 207.6 277.8 203.8Q277.9 200.0 277.6 196.2Q277.4 192.4 276.8 188.6Q276.2 184.8 275.3 181.1Q274.3 177.5 273.1 173.8Q271.8 170.2 270.3 166.8Q268.7 163.3 266.7 160.0Q264.8 156.7 262.6 153.6Q260.3 150.5 257.7 147.7Q255.1 144.9 252.2 142.4Q249.3 139.9 246.2 137.8Q243.0 135.6 239.7 133.8Q236.3 132.0 232.9 130.5Q229.4 129.0 225.8 127.9Q222.2 126.7 218.6 125.8Q214.9 124.9 211.2 124.2Q207.5 123.5 203.8 123.1Q200.0 122.7 196.2 122.6Z",CAPA_CANTO="M6.0 150.0Q6.0 150.0 6.5 146.8Q6.9 143.7 7.2 139.2Q7.5 134.8 8.0 129.6Q8.4 124.4 8.8 118.8Q9.1 113.3 9.5 108.0Q9.9 102.6 10.2 97.8Q10.5 93.0 11.0 88.3Q11.6 83.6 11.9 78.8Q12.2 74.0 12.8 69.4Q13.5 64.8 14.0 60.5Q14.6 56.2 15.0 52.5Q15.3 48.7 16.0 45.7Q16.6 42.6 17.3 40.0Q18.0 37.5 18.5 35.5Q19.1 33.5 19.6 31.8Q20.1 30.1 20.7 28.8Q21.2 27.5 22.2 26.6Q23.2 25.7 24.6 24.5Q25.9 23.2 27.5 21.8Q29.1 20.3 31.0 19.8Q32.8 19.3 35.0 18.0Q37.1 16.7 39.8 16.0Q42.5 15.4 45.6 14.9Q48.8 14.4 52.5 13.6Q56.3 12.8 60.6 12.5Q64.8 12.1 69.4 11.8Q74.0 11.4 78.8 11.0Q83.5 10.7 88.3 10.3Q93.0 9.9 97.8 9.7Q102.6 9.5 107.9 9.1Q113.3 8.7 118.8 8.4Q124.4 8.1 129.6 7.8Q134.8 7.4 139.2 7.0Q143.7 6.6 146.8 6.3Q150.0 6.0 150.0 6.0Q150.0 6.0 146.8 5.9Q143.6 5.8 139.2 5.8Q134.7 5.7 129.5 5.8Q124.3 5.9 118.7 5.9Q113.2 5.9 107.8 6.0Q102.4 6.1 97.6 6.1Q92.8 6.0 88.1 6.1Q83.4 6.1 78.6 6.0Q73.8 6.0 69.2 6.1Q64.5 6.1 60.1 6.3Q55.7 6.5 51.8 6.7Q47.8 6.8 44.4 7.7Q40.9 8.5 37.9 9.2Q34.9 9.9 32.3 10.2Q29.6 10.4 27.1 11.7Q24.6 13.1 22.3 14.4Q20.1 15.8 18.3 17.3Q16.5 18.8 14.8 20.5Q13.1 22.1 12.1 24.4Q11.1 26.6 10.4 28.9Q9.8 31.1 9.5 33.5Q9.3 35.9 8.9 38.6Q8.6 41.2 8.4 44.5Q8.1 47.7 7.7 51.7Q7.2 55.6 7.1 59.9Q7.1 64.3 6.7 69.0Q6.4 73.6 6.1 78.4Q5.9 83.2 5.7 88.0Q5.5 92.8 5.5 97.6Q5.4 102.4 5.4 107.8Q5.4 113.2 5.3 118.7Q5.3 124.3 5.2 129.5Q5.2 134.7 5.4 139.2Q5.6 143.6 5.8 146.8Q6.0 150.0 6.0 150.0ZM15.0 34.0Q15.0 34.0 16.6 34.1Q18.3 34.3 20.5 33.9Q22.7 33.6 25.1 33.2Q27.6 32.8 30.0 32.7Q32.5 32.5 35.0 32.7Q37.4 32.9 40.2 33.3Q43.1 33.6 45.9 34.1Q48.8 34.6 51.3 35.4Q53.8 36.3 55.7 37.1Q57.7 37.9 59.2 39.1Q60.8 40.2 62.5 41.8Q64.2 43.5 65.4 45.4Q66.6 47.2 66.9 48.8Q67.2 50.3 67.1 51.9Q67.1 53.6 66.5 55.4Q65.8 57.3 64.9 59.2Q64.0 61.1 62.9 62.4Q61.8 63.7 60.6 64.3Q59.5 64.9 57.8 65.1Q56.2 65.3 54.3 65.1Q52.4 64.9 50.8 64.5Q49.1 64.0 48.2 63.4Q47.2 62.8 46.8 61.7Q46.4 60.6 46.3 58.9Q46.2 57.3 46.2 55.8Q46.2 54.2 46.1 53.1Q46.0 52.0 46.0 52.0Q46.0 52.0 45.8 53.1Q45.6 54.1 45.3 55.7Q45.1 57.3 45.0 59.0Q44.9 60.8 45.3 62.3Q45.6 63.9 46.8 65.0Q48.0 66.2 49.9 67.0Q51.8 67.8 53.9 68.2Q56.0 68.7 58.2 68.5Q60.3 68.4 62.2 67.7Q64.0 67.0 65.6 65.3Q67.1 63.5 68.5 61.5Q69.9 59.5 71.1 57.0Q72.4 54.6 72.4 52.1Q72.5 49.7 71.9 47.4Q71.3 45.0 70.1 42.6Q68.8 40.2 67.1 38.1Q65.4 36.0 63.3 33.8Q61.3 31.7 58.7 30.5Q56.1 29.2 53.2 28.3Q50.2 27.3 47.0 26.9Q43.7 26.6 40.7 26.9Q37.6 27.2 34.9 27.2Q32.1 27.1 29.5 27.9Q26.8 28.6 24.3 29.6Q21.8 30.5 19.7 31.4Q17.7 32.2 16.4 33.1Q15.0 34.0 15.0 34.0ZM34.0 15.0Q34.0 15.0 33.2 16.2Q32.4 17.3 31.7 19.0Q31.1 20.7 30.3 22.8Q29.5 24.8 28.9 27.1Q28.2 29.4 28.0 31.6Q27.8 33.9 28.2 36.2Q28.6 38.4 28.8 40.7Q28.9 43.1 29.1 45.4Q29.4 47.8 29.9 50.1Q30.4 52.5 31.3 54.6Q32.2 56.8 33.4 58.7Q34.6 60.7 35.9 62.4Q37.3 64.0 38.9 65.7Q40.6 67.3 42.3 68.7Q44.0 70.2 45.6 71.5Q47.2 72.8 49.2 74.2Q51.1 75.6 53.2 76.9Q55.4 78.3 57.5 79.5Q59.6 80.7 61.5 81.7Q63.3 82.7 64.7 83.3Q66.0 84.0 66.0 84.0Q66.0 84.0 64.8 83.1Q63.6 82.2 61.9 81.0Q60.2 79.8 58.2 78.4Q56.1 77.0 54.2 75.5Q52.2 74.0 50.5 72.6Q48.7 71.1 47.2 69.6Q45.7 68.2 44.1 66.6Q42.5 65.1 41.3 63.6Q40.0 62.0 38.8 60.3Q37.6 58.5 36.8 56.8Q36.0 55.1 35.3 53.3Q34.6 51.4 34.2 49.3Q33.8 47.2 33.8 44.9Q33.8 42.7 33.7 40.5Q33.6 38.2 33.8 36.1Q34.1 34.1 34.2 32.0Q34.3 30.0 34.2 27.8Q34.1 25.7 34.2 23.5Q34.4 21.4 34.4 19.6Q34.5 17.8 34.2 16.4Q34.0 15.0 34.0 15.0ZM74.0 9.0Q74.0 9.0 75.1 10.7Q76.3 12.4 78.3 13.6Q80.4 14.7 82.7 15.6Q85.0 16.5 86.9 17.5Q88.7 18.6 90.1 19.9Q91.5 21.2 92.8 23.1Q94.1 25.1 95.1 26.8Q96.2 28.6 97.1 29.8Q98.0 31.0 98.0 31.0Q98.0 31.0 97.7 29.5Q97.3 28.1 96.7 26.0Q96.1 24.0 95.1 21.7Q94.2 19.5 92.8 17.4Q91.3 15.4 89.3 13.8Q87.3 12.3 85.0 10.9Q82.8 9.6 80.4 9.0Q78.0 8.4 76.0 8.7Q74.0 9.0 74.0 9.0ZM104.0 8.0Q104.0 8.0 105.0 9.6Q106.0 11.1 107.8 12.2Q109.6 13.2 111.6 13.8Q113.6 14.3 115.2 14.9Q116.8 15.5 118.0 16.5Q119.2 17.4 120.3 18.7Q121.5 20.0 122.4 21.2Q123.3 22.4 124.2 23.2Q125.0 24.0 125.0 24.0Q125.0 24.0 124.7 22.9Q124.4 21.8 123.8 20.3Q123.2 18.8 122.4 17.1Q121.6 15.5 120.4 13.9Q119.2 12.4 117.5 11.1Q115.8 9.9 113.7 8.8Q111.5 7.6 109.5 7.4Q107.5 7.2 105.7 7.6Q104.0 8.0 104.0 8.0ZM9.0 76.0Q9.0 76.0 8.9 77.9Q8.8 79.7 9.5 81.9Q10.1 84.0 11.6 86.1Q13.1 88.1 14.9 89.7Q16.7 91.4 18.7 92.6Q20.7 93.8 22.9 94.6Q25.1 95.4 27.1 95.9Q29.1 96.4 30.6 96.7Q32.0 97.0 32.0 97.0Q32.0 97.0 30.8 96.2Q29.6 95.4 27.8 94.3Q26.0 93.3 24.1 92.1Q22.2 91.0 20.8 89.7Q19.4 88.4 18.3 86.9Q17.2 85.3 16.0 83.2Q14.8 81.2 13.7 79.4Q12.5 77.7 10.8 76.9Q9.0 76.0 9.0 76.0ZM8.0 106.0Q8.0 106.0 7.7 107.6Q7.4 109.2 7.9 111.1Q8.3 113.0 9.6 114.8Q11.0 116.5 12.3 117.9Q13.7 119.3 15.2 120.3Q16.7 121.3 18.3 122.0Q20.0 122.8 21.4 123.2Q22.9 123.6 23.9 123.8Q25.0 124.0 25.0 124.0Q25.0 124.0 24.2 123.2Q23.4 122.5 22.2 121.6Q21.0 120.7 19.7 119.7Q18.4 118.6 17.4 117.6Q16.4 116.5 15.6 115.2Q14.7 113.9 14.1 112.1Q13.4 110.3 12.3 108.8Q11.3 107.4 9.7 106.7Q8.0 106.0 8.0 106.0ZM70.0 50.0Q70.0 50.0 71.1 51.3Q72.1 52.5 73.9 53.3Q75.7 54.1 77.8 54.4Q79.8 54.7 81.4 55.1Q83.0 55.6 84.3 56.5Q85.6 57.3 87.1 58.7Q88.6 60.0 89.8 61.2Q91.0 62.5 92.0 63.2Q93.0 64.0 93.0 64.0Q93.0 64.0 92.5 62.8Q92.0 61.7 91.1 60.1Q90.3 58.5 89.1 56.8Q87.9 55.1 86.4 53.7Q84.9 52.3 83.1 51.2Q81.3 50.1 79.2 49.4Q77.1 48.7 75.1 48.5Q73.1 48.4 71.5 49.2Q70.0 50.0 70.0 50.0Z";
+function drawCover(cv,W){
+  const H=Math.round(W*1.4142),c=cv.getContext('2d'),u=W/420;cv.width=W;cv.height=H;
+  let g=c.createRadialGradient(W/2,H*.36,10*u,W/2,H*.42,H*.72);g.addColorStop(0,'#1f3527');g.addColorStop(.55,'#13211a');g.addColorStop(1,'#080e0a');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // veios da casca, sempre iguais (sorteio com semente)
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;c.lineCap='round';
+  for(let i=0;i<150;i++){const x=rnd()*W,y=rnd()*H,l=(30+rnd()*110)*u;c.strokeStyle=rnd()<.5?'rgba(0,0,0,.2)':'rgba(140,180,150,.045)';c.lineWidth=(.6+rnd()*2)*u;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+(rnd()-.5)*10*u,y+l*.3,x+(rnd()-.5)*10*u,y+l*.7,x+(rnd()-.5)*8*u,y+l);c.stroke();}
+  g=c.createLinearGradient(0,0,26*u,0);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,26*u,H);
+  const art=(paths,x,y,k,sx,sy,col)=>paths.forEach(d=>{const p=new Path2D(d);[[2.4,'rgba(0,0,0,.6)'],[-1,'rgba(200,235,205,.2)'],[0,col]].forEach(([o,f])=>{c.save();c.translate(x+o*u,y+o*u);c.scale(k*sx,k*sy);c.fillStyle=f;c.fill(p,d===CAPA_ANEL?'evenodd':'nonzero');c.restore();});});
+  const m=20*u,k=.62*u;art([CAPA_CANTO],m,m,k,1,1,'#55805f');art([CAPA_CANTO],W-m,m,k,-1,1,'#55805f');art([CAPA_CANTO],m,H-m,k,1,-1,'#55805f');art([CAPA_CANTO],W-m,H-m,k,-1,-1,'#55805f');
+  const e=.62*u,ex=W/2-200*e,ey=H*.335-200*e;art(CAPA_V,ex,ey,e,1,1,'#4d7f5b');art([CAPA_ANEL],ex,ey,e,1,1,'#7cc68c');art([CAPA_OLHO],ex,ey,e,1,1,'#a9cdb0');art([CAPA_IRIS],W/2-200*e,ey,e,1,1,'#7cc68c');
+  const wrap=(t,w)=>{const o=[];let l='';String(t).split(/\s+/).forEach(p=>{while(c.measureText(p).width>w&&p.length>1){let n=p.length;while(n>1&&c.measureText(p.slice(0,n)).width>w)n--;if(l){o.push(l);l='';}o.push(p.slice(0,n));p=p.slice(n);}const q=l?l+' '+p:p;if(c.measureText(q).width>w&&l){o.push(l);l=p;}else l=q;});if(l)o.push(l);return o;};
+  const put=(t,y,sz,min,lines,col)=>{let z=sz,L;for(;;z-=2){c.font=z*u+'px Skranji, Georgia, serif';L=wrap(t,W*.74);if(L.length<=lines||z<=min)break;}L=L.slice(0,lines);c.textAlign='center';
+    L.forEach(l=>{c.fillStyle='rgba(0,0,0,.65)';c.fillText(l,W/2+1.6*u,y+2.2*u);c.fillStyle=col;c.fillText(l,W/2,y);y+=z*1.16*u;});return y;};
+  put(campaignTitle(),H*.63,36,18,4,'#edf1e6');
+  c.font='italic '+15*u+'px Alegreya, Georgia, serif';c.textAlign='center';c.fillStyle='#a9bca9';c.fillText('Escrito por',W/2,H*.85);put(diaryAuthor(),H*.89,21,12,2,'#cfe3cf');
+  return H;
+}
+function buildDiaryPdf(opts){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a5'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  let style='normal',size=12,color=[0,0,0];
+  const font=(st,sz,c)=>{style=st;size=sz;color=c;doc.setFont('times',st);doc.setFontSize(sz);doc.setTextColor(...c);};
+  const INK=[23,33,26],SOFT=[82,96,79],RUST=[31,101,55];
+  doc.setProperties({title:pdfText(campaignTitle()),author:pdfText(diaryAuthor()),subject:'Diário de campanha'});
+  // Capa desenhada numa imagem; o título também vai nas propriedades do arquivo
+  const cv=document.createElement('canvas');drawCover(cv,1240);doc.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,W,H);
+  let y=0;
+  // Miolo: papel pautado; o texto assenta nas linhas
+  const X=62,R=W-34,TOP=62,BOT=H-52,G=18;let page=0;
+  const newPage=()=>{
+    const keep=[style,size,color];doc.addPage();page++;y=TOP;
+    doc.setFillColor(243,245,235);doc.rect(0,0,W,H,'F');doc.setDrawColor(214,222,202);doc.setLineWidth(.5);for(let l=TOP;l<=BOT;l+=G)doc.line(28,l+4,W-28,l+4);
+    doc.setDrawColor(214,150,165);doc.setLineWidth(.7);doc.line(50,28,50,H-28);
+    font('italic',9,SOFT);doc.text(String(page),W/2,H-24,{align:'center'});font(...keep);
+  };
+  const write=(t,x,w)=>pdfText(t).split('\n').forEach(par=>(par?doc.splitTextToSize(par,w):['']).forEach(l=>{if(y>BOT)newPage();doc.text(l,x,y);y+=G;}));
+  if(opts.diary)getDiaryData().reverse().forEach((d,i)=>{
+    if(i&&y+G*6<=BOT)y+=G;else newPage(); // cabe um bom pedaço? segue na mesma folha
+    font('italic',10,SOFT);doc.text(pdfText(d.date),R,y,{align:'right'});y+=G;
+    if(d.title){font('bold',16,INK);write(d.title,X,R-X);}
+    font('normal',12,INK);write(d.text,X,R-X);
+  });
+  if(opts.log){
+    newPage();font('bold',18,INK);doc.text('Registro da ficha',X,y);y+=G*2;let day='';
+    logRows.forEach(([t,,x])=>{
+      const d=dayText(t);
+      if(d!==day){if(day)y+=G;day=d;if(y+G*2>BOT)newPage();font('bold',12,RUST);doc.text(pdfText(d),X,y);y+=G;}
+      if(y>BOT)newPage();
+      font('normal',9,SOFT);doc.text(hourText(t),X,y);font('normal',11,INK);write(x,X+34,R-X-34);
+    });
+  }
+  return doc;
+}
+function openDiaryPdf(){
+  const n=getDiaryData().length,m=logRows.length,q=(k,a,b)=>k?'('+k+' '+(k===1?a:b)+')':'(vazio)';
+  const pintar=()=>drawCover($('coverArt'),420);pintar();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('30px Skranji'),document.fonts.load('italic 15px Alegreya')]).then(pintar).catch(()=>{});
+  $('pdfDiaryN').textContent=q(n,'registro','registros');$('pdfLogN').textContent=q(m,'anotação','anotações');
+  $('pdfDiary').disabled=!n;$('pdfDiary').checked=!!n;$('pdfLog').disabled=!m;$('pdfLog').checked=!!m;
+  $('diaryPdfHint').textContent=$('campaign').value.trim()?'':'Escreva o nome da campanha no alto do caderno para ele aparecer na capa.';
+  let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.pdf',{type:'application/pdf'})]});}catch(e){}
+  $('diaryPdfShare').hidden=!can;
+  pdfReady();openModal('diaryPdfModal','diaryPdfClose');
+}
+function pdfReady(){$('diaryPdfSave').disabled=$('diaryPdfShare').disabled=!$('pdfDiary').checked&&!$('pdfLog').checked;}
+const pdfOpts=()=>({diary:$('pdfDiary').checked,log:$('pdfLog').checked}),pdfName=()=>fileNameFor('Diário '+campaignTitle())+'.pdf';
+$('nbPdf').addEventListener('click',()=>{diaryGoTo(diaryIdx);openDiaryPdf();});
+['pdfDiary','pdfLog'].forEach(id=>$(id).addEventListener('change',pdfReady));
+$('diaryPdfClose').addEventListener('click',()=>closeModal('diaryPdfModal'));
+$('diaryPdfSave').addEventListener('click',()=>{
+  try{saveFile(buildDiaryPdf(pdfOpts()).output('blob'),pdfName());closeModal('diaryPdfModal');showToast('✓ Diário em PDF');}
+  catch(e){console.error(e);showToast(window.jspdf?'Não consegui montar o PDF':'O gerador de PDF não carregou. Confira a internet e recarregue.',4000);}
+});
+$('diaryPdfShare').addEventListener('click',()=>{
+  try{
+    const file=new File([buildDiaryPdf(pdfOpts()).output('blob')],pdfName(),{type:'application/pdf'});
+    navigator.share({files:[file],title:campaignTitle()}).then(()=>closeModal('diaryPdfModal')).catch(e=>{if(e.name!=='AbortError')showToast('Não consegui compartilhar. Use Baixar PDF.',3500);});
+  }catch(e){console.error(e);showToast('Não consegui montar o PDF');}
 });
 
 /* ===== VÁRIOS PERSONAGENS ===== */
@@ -4901,9 +5600,8 @@ function describeRest(){
 document.querySelectorAll('input[name="restType"],input[name="restLevel"],input[name="restChoice"]').forEach(i=>i.addEventListener('change',describeRest));
 // Página no diário (descanso e jornada); devolve a página para poder desfazer
 function addDiaryPage(title,text){
-  const page=createDiaryEntry({title,text});
-  $('diaryList').appendChild(page);updateDiaryNav();autoGrowAll();
-  return page;
+  const en=makeDiaryEntry({title,text});diaryBook.push(en);updateDiaryNav();
+  return {remove(){diaryBook=diaryBook.filter(x=>x!==en);}};
 }
 function showRestResult(boxId,title,lines){
   const box=$(boxId);box.innerHTML='';
@@ -5229,6 +5927,8 @@ document.addEventListener('keydown',e=>{
   else if(!$('restModal').hidden)closeModal('restModal');
   else if(!$('catalogModal').hidden)closeModal('catalogModal');
   else if(!$('migraModal').hidden)$('migraOk').click();
+  else if(!$('diaryPdfModal').hidden)closeModal('diaryPdfModal');
+  else if(!$('notebookModal').hidden){if(nbAnyFolded())resetNbEars();else closeNotebook();}
   else if($('deathOverlay').classList.contains('d3'))dismissDeath();
   else if(selectedChars.size){selectedChars.clear();renderChars();}
   else closeCharMenu();
@@ -5243,7 +5943,6 @@ updateStickyHeader();updateSaveBtn();
 updateCondBadge(parseInt($('condSlider').value)||0);
 updatePassives();
 sortSkills();
-updateDiaryNav();
 autoGrowAll();
 
 // share button

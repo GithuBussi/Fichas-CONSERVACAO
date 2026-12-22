@@ -38,3 +38,10 @@ Vida e stamina ficam amarelas até 50% e vermelhas até 25%. Cada atributo mant�
 - Duas colunas quando a folha tem 720 px ou mais; abaixo disso, uma.
 - Ordem dos blocos em `rpgLayout` e lugar do medalhão em `rpgDockPos`. São preferências do navegador e nunca entram nos dados da ficha.
 - Mudança visual não altera `getData()` nem `loadFromData()`.
+
+## Caderno
+- O Diário não é aba: abre pelo medalhão, com duas partes (Diário da Campanha e Diário de Registro).
+- Casca escura por fora, papel esverdeado por dentro, letra **Alegreya** no texto e Skranji nos títulos. É o único lugar com papel claro no tema escuro.
+- O registro anota sozinho o que mudou na ficha. Abrir a ficha nunca anota nem grava nada.
+- Campos novos nos dados: `campaign` e `log`. O formato de `diary` é o mesmo de sempre, e versões antigas continuam abrindo.
+- Tudo que vai para PDF passa por `pdfText()`: as fontes do PDF não têm setas nem emojis.
