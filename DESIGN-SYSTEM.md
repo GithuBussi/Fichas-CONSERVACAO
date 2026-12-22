@@ -45,3 +45,13 @@ Vida e stamina ficam amarelas até 50% e vermelhas até 25%. Cada atributo mant�
 - O registro anota sozinho o que mudou na ficha. Abrir a ficha nunca anota nem grava nada.
 - Campos novos nos dados: `campaign` e `log`. O formato de `diary` é o mesmo de sempre, e versões antigas continuam abrindo.
 - Tudo que vai para PDF passa por `pdfText()`: as fontes do PDF não têm setas nem emojis.
+
+## Relevo
+- Uma luz só, do alto e da esquerda. Peça nova que não siga essa luz fica de fora.
+- Peças escolhidas: aba em respingo de tinta, cantos de raiz com musgo em duas camadas, roda com três planos de mata, barras em vala com tinta que escorre, grupos cavados na folha.
+- As peças são imagens WebP geradas fora da ficha e guardadas em variáveis `--p-*` no index.html, uma versão para o tema escuro e outra para o claro. O aparelho só mostra; não calcula relevo.
+- Os quatro cantos são imagens separadas. Espelhar um canto inverteria a luz.
+- Anéis, barras e gotas são cor lisa com uma camada só de luz e sombra por cima. Assim continuam mudando de cor com a vida.
+- Volume de botão é `--alto`, campo e botão apertado é `--fundo`, botão de tinta soma `--molhado`.
+- Atrás dos números dos atributos a roda perde força, para o número mandar.
+- Movimento: a tinta se espalha ao trocar de aba (0,4 s) e a barra de vida escorre ao levar dano (0,9 s). Desligados com "reduzir movimento".
