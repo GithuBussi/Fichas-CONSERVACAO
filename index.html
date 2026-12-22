@@ -2326,7 +2326,7 @@ body.light {
   <button class="secondary-btn" id="exportPdfBtn">⬇ PDF</button>
   <button class="secondary-btn" id="exportJsonBtn">⬇ JSON</button>
   <button class="secondary-btn" id="shareBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.500" r="2.500"/><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="18.500" r="2.500"/><path d="M8.200 10.800l7.600-4.100M8.200 13.200l7.600 4.100"/></svg> Compartilhar</button>
-  <label class="secondary-btn file-label">⬆ Importar<input type="file" id="importJsonInput" accept="application/json" style="display:none"></label>
+  <label class="secondary-btn file-label">⬆ Importar<input type="file" id="importJsonInput" accept="application/json,.json,application/pdf,.pdf" style="display:none"></label>
 </div>
 <div class="autosave-row">
   <label class="autosave-label"><input type="checkbox" id="autoSaveToggle" checked> Salvar automaticamente</label>
@@ -4981,8 +4981,42 @@ $('exportJsonBtn').addEventListener('click',()=>{
   const data=getData();const fn=fileNameFor(data.name);
   saveFile(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),fn+'.json');
 });
+/* Importar PDF: só o que saiu desta ficha, que traz os dados guardados dentro dele */
+const PDF_MARCA='CONSERVACAO_SHEET_V1:';
+const PDFJS_BASE='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  return new Promise((ok,erro)=>{
+    const sc=document.createElement('script');sc.src=PDFJS_BASE+'pdf.min.js';
+    sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_BASE+'pdf.worker.min.js';ok(window.pdfjsLib);};
+    sc.onerror=()=>{sc.remove();erro(new Error('sem leitor'));};
+    document.head.appendChild(sc);
+  });
+}
+function fichaNoTexto(t){
+  const i=t.indexOf(PDF_MARCA);if(i<0||!window.LZString)return null;
+  const m=t.slice(i+PDF_MARCA.length).match(/^[A-Za-z0-9+\/=]+/);
+  try{return m?JSON.parse(LZString.decompressFromBase64(m[0])):null;}catch(e){return null;}
+}
+async function importPdfFile(f){
+  showToast('Lendo o PDF…');
+  let buf,d=null,outra=false,falhou='';
+  try{buf=await f.arrayBuffer();}catch(e){showToast('Não consegui ler o arquivo');return;}
+  // O PDF como saiu daqui guarda os dados à vista: nem precisa de internet
+  const bruto=new TextDecoder('latin1').decode(buf);d=fichaNoTexto(bruto);outra=bruto.includes('DND5E_SHEET_V1:');
+  // Se outro programa regravou o PDF, os dados podem estar compactados: aí entra o leitor
+  if(!d&&!outra){
+    try{
+      const pdf=await (await loadPdfJs()).getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;
+      const k=String(((await pdf.getMetadata()).info||{}).Keywords||'');d=fichaNoTexto(k);outra=k.includes('DND5E_SHEET_V1:');
+    }catch(e){falhou=e.message==='sem leitor'?'Não consegui abrir este PDF sem internet':'PDF inválido ou protegido por senha';}
+  }
+  if(d){askIncoming(d,'pdf');return;}
+  showToast(outra?'Este PDF é da ficha de D&D, não da Conservação':falhou||'Este PDF não traz os dados da ficha. Exporte o PDF de novo pela ficha, ou use o JSON',5000);
+}
 $('importJsonInput').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){importPdfFile(f);e.target.value='';return;}
   const r=new FileReader();r.onload=ev=>{let d;try{d=JSON.parse(ev.target.result);}catch(err){showToast('Arquivo inválido');return;}askIncoming(d,'arquivo');};
   r.readAsText(f);e.target.value='';
 });
@@ -5045,6 +5079,11 @@ $('exportPdfBtn').addEventListener('click',()=>{
   if((data.diary||[]).length===0)ln('Nenhuma entrada no diário.');
   (data.diary||[]).slice().reverse().forEach(d=>{ln((d.title||'Entrada')+' — '+(d.date||''));if(d.text)ln('  '+d.text);y+=2;});
   const fn=fileNameFor(data.name);
+  // Os dados vão guardados dentro do próprio PDF, para dar para importar de volta. Sem a foto e sem o registro automático
+  try{
+    const copia=Object.assign({},data,{photo:''});delete copia._charId;delete copia.log;
+    if(window.LZString)doc.setProperties({title:pdfText(data.name)||'Ficha',keywords:PDF_MARCA+LZString.compressToBase64(JSON.stringify(copia))});
+  }catch(e){}
   saveFile(doc.output('blob'),fn+'.pdf');
 });
 
@@ -5899,7 +5938,7 @@ let incoming=null;
 function askIncoming(data,source){
   if(!data||typeof data!=='object'){showToast('Ficha inválida');return;}
   incoming=data;
-  $('incomingText').textContent='Você abriu a ficha "'+(data.name||'sem nome')+'" por '+(source==='link'?'um link':'um arquivo')+'. O que quer fazer?';
+  $('incomingText').textContent='Você abriu a ficha "'+(data.name||'sem nome')+'" por '+(source==='link'?'um link':source==='pdf'?'um PDF, que não traz a foto nem o registro automático':'um arquivo')+'. O que quer fazer?';
   openModal('incomingModal','incomingAddBtn');
 }
 function closeIncoming(){closeModal('incomingModal');incoming=null;}
