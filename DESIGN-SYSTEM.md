@@ -48,10 +48,10 @@ Vida e stamina ficam amarelas até 50% e vermelhas até 25%. Cada atributo mant�
 
 ## Relevo
 - Uma luz só, do alto e da esquerda. Peça nova que não siga essa luz fica de fora.
-- Peças escolhidas: aba em respingo de tinta, cantos de raiz com musgo em duas camadas, roda com três planos de mata, barras em vala com tinta que escorre, grupos cavados na folha.
+- Peças escolhidas: aba em respingo de tinta, cantos de raiz com musgo em duas camadas, roda com três planos de mata, barras em vala com tinta que escorre, grupos com rebaixo leve.
 - As peças são imagens WebP geradas fora da ficha e guardadas em variáveis `--p-*` no index.html, uma versão para o tema escuro e outra para o claro. O aparelho só mostra; não calcula relevo.
 - Os quatro cantos são imagens separadas. Espelhar um canto inverteria a luz.
 - Anéis, barras e gotas são cor lisa com uma camada só de luz e sombra por cima. Assim continuam mudando de cor com a vida.
-- Volume de botão é `--alto`, campo e botão apertado é `--fundo`, botão de tinta soma `--molhado`.
+- Profundidade é das peças de cena: raiz, roda e tinta. Caixa, campo, botão e medalhão são planos; a caixa tem só um rebaixo leve na borda. Nada de degradê de brilho nem sombra preta por dentro.
 - Atrás dos números dos atributos a roda perde força, para o número mandar.
 - Movimento: a tinta se espalha ao trocar de aba (0,4 s) e a barra de vida escorre ao levar dano (0,9 s). Desligados com "reduzir movimento".
