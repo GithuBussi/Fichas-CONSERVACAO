@@ -10,7 +10,7 @@ A Roda dos Ventos do Livro do Jogador é o centro da ficha: seis lâminas de ven
 1. **Traço de pincel.** Toda forma tem largura variável, curva suave e ponta que afina. Sem corte diagonal, serrilhado ou quina de faca.
 2. **Ornamento só em dois lugares:** a Roda (Atributos) e os quatro cantos da folha. Títulos levam uma raiz fina embaixo.
 3. **Tinta cheia é estado ou ação:** vida, stamina, aba aberta, marca de morte e botões principais. Só as barras de vida e stamina escorrem.
-4. **Sem caixa em volta de tudo.** Quem separa é espaço e linha fina. Caixa só em campo de preencher e cartão aberto.
+4. **Contorno fino em cada grupo de informação** (`--contorno`): vida, stamina, cada defesa, passivas, perícias, cartões. Sem preenchimento, desenhado à mão, e nunca um contorno dentro de outro. Preenchido é só o que se edita ou se aperta.
 5. **Cantos irregulares:** `--pedra` para botões e janelas, `--seixo` para campos. Nunca o mesmo raio nos quatro cantos.
 6. **Ícones em linha, na cor do texto.** Sem emoji colorido.
 7. **Movimento curto e suave**, desligado para quem pede menos animação.
