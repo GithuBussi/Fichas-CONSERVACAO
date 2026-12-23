@@ -44,6 +44,7 @@ Vida e stamina ficam amarelas até 50% e vermelhas até 25%. Cada atributo mant�
 - Casca escura por fora, papel esverdeado por dentro, letra **Alegreya** no texto e Skranji nos títulos. É o único lugar com papel claro no tema escuro.
 - O registro anota sozinho o que mudou na ficha. Abrir a ficha nunca anota nem grava nada.
 - Campos novos nos dados: `campaign` e `log`. O formato de `diary` é o mesmo de sempre, e versões antigas continuam abrindo.
+- Rolagem da mesa de dados entra no registro com o tipo `dado` e um quarto item com os campos separados (`total`, `formula`, `dados`, `dificuldade`, `aproveitamento`...). O texto pode ser editado; os campos ficam como caíram.
 - Tudo que vai para PDF passa por `pdfText()`: as fontes do PDF não têm setas nem emojis.
 
 ## Relevo
@@ -55,3 +56,8 @@ Vida e stamina ficam amarelas até 50% e vermelhas até 25%. Cada atributo mant�
 - Profundidade é das peças de cena: raiz, roda e tinta. Caixa, campo, botão e medalhão são planos; a caixa tem só um rebaixo leve na borda. Nada de degradê de brilho nem sombra preta por dentro.
 - Atrás dos números dos atributos a roda perde força, para o número mandar.
 - Movimento: a tinta se espalha ao trocar de aba (0,4 s) e a barra de vida escorre ao levar dano (0,9 s). Desligados com "reduzir movimento".
+
+## Mesa de dados
+- Abre pelo medalhão, pelos botões de dado e pelo total das perícias. Quem rola é o RollDDie; a ficha manda a fórmula e o motivo e recebe o registro (contrato em rollddie.com.br/embed-codigo).
+- A dificuldade só acompanha testes de d20. Dano, vida e stamina não têm dificuldade.
+- Rolagem que termina depois de trocar de personagem é descartada, para não cair no registro errado.
